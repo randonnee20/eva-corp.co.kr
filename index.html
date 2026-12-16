@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <link href="assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
-<title>EVA | Causal AI</title>
+<title>EVA | AI Agent</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -448,6 +448,43 @@ details.qa .ans b{color:var(--teal)}
 .ind-link{position:absolute;inset:0;z-index:3;border-radius:14px}
 .ind-link:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 </style>
+<style>
+/* ===== 2026.12 AI Agent 개편: 메인 추가 컴포넌트 ===== */
+.band-note{margin-top:26px;text-align:center;color:var(--on-dark);font-size:clamp(15px,.4vw + 12px,17px);font-weight:600;line-height:1.65;letter-spacing:-0.02em}
+.band-note .acc{color:var(--teal-hi)}
+.band-in{text-align:center;color:var(--on-dark-2);font-size:13px;margin:-10px 0 22px}
+.band-in b{color:var(--on-dark);font-weight:600}
+.svc.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.svc.c4 .svc-card{grid-column:auto}
+.prod2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pd{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--paper);display:grid;grid-template-rows:auto 1fr;transition:transform .2s,box-shadow .2s}
+.pd:hover{transform:translateY(-3px);box-shadow:0 26px 50px -30px rgba(11,43,58,.5)}
+.pd-top{background:linear-gradient(150deg,var(--navy-3),var(--navy) 70%);padding:28px 30px 24px;display:grid;gap:6px;position:relative;overflow:hidden}
+.pd-top::after{content:"";position:absolute;right:-50px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(60,202,187,.3),transparent 70%)}
+.pd-top .k{position:relative;font-family:var(--f-en);font-size:12px;letter-spacing:.16em;color:var(--teal-hi);font-weight:600}
+.pd-top b{position:relative;font-family:var(--f-en);font-size:clamp(22px,1vw + 15px,28px);color:var(--on-dark);font-weight:600}
+.pd-top .t{position:relative;color:var(--on-dark-2);font-weight:600;font-size:15.5px}
+.pd-body{padding:22px 30px 26px;display:grid;gap:14px;align-content:start}
+.pd-body p{font-size:15px;line-height:1.8}
+.pd-go{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--teal-dk);font-size:15px}
+.pd-go .arw{width:20px}
+.proof{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pf-c{min-width:0;border-radius:14px;background:var(--navy);padding:26px 22px;display:grid;gap:6px;align-content:start;position:relative;overflow:hidden}
+.pf-c::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(60,202,187,.22),transparent 70%)}
+.pf-c .v small{font-size:.62em;color:inherit;margin-left:1px}
+.pf-c .v{position:relative;font-family:var(--f-en);font-size:clamp(26px,1vw + 16px,32px);white-space:nowrap;font-weight:600;color:var(--teal-hi);line-height:1.1}
+.pf-c b{position:relative;color:var(--on-dark);font-size:15.5px;line-height:1.45}
+.pf-c small{position:relative;color:var(--on-dark-2);font-size:13px;line-height:1.55}
+.proof-note{margin-top:14px;font-size:12.5px;color:var(--muted);text-align:center}
+@media (max-width:1100px){ .proof{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:960px){ .prod2{grid-template-columns:minmax(0,1fr)} .svc.c4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){
+  .proof{grid-template-columns:minmax(0,1fr)}
+  .svc.c4{grid-template-columns:minmax(0,1fr)}
+  .svc.c4 .svc-card{grid-template-columns:44px minmax(0,1fr);justify-items:start;text-align:left;column-gap:16px;row-gap:4px;padding:22px 20px}
+  .svc.c4 .svc-card .mk{grid-row:span 2}
+}
+</style>
 <meta content="#0B2B3A" name="theme-color"/>
 <style>
 /* ===== 모바일 웹 버전(768px 이하): 앱 형태 화면 ===== */
@@ -518,7 +555,7 @@ html[lang="en"] .hero-copy{max-width:760px}
 <nav aria-label="Main menu" class="nav" id="nav">
 <ul class="gnb">
 <li><a class="m" href="product.html#product">Product</a>
-<ul class="sub"><li><a href="product.html#ai-engine-document">AI Engine Document</a></li><li><a href="product.html#ai-engine-factory">AI Engine Factory</a></li></ul></li>
+<ul class="sub"><li><a href="product.html#ai-document-agent">AI Document Agent</a></li><li><a href="product.html#ai-factory-agent">AI Factory Agent</a></li></ul></li>
 <li><a class="m" href="industry.html#industry">Industry</a>
 <ul class="sub"><li><a href="industry.html#manufacturing">Manufacturing</a></li><li><a href="industry.html#finance">Finance</a></li></ul></li>
 <li><a class="m" href="rnd.html#rnd">Resource</a>
@@ -534,279 +571,384 @@ html[lang="en"] .hero-copy{max-width:760px}
 </div>
 </header>
 <main id="home">
-<!-- ============ 1. 히어로 (슬라이드 1) ============ -->
-<section aria-labelledby="hero-title" class="hero">
-<canvas aria-hidden="true" id="graph"></canvas>
-<div class="wrap hero-in">
-<div class="hero-copy">
-<p class="eyebrow" style="color:var(--teal-hi)">Empowering Value Through AI</p>
-<h1 id="hero-title">From AI that predicts outcomes, <span class="acc">to AI that evaluates actions</span></h1>
-<p class="hero-sub">Beyond correlation, we evaluate the effect of actions.</p>
-<p class="hero-p">We identify what changes outcomes and compare, based on evidence, how much each action will affect them. We connect data, review candidate causes, and compare the effects of each action. <span class="nw">Causal AI</span> prepares the evidence decision-makers need to make better choices.</p>
-<div class="hero-cta">
-<a class="btn btn-teal" href="product.html#product">Explore AI Engine</a>
-<a class="btn btn-ghost" href="contact.html?type=diagnosis">Request a Data Diagnosis</a>
-<a class="hero-link" href="industry.html#industry"><span class="ring"><span class="arw"></span></span>Explore Industry Use Cases</a>
-</div>
-</div>
-</div>
+
+<!-- ============ 1. Hero ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <canvas id="graph" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow" style="color:var(--teal-hi)">Empowering Value Through AI</p>
+      <h1 id="hero-title">An AI Agent that backs decisions with evidence <span class="acc">and controls risk on its own</span></h1>
+      <p class="hero-sub">It uses causal inference (Causal AI) and ontology to find causes and calculate action effects, supporting decisions and risk response.</p>
+      <p class="hero-p en">We reveal what changes results. Decision intelligence, powered by causality.</p>
+      <div class="hero-cta">
+        <a class="btn btn-teal" href="product.html#product">Explore AI Agent</a>
+        <a class="btn btn-ghost" href="contact.html?type=diagnosis">Request a Data Diagnosis</a>
+        <a class="hero-link" href="industry.html#industry"><span class="ring"><span class="arw"></span></span>Explore Industry Use Cases</a>
+      </div>
+    </div>
+  </div>
 </section>
+
+<!-- Four-column cards: what the Agent does -->
 <div class="feat">
-<div class="wrap">
-<div class="feat-card">
-<div class="feat-item"><span class="mk">01</span><h3>Connect data</h3><p>Links targets, conditions, actions, and outcomes on a common basis.</p></div>
-<div class="feat-item"><span class="mk">02</span><h3>Review candidate causes</h3><p>Finds what changes the outcome.</p></div>
-<div class="feat-item"><span class="mk">03</span><h3>Compare effects by action</h3><p>Compares, based on evidence, how much each action will affect the outcome.</p></div>
-<div class="feat-item"><span class="mk">04</span><h3>Prepare decision evidence</h3><p>Prepares the evidence decision-makers need to make better choices.</p></div>
+  <div class="wrap">
+    <div class="feat-card">
+      <div class="feat-item"><span class="mk">01</span><h3>Decision support</h3><p>Compares causes, action effects, and risks based on evidence.</p></div>
+      <div class="feat-item"><span class="mk">02</span><h3>Continuous risk monitoring</h3><p>Detects warning signs of quality, equipment, and delivery risks at all times.</p></div>
+      <div class="feat-item"><span class="mk">03</span><h3>Autonomous control within limits</h3><p>Immediately controls risks within limits and reports on them.</p></div>
+      <div class="feat-item"><span class="mk">04</span><h3>Human approval for high risk</h3><p>Stoppages, purchase orders, notifications, and plan changes require approval.</p></div>
+    </div>
+  </div>
 </div>
-</div>
-</div>
-<!-- ============ 2. About: 왜 인과추론인가 (슬라이드 2) ============ -->
-<section aria-labelledby="a-title" class="sec" id="engine">
-<div class="wrap about">
-<div class="about-l">
-<p class="eyebrow ko dot">Why causal inference?</p>
-<h2 class="h2" id="a-title">Moving together is not the same as <span class="acc">causing the change.</span></h2>
-<p class="lead">Even if targets that received an action seem to have better outcomes, it may be because their conditions were favorable to begin with. If factors that also affect the outcome, such as how targets were selected, the operating environment, timing, and target characteristics, are not taken into account, the effect may be overestimated or underestimated. Causal inference aligns cases with and without the action under comparable conditions to estimate the change produced by the action itself.</p>
-<p class="chk-label">Factors that also affect the outcome</p>
-<ul class="chk2">
-<li>Selection of action targets</li>
-<li>Operating environment</li>
-<li>Timing</li>
-<li>Target characteristics</li>
-</ul>
-<p class="q-line">Beyond “It improved after the action,” we also ask <b class="nw">“What if we hadn’t acted?”</b></p>
-</div>
-<div class="collage">
-<span aria-hidden="true" class="dots a"></span>
-<span aria-hidden="true" class="dots b"></span>
-<div aria-label="Causal structure in which common conditions affect both whether an action was taken and the outcome" class="dag2" role="figure">
-<svg aria-hidden="true" focusable="false" viewbox="0 0 600 540">
-<defs>
-<marker id="mg" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#8FA2AC"></path></marker>
-<marker id="mo" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#DB6A2C"></path></marker>
-<marker id="mt" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0 0L10 5L0 10z" fill="#14968E"></path></marker>
-</defs>
-<line fill="none" marker-end="url(#mg)" stroke="#8FA2AC" stroke-width="2.5" x1="236" x2="156" y1="152" y2="322"></line>
-<line fill="none" marker-end="url(#mo)" stroke="#DB6A2C" stroke-dasharray="8 6" stroke-width="2.5" x1="364" x2="444" y1="152" y2="322"></line>
-<line fill="none" marker-end="url(#mt)" stroke="#14968E" stroke-width="5" x1="254" x2="342" y1="405" y2="405"></line>
-</svg>
-<div class="tile t-cc"><span class="k">COMMON CAUSE</span><span class="t">Shared conditions</span><span class="d">Traits · timing · setting</span></div>
-<div class="tile t-tr"><span class="k">TREATMENT</span><span class="t">Action taken?</span><span class="d">Acted,<br/>or not</span></div>
-<div class="tile t-out"><span class="k">OUTCOME</span><span class="t">Outcome</span><span class="d">Performance metrics</span></div>
-<span class="elb l1">Affects selection <br/>of action targets</span>
-<span class="elb l2">Path that also directly <br/>affects the outcome</span>
-<div class="badge"><b>Effect of interest</b><span>Action <i class="arw"></i> Outcome</span></div>
-</div>
-<p class="cap"><span>Unless this path is removed, even <b class="nw">pre-existing differences</b> appear as the effect of the action</span></p>
-</div>
-</div>
+
+<!-- ============ 2. Three questions from the field ============ -->
+<section class="sec" aria-labelledby="p-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow ko">Questions from the field</p>
+      <h2 class="h2" id="p-title">Data keeps piling up, <span class="acc">yet problem-solving is still left in people&rsquo;s hands.</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">The same three questions come up every time a problem arises, and today&rsquo;s tools could neither answer them nor carry the answer through to action.</p>
+    </div>
+    <div class="ind">
+      <article class="ind-card">
+        <div class="ind-img"><span class="k">QUESTION 01</span><span class="t">Causes unknown</span></div>
+        <div class="ind-body">
+          <span class="ind-lb">From the field</span>
+          <p class="ind-q">&ldquo;Defects are up, but what is the real cause?&rdquo;</p>
+          <span class="ind-sep" aria-hidden="true"></span>
+          <span class="ind-lb">What if</span>
+          <p class="ind-r">you stated just the goal, and it found the data to <b class="nw">trace the cause?</b></p>
+        </div>
+      </article>
+      <article class="ind-card">
+        <div class="ind-img"><span class="k">QUESTION 02</span><span class="t">Effects unproven</span></div>
+        <div class="ind-body">
+          <span class="ind-lb">From the field</span>
+          <p class="ind-q">&ldquo;We took action, but did it really work?&rdquo;</p>
+          <span class="ind-sep" aria-hidden="true"></span>
+          <span class="ind-lb">What if</span>
+          <p class="ind-r">before taking action, you could <b class="nw">calculate its effect in advance?</b></p>
+        </div>
+      </article>
+      <article class="ind-card">
+        <div class="ind-img"><span class="k">QUESTION 03</span><span class="t">Response too late</span></div>
+        <div class="ind-body">
+          <span class="ind-lb">From the field</span>
+          <p class="ind-q">&ldquo;We saw the warning signs, but who stops it, and when?&rdquo;</p>
+          <span class="ind-sep" aria-hidden="true"></span>
+          <span class="ind-lb">What if</span>
+          <p class="ind-r">it detected a risk and <b class="nw">controlled it at once within limits?</b></p>
+        </div>
+      </article>
+    </div>
+    <p class="punch">The answer to these three &ldquo;what ifs&rdquo; is <span class="acc">EVA&rsquo;s AI Agent.</span></p>
+  </div>
 </section>
-<!-- ============ 3. 다크 띠: 데이터에서 의사결정까지 (슬라이드 4 도식) ============ -->
-<section aria-labelledby="band-title" class="band">
-<div class="wrap">
-<p class="band-cap" id="band-title"><span class="en">FROM DATA TO DECISION</span></p>
-<ol class="stats">
-<li><span class="v">Data<i>+</i>Docs<i>+</i>Action log</span><span class="s">STEP 01</span><span aria-hidden="true" class="arw"></span></li>
-<li><span class="v">Business objects &amp; relationships</span><span class="s">STEP 02</span><span aria-hidden="true" class="arw"></span></li>
-<li><span class="v">Action effect analysis</span><span class="s">STEP 03</span><span aria-hidden="true" class="arw"></span></li>
-<li><span class="v">Decision-making</span><span class="s">STEP 04</span></li>
-</ol>
-</div>
+
+<!-- ============ 3. Products ============ -->
+<section class="sec" style="background:var(--mist)" aria-labelledby="pd-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Products</p>
+      <h2 class="h2" id="pd-title">One Agent Core, <span class="acc">two Agents</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+    <div class="prod2">
+      <a class="pd" href="product.html#ai-document-agent">
+        <span class="pd-top"><span class="k">PRODUCT 01</span><b>AI Document Agent</b><span class="t">Beyond documents, to the evidence behind decisions</span></span>
+        <span class="pd-body"><p>Not a system for storing documents, but an Agent that connects the knowledge in documents, together with its evidence, to business decisions.</p><span class="pd-go">Learn More <span class="arw" aria-hidden="true"></span></span></span>
+      </a>
+      <a class="pd" href="product.html#ai-factory-agent">
+        <span class="pd-top"><span class="k">PRODUCT 02</span><b>AI Factory Agent</b><span class="t">Manufacturing AI Agent built on causal inference</span></span>
+        <span class="pd-body"><p>Supports decision-making with evidence on causes and action effects, and controls risks within pre-set limits on its own.</p><span class="pd-go">Learn More <span class="arw" aria-hidden="true"></span></span></span>
+      </a>
+    </div>
+  </div>
 </section>
-<!-- ============ 4. 서비스 카드: 데이터와 지식의 연결 (슬라이드 4) ============ -->
-<section aria-labelledby="d-title" class="sec">
-<div class="wrap">
-<div class="sec-head">
-<p class="eyebrow ko">Connecting data and knowledge</p>
-<h2 class="h2" id="d-title">When data is connected, <span class="acc">the context behind decisions becomes visible.</span></h2>
-<span aria-hidden="true" class="rule"></span>
-<p class="lead">Business data is scattered across systems, documents, sensors, and reports. Causal AI connects targets, conditions, actions, and outcomes on a common basis, and organizes the action records and decision rationale people leave behind into a structure that can be analyzed. This makes it possible to see “which action was applied under which conditions, and what outcome it led to.”</p>
-</div>
-<div class="svc">
-<article class="svc-card"><span class="mk">01</span><h3>Connect business objects</h3><p>Customers, products, equipment, processes, projects, assets, etc.</p></article>
-<article class="svc-card"><span class="mk">02</span><h3>Structure action history</h3><p>Symptoms, candidate causes, actions, targets, expected effects</p></article>
-<article class="svc-card"><span class="mk">03</span><h3>Build comparison conditions</h3><p>Identify untreated targets similar to the action targets</p></article>
-<article class="svc-card"><span class="mk">04</span><h3>Trace evidence</h3><p>Link analysis results to source data and action records</p></article>
-<article class="svc-card"><span class="mk">05</span><h3>Accumulate knowledge</h3><p>Accumulate action results as evidence for the next analysis</p></article>
-</div>
-<div class="center-btn"><a class="btn btn-teal btn-sm" href="contact.html?type=diagnosis">Request a Data Diagnosis</a></div>
-</div>
+
+<!-- ============ 4. Dark band: from data to control ============ -->
+<section class="band" aria-labelledby="band-title">
+  <div class="wrap">
+    <p class="band-cap" id="band-title"><span class="en">FROM DATA TO ACTION</span><span>From data to control and approval</span></p>
+    <p class="band-in"><b>Input</b> Data + documents + action history</p>
+    <ol class="stats">
+      <li><span class="v">Interpret goal &amp; plan</span><span class="s">STEP 01</span><span class="arw" aria-hidden="true"></span></li>
+      <li><span class="v">Infer causes</span><span class="s">STEP 02</span><span class="arw" aria-hidden="true"></span></li>
+      <li><span class="v">Compare scenarios</span><span class="s">STEP 03</span><span class="arw" aria-hidden="true"></span></li>
+      <li><span class="v">Control &amp; approve</span><span class="s">STEP 04</span></li>
+    </ol>
+    <p class="band-note">Guesswork based on experience becomes <span class="acc">decisions verified with data</span>. AI immediately controls risks within limits, and people make the important decisions.</p>
+  </div>
 </section>
-<!-- ============ 5. 2카드: 신뢰할 수 있는 분석 (슬라이드 5) ============ -->
-<section aria-labelledby="e-title" class="sec" style="padding-top:0">
-<div class="wrap duo">
-<div class="plan on-dark">
-<div class="plan-l">
-<p class="eyebrow ko">Trustworthy analysis</p>
-<h3 id="e-title">More important than a single number <span class="acc">is the evidence that makes it trustworthy.</span></h3>
-<p>An action effect does not end with a single estimate. We present the comparison condition, data scope, estimation interval, and validation results together so the analysis can be reviewed and judged.</p>
-<a class="btn btn-teal btn-sm" href="contact.html?type=diagnosis">Request a Data Diagnosis</a>
-</div>
-<div class="plan-r">
-<div aria-label="Example diagram showing the estimated action effect together with its estimation interval, relative to the comparison condition" class="est" role="figure">
-<p class="est-h">An action effect does not end with a single estimate.</p>
-<div aria-hidden="true" class="est-plot"><span class="est-base"><span>Comparison condition</span></span>
-<span class="est-gap"></span>
-<span class="est-lb a">Effect size</span>
-<span class="est-ci"></span>
-<span class="est-pt"></span>
-<span class="est-lb b">Estimation interval</span></div>
-<div class="est-legend">
-<div><i class="i3"></i>Comparison condition: which targets and conditions were compared</div>
-<div><i class="i1"></i>Effect size: the expected change from the action</div>
-<div><i class="i2"></i>Uncertainty: the range the estimate may take</div>
-</div>
-</div>
-</div>
-</div>
-<div class="why on-dark">
-<h3>What to check alongside the results</h3>
-<ul class="chk">
-<li><div><b>Effect size</b><span>The expected change from the action</span></div></li>
-<li><div><b>Uncertainty</b><span>The range the estimate may take</span></div></li>
-<li><div><b>Comparison condition</b><span>Which targets and conditions were compared</span></div></li>
-<li><div><b>Validation results</b><span>Whether results hold when the data and analysis conditions change</span></div></li>
-<li><div><b>Usability</b><span>Whether it can serve as evidence or needs further review</span></div></li>
-</ul>
-<p class="why-note">A large effect alone is not a reason to recommend immediate action. We check both the size of the effect and the sufficiency of the evidence.</p>
-</div>
-</div>
+
+<!-- ============ 5. Agent Core: core technologies ============ -->
+<section class="sec" aria-labelledby="core-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Agent Core</p>
+      <h2 class="h2" id="core-title">The Agent&rsquo;s judgments <span class="acc">come from the causal inference engine.</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">Instead of answering &ldquo;because the data says so,&rdquo; the AI explains which evidence and causal paths led to its conclusion.</p>
+    </div>
+    <div class="svc c4">
+      <article class="svc-card"><span class="mk">01</span><h3>Ontology</h3><p>Connects scattered data into a single relationship model, so a single question can query and cross-analyze it.</p></article>
+      <article class="svc-card"><span class="mk">02</span><h3>Causal graph</h3><p>Structures the paths through which process variables affect quality, yield, and defect rate, and explains candidate causes along with their paths.</p></article>
+      <article class="svc-card"><span class="mk">03</span><h3>Causal AI</h3><p>Estimates the expected effect of an intervention, not a correlation, so the actions with the largest effect are carried out first.</p></article>
+      <article class="svc-card"><span class="mk">04</span><h3>GraphRAG · document structuring</h3><p>Finds past cases and reports under the same conditions, presents them as evidence, and turns know-how into an organizational asset.</p></article>
+    </div>
+  </div>
 </section>
-<!-- ============ 6. 산업 카드: 적용 가능한 의사결정 영역 (슬라이드 7) ============ -->
-<section aria-labelledby="g-title" class="sec mist-bg" id="industry" style="background:var(--mist)">
-<div class="wrap">
-<div class="row-head">
-<div class="row-head-l">
-<p class="eyebrow ko dot">Applicable decision areas</p>
-<h2 class="h2" id="g-title">Applicable to <span class="acc">any area where you need to know <span class="nw">an action’s effect.</span></span></h2>
-<p class="lead">From process improvement in manufacturing, to customer and risk management in finance, to pricing, promotion, and customer experience improvement in retail and commerce, we analyze the relationship between actions and outcomes to provide evidence for decision-making.</p>
-</div>
-<a class="more" href="industry.html#industry">Explore Industry Use Cases <span aria-hidden="true" class="arw"></span></a>
-</div>
-<div class="ind">
-<article class="ind-card is-link">
-<a aria-label="Explore Manufacturing Service" class="ind-link" href="industry.html#manufacturing"></a>
-<div class="ind-img"><span class="k">AREA 01</span><span class="t">Manufacturing</span></div>
-<div class="ind-body">
-<span class="ind-lb">Example question</span>
-<p class="ind-q">Which equipment or process conditions should be improved first?</p>
-<span aria-hidden="true" class="ind-sep"></span>
-<span class="ind-lb">Role of causal inference</span>
-<p class="ind-r">Compares <b class="nw">effects and priorities by action</b>, such as equipment maintenance, changes to process conditions, and quality responses.</p>
-</div>
-</article>
-<article class="ind-card is-link">
-<a aria-label="Explore Finance Service" class="ind-link" href="industry.html#finance"></a>
-<div class="ind-img"><span class="k">AREA 02</span><span class="t">Finance</span></div>
-<div class="ind-body">
-<span class="ind-lb">Example question</span>
-<p class="ind-q">Which credit limits, products, or responses should apply to which customers?</p>
-<span aria-hidden="true" class="ind-sep"></span>
-<span class="ind-lb">Role of causal inference</span>
-<p class="ind-r">Compares the effects of credit limit adjustments, marketing, product offers, and risk management actions <b class="nw">by customer profile</b>.</p>
-</div>
-</article>
-<article class="ind-card">
-<div class="ind-img"><span class="k">AREA 03</span><span class="t">Retail &amp; Commerce</span></div>
-<div class="ind-body">
-<span class="ind-lb">Example question</span>
-<p class="ind-q">Which promotions, prices, or recommendations actually increased sales and conversions?</p>
-<span aria-hidden="true" class="ind-sep"></span>
-<span class="ind-lb">Role of causal inference</span>
-<p class="ind-r">Analyzes the effects of discounts, coupons, recommendations, and shipping/UX improvements on <b class="nw">conversion, repurchase &amp; customer value</b>.</p>
-</div>
-</article>
-</div>
-</div>
+
+<!-- ============ 6. Agent Core: why causal inference ============ -->
+<section class="sec" style="padding-top:0" id="engine" aria-labelledby="a-title">
+  <div class="wrap about">
+    <div class="about-l">
+      <p class="eyebrow ko dot">Why causal inference?</p>
+      <h2 class="h2" id="a-title">Moving together is not the same as <span class="acc">causing the change.</span></h2>
+      <p class="lead">Even if targets that received an action seem to have better outcomes, it may be because their conditions were favorable to begin with. If factors that also affect the outcome, such as how targets were selected, the operating environment, timing, and target characteristics, are not taken into account, the effect may be overestimated or underestimated. Causal inference aligns cases with and without the action under comparable conditions to estimate the change produced by the action itself.</p>
+      <p class="chk-label">Factors that also affect the outcome</p>
+      <ul class="chk2">
+        <li>Selection of action targets</li>
+        <li>Operating environment</li>
+        <li>Timing</li>
+        <li>Target characteristics</li>
+      </ul>
+      <p class="q-line">Beyond &ldquo;It improved after the action,&rdquo; we also ask <b class="nw">&ldquo;What if we hadn&rsquo;t acted?&rdquo;</b></p>
+    </div>
+
+    <div class="collage">
+      <span class="dots a" aria-hidden="true"></span>
+      <span class="dots b" aria-hidden="true"></span>
+      <div class="dag2" role="figure" aria-label="Causal structure in which common conditions affect both whether an action was taken and the outcome">
+        <svg viewBox="0 0 600 540" aria-hidden="true" focusable="false">
+          <defs>
+            <marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8FA2AC"/></marker>
+            <marker id="mo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DB6A2C"/></marker>
+            <marker id="mt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14968E"/></marker>
+          </defs>
+          <line x1="236" y1="152" x2="156" y2="322" stroke="#8FA2AC" stroke-width="2.5" fill="none" marker-end="url(#mg)"/>
+          <line x1="364" y1="152" x2="444" y2="322" stroke="#DB6A2C" stroke-width="2.5" stroke-dasharray="8 6" fill="none" marker-end="url(#mo)"/>
+          <line x1="254" y1="405" x2="342" y2="405" stroke="#14968E" stroke-width="5" fill="none" marker-end="url(#mt)"/>
+        </svg>
+        <div class="tile t-cc"><span class="k">COMMON CAUSE</span><span class="t">Shared conditions</span><span class="d">Target traits · timing · setting</span></div>
+        <div class="tile t-tr"><span class="k">TREATMENT</span><span class="t">Action taken?</span><span class="d">Acted,<br>or not</span></div>
+        <div class="tile t-out"><span class="k">OUTCOME</span><span class="t">Outcome</span><span class="d">Performance metrics</span></div>
+        <span class="elb l1">Affects selection <br>of action targets</span>
+        <span class="elb l2">Path that also directly <br>affects the outcome</span>
+        <div class="badge"><b>Effect of interest</b><span>Action <i class="arw"></i> Outcome</span></div>
+      </div>
+      <p class="cap"><span>Unless this path is removed, even <b class="nw">pre-existing differences</b> appear as the effect of the action</span></p>
+    </div>
+  </div>
 </section>
-<!-- ============ 7. 프로세스: AI의 역할 (슬라이드 6) ============ -->
-<section aria-labelledby="f-title" class="sec">
-<div class="wrap">
-<div class="sec-head">
-<p class="eyebrow ko">The role of AI</p>
-<h2 class="h2" id="f-title">AI provides the evidence; <span class="acc">people make the final call.</span></h2>
-<span aria-hidden="true" class="rule"></span>
-<p class="lead">Analytical figures and comparative evidence are produced from predefined rules and analysis results. Generative AI then organizes the context, interpretation, and recommendation text based on those results. Roles are separated so that the same data always yields the same figures and AI never generates numbers arbitrarily.</p>
-</div>
-<div class="flow-cap"><span class="en">FROM RESULT TO DECISION</span><b>From analysis results to <span class="acc">decisions</span></b></div>
-<ol class="proc">
-<li><span class="c">01</span><span class="n">STEP 01</span><h3>Analysis results</h3><p>Produced from predefined rules and analysis results</p></li>
-<li><span class="c">02</span><span class="n">STEP 02</span><h3>Finalize figures &amp; evidence</h3><p>The same data always yields the same figures</p></li>
-<li><span class="c">03</span><span class="n">STEP 03</span><h3>AI interpretation</h3><p>Generative AI organizes context, interpretation, and recommendation text</p></li>
-<li><span class="c">04</span><span class="n">STEP 04</span><h3>Human Review</h3><p>Reviews the comparisons and evidence needed to reach a conclusion</p></li>
-<li><span class="c">05</span><span class="n">STEP 05</span><h3>Decision-making</h3><p>People make the final call</p></li>
-</ol>
-<div aria-label="Roles by stage" class="who">
-<div><small>STEP 01 – 02</small>Predefined rules &amp; analysis results</div>
-<div><small>STEP 03</small>Generative AI</div>
-<div><small>STEP 04 – 05</small>People</div>
-</div>
-<p class="punch">AI does not draw conclusions for you. <span class="acc">It prepares the comparisons and evidence needed to reach them.</span></p>
-</div>
+
+<!-- ============ 7. Agent Core: connecting data and knowledge ============ -->
+<section class="sec" style="background:var(--mist)" aria-labelledby="d-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow ko">Connecting data and knowledge</p>
+      <h2 class="h2" id="d-title">When data is connected, <span class="acc">the context behind decisions becomes visible.</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">Business data is scattered across systems, documents, sensors, and reports. Agent Core connects targets, conditions, actions, and outcomes on a common basis, and organizes the action records and decision rationale people leave behind into a structure that can be analyzed. This makes it possible to see &ldquo;which action was applied under which conditions, and what outcome it led to.&rdquo;</p>
+    </div>
+    <div class="svc">
+      <article class="svc-card"><span class="mk">01</span><h3>Connect business objects</h3><p>Customers, products, equipment, processes, projects, assets, etc.</p></article>
+      <article class="svc-card"><span class="mk">02</span><h3>Structure action history</h3><p>Symptoms, candidate causes, actions, targets, expected effects</p></article>
+      <article class="svc-card"><span class="mk">03</span><h3>Build comparison conditions</h3><p>Identify untreated targets similar to the action targets</p></article>
+      <article class="svc-card"><span class="mk">04</span><h3>Trace evidence</h3><p>Link analysis results to source data and action records</p></article>
+      <article class="svc-card"><span class="mk">05</span><h3>Accumulate knowledge</h3><p>Accumulate action results as evidence for the next analysis</p></article>
+    </div>
+    <div class="center-btn"><a class="btn btn-teal btn-sm" href="contact.html?type=diagnosis">Request a Data Diagnosis</a></div>
+  </div>
 </section>
-<!-- ============ 8. 후기 카드: 예측 AI의 질문 vs Causal AI의 질문 (슬라이드 1 도식) ============ -->
-<section aria-labelledby="t-title" class="sec" style="padding-top:0">
-<div class="wrap">
-<div class="testi on-dark" id="testi">
-<div aria-live="polite" class="tq-l">
-<span class="pill grey">Predictive AI asks</span>
-<p class="tq-pred" id="tqPred">What will happen?</p>
-<span aria-hidden="true" class="tq-down"></span>
-<span class="pill dark"><em>Causal AI</em> asks</span>
-</div>
-<div class="tq-r">
-<p class="eyebrow">Prediction AI vs Causal AI</p>
-<h2 id="t-title">From the questions of predictive AI <span class="acc">to the questions of Causal AI</span></h2>
-<p class="lead">As data grows, so does the number of indicators that move together. But the fact that they changed together does not, on its own, tell you whether one is the cause or a result produced by other conditions. Causal AI structures the relationship between actions and outcomes and, through effect estimation that accounts for differences in conditions, provides the evidence needed for decision-making.</p>
-<div aria-live="polite" class="tq-quote"><span aria-hidden="true" class="qm">“</span><p id="tqCausal">What needs to change for the outcome to change?</p></div>
-<p class="tq-who"><b>Causal AI asks</b><span class="en" id="tqIdx">01 / 03</span></p>
-<div aria-label="Select a question comparison" class="tq-dots" role="group">
-<button aria-current="true" aria-label="Comparison 1" type="button"></button>
-<button aria-current="false" aria-label="Comparison 2" type="button"></button>
-<button aria-current="false" aria-label="Comparison 3" type="button"></button>
-</div>
-</div>
-</div>
-</div>
+
+<!-- ============ 8. Agent Core: questions the Agent answers ============ -->
+<section class="sec" aria-labelledby="c-title">
+  <div class="wrap faq">
+    <aside class="help">
+      <div class="help-img"><span class="big">Q1 – Q5</span><span class="sm">Questions the Agent answers</span></div>
+      <div class="help-body">
+        <h3 id="c-title">The questions to ask AI don&rsquo;t start with <span class="acc nw">&ldquo;What will improve?&rdquo;</span></h3>
+        <p>Agent Core&rsquo;s Causal AI complements outcome prediction by answering the questions needed to judge the effect and priority of actions.</p>
+        <a class="btn btn-dark btn-sm" href="contact.html?type=diagnosis">Request a Data Diagnosis</a>
+      </div>
+    </aside>
+    <div class="qa-list">
+      <p class="eyebrow ko">Questions and the answers Causal AI provides</p>
+      <details class="qa" open><summary><span class="qn">Q1</span><span>How much will the outcome change if we act?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>What Causal AI provides</small><p><b>Expected effect and uncertainty</b> before and after the action</p></div></details>
+      <details class="qa"><summary><span class="qn">Q2</span><span>What would have happened if we had not acted?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>What Causal AI provides</small><p><b>Counterfactual outcomes</b> based on comparable conditions</p></div></details>
+      <details class="qa"><summary><span class="qn">Q3</span><span>Which targets should we act on first?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>What Causal AI provides</small><p>Differences in effect by target and <b>priority candidates for review</b></p></div></details>
+      <details class="qa"><summary><span class="qn">Q4</span><span>Of several possible actions, which should come first?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>What Causal AI provides</small><p>A comparison weighing both <b>effect size and level of evidence</b></p></div></details>
+      <details class="qa"><summary><span class="qn">Q5</span><span>Was the improvement after the action a real effect?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>What Causal AI provides</small><p><b>Validation evidence</b> linking action history to measured results</p></div></details>
+    </div>
+  </div>
 </section>
-<!-- ============ 9. FAQ: Causal AI가 답하는 질문 (슬라이드 3) ============ -->
-<section aria-labelledby="c-title" class="sec" style="background:var(--mist)">
-<div class="wrap faq">
-<aside class="help">
-<div class="help-img"><span class="big">Q1 – Q5</span><span class="sm">Questions Causal AI answers</span></div>
-<div class="help-body">
-<h3 id="c-title">The questions to ask AI don’t start with <span class="acc nw">“What will improve?”</span></h3>
-<p>Causal AI complements outcome prediction by answering the questions needed to judge the effect and priority of actions.</p>
-<a class="btn btn-dark btn-sm" href="contact.html?type=diagnosis">Request a Data Diagnosis</a>
-</div>
-</aside>
-<div class="qa-list">
-<p class="eyebrow ko">Questions and the answers Causal AI provides</p>
-<details class="qa" open=""><summary><span class="qn">Q1</span><span>How much will the outcome change if we act?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><small>What Causal AI provides</small><p><b>Expected effect and uncertainty</b> before and after the action</p></div></details>
-<details class="qa"><summary><span class="qn">Q2</span><span>What would have happened if we had not acted?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><small>What Causal AI provides</small><p><b>Counterfactual outcomes</b> based on comparable conditions</p></div></details>
-<details class="qa"><summary><span class="qn">Q3</span><span>Which targets should we act on first?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><small>What Causal AI provides</small><p>Differences in effect by target and <b>priority candidates for review</b></p></div></details>
-<details class="qa"><summary><span class="qn">Q4</span><span>Of several possible actions, which should come first?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><small>What Causal AI provides</small><p>A comparison weighing both <b>effect size and level of evidence</b></p></div></details>
-<details class="qa"><summary><span class="qn">Q5</span><span>Was the improvement after the action a real effect?</span><span aria-hidden="true" class="pm"></span></summary><div class="ans"><small>What Causal AI provides</small><p><b>Validation evidence</b> linking action history to measured results</p></div></details>
-</div>
-</div>
+
+<!-- ============ 9. Trust: trustworthy analysis ============ -->
+<section class="sec" style="background:var(--mist)" aria-labelledby="tr-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Trust</p>
+      <h2 class="h2" id="tr-title">Controls on its own, <span class="acc">governed by limits and approvals.</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">The more authority an agent has, the more control matters. Analysis is verified together with its evidence, and execution is managed through limits and approval.</p>
+    </div>
+  </div>
+  <div class="wrap duo">
+    <div class="plan on-dark">
+      <div class="plan-l">
+        <p class="eyebrow ko">Trustworthy analysis</p>
+        <h3 id="e-title">More important than a single number <span class="acc">is the evidence that makes it trustworthy.</span></h3>
+        <p>An action effect does not end with a single estimate. We present the comparison condition, data scope, interval estimate, and validation results together so the analysis can be reviewed and judged.</p>
+        <a class="btn btn-teal btn-sm" href="contact.html?type=diagnosis">Request a Data Diagnosis</a>
+      </div>
+      <div class="plan-r">
+        <div class="est" role="figure" aria-label="Example diagram showing the estimated action effect together with its interval estimate, relative to the comparison condition">
+          <p class="est-h">An action effect does not end with a single estimate.</p>
+          <div class="est-plot" aria-hidden="true">
+            <span class="est-base"><span>Comparison condition</span></span>
+            <span class="est-gap"></span>
+            <span class="est-lb a">Effect size</span>
+            <span class="est-ci"></span>
+            <span class="est-pt"></span>
+            <span class="est-lb b">Interval estimate</span>
+          </div>
+          <div class="est-legend">
+            <div><i class="i3"></i>Comparison condition: which targets and conditions were compared</div>
+            <div><i class="i1"></i>Effect size: the expected change from the action</div>
+            <div><i class="i2"></i>Uncertainty: the range the estimate may take</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why on-dark">
+      <h3>What to check alongside the results</h3>
+      <ul class="chk">
+        <li><div><b>Effect size</b><span>The expected change from the action</span></div></li>
+        <li><div><b>Uncertainty</b><span>The range the estimate may take</span></div></li>
+        <li><div><b>Comparison condition</b><span>Which targets and conditions were compared</span></div></li>
+        <li><div><b>Validation results</b><span>Whether results hold when the data and analysis conditions change</span></div></li>
+        <li><div><b>Evidence status</b><span>Whether it can serve as evidence or needs further review</span></div></li>
+      </ul>
+      <p class="why-note">A large effect alone is not a reason to recommend immediate action. We check both the size of the effect and the sufficiency of the evidence.</p>
+    </div>
+  </div>
 </section>
-<!-- ============ 10. CTA ============ -->
-<section aria-labelledby="cta-title" class="cta" id="contact" style="background:var(--mist)">
-<div class="wrap">
-<div class="cta-box">
-<div class="cta-l">
-<h2 id="cta-title">From AI that predicts outcomes, to AI that evaluates actions</h2>
-<p>We identify what changes outcomes and compare, based on evidence, how much each action will affect them.</p>
-</div>
-<div class="cta-btns">
-<a class="btn btn-white" href="contact.html?type=diagnosis">Request a Data Diagnosis</a>
-<a class="btn btn-ghost" href="product.html#product">Explore AI Engine</a>
-</div>
-</div>
-</div>
+
+<!-- ============ 10. Trust: the role of AI ============ -->
+<section class="sec" aria-labelledby="f-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow ko">The role of AI</p>
+      <h2 class="h2" id="f-title">AI controls risks within limits; <span class="acc">people make the important decisions.</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">Analytical figures and comparative evidence are produced from predefined rules and analysis results. Generative AI then organizes the context, interpretation, and recommendation text based on those results. Roles are separated so that the same data always yields the same figures and AI never generates numbers arbitrarily.</p>
+    </div>
+    <div class="flow-cap"><span class="en">FROM RESULT TO ACTION</span><b>From analysis results to <span class="acc">control and approval</span></b></div>
+    <ol class="proc">
+      <li><span class="c">01</span><span class="n">STEP 01</span><h3>Analysis results</h3><p>Produced from predefined rules and analysis results</p></li>
+      <li><span class="c">02</span><span class="n">STEP 02</span><h3>Finalize figures &amp; evidence</h3><p>The same data always yields the same figures</p></li>
+      <li><span class="c">03</span><span class="n">STEP 03</span><h3>AI interpretation</h3><p>Generative AI organizes context, interpretation, and recommendation text</p></li>
+      <li><span class="c">04</span><span class="n">STEP 04</span><h3>Permission check</h3><p>Auto-executes within limits; requests approval for high risk</p></li>
+      <li><span class="c">05</span><span class="n">STEP 05</span><h3>Control · tracking</h3><p>Tracks execution results and KPIs and records them in an audit log</p></li>
+    </ol>
+    <div class="who" aria-label="Roles by stage">
+      <div><small>STEP 01 – 02</small>Predefined rules &amp; analysis results</div>
+      <div><small>STEP 03</small>Generative AI</div>
+      <div><small>STEP 04 – 05</small>Agent control · human approval</div>
+    </div>
+    <p class="punch">Start read-only to build trust, move to approval-based execution, <span class="acc">then expand authority to autonomous control within limits.</span></p>
+  </div>
 </section>
+
+<!-- ============ 11. Proof: field validation ============ -->
+<section class="sec" style="background:var(--mist)" aria-labelledby="pr-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow ko">Field validation</p>
+      <h2 class="h2" id="pr-title">Field validation <span class="acc">has confirmed the effect.</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">From identifying root causes to yield improvement and return on investment, we verified the results in numbers.</p>
+    </div>
+    <div class="proof">
+      <div class="pf-c"><span class="v">719%</span><b>Field-validated ROI</b><small>6 months after adoption · surface-mount (SMT) Line 3, electronics manufacturer in Gumi</small></div>
+      <div class="pf-c"><span class="v">+1.8-2.4<small>%p</small></span><b>Semiconductor process yield gain</b><small>Identified the combined effect of equipment pressure deviation and material lot</small></div>
+      <div class="pf-c"><span class="v">99.2%</span><b>Equipment failure prediction training accuracy</b><small>NEXIO manufacturing AX platform · SMT line</small></div>
+      <div class="pf-c"><span class="v">80%+</span><b>Causal inference AI PoC success rate</b></div>
+      <div class="pf-c"><span class="v">5</span><b>Patent applications</b><small>Including document structuring and ontology-based causal graph inference</small></div>
+    </div>
+    <p class="proof-note">ROI, accuracy, and CASE figures: EVA field validation data</p>
+  </div>
+</section>
+
+<!-- ============ 12. Industry cards: applicable decision areas ============ -->
+<section class="sec" id="industry" aria-labelledby="g-title">
+  <div class="wrap">
+    <div class="row-head">
+      <div class="row-head-l">
+        <p class="eyebrow ko dot">Applicable decision areas</p>
+        <h2 class="h2" id="g-title">Applicable to <span class="acc">any area where you need to know <span class="nw">an action&rsquo;s effect.</span></span></h2>
+        <p class="lead">From process improvement in manufacturing, to customer and risk management in finance, to pricing, promotion, and customer experience improvement in retail and commerce, we analyze the relationship between actions and outcomes to provide evidence for decision-making.</p>
+      </div>
+      <a class="more" href="industry.html#industry">Explore Industry Use Cases <span class="arw" aria-hidden="true"></span></a>
+    </div>
+    <div class="ind">
+      <article class="ind-card is-link">
+        <a class="ind-link" href="industry.html#manufacturing" aria-label="Explore Manufacturing Service"></a>
+        <div class="ind-img"><span class="k">AREA 01</span><span class="t">Manufacturing</span></div>
+        <div class="ind-body">
+          <span class="ind-lb">Example question</span>
+          <p class="ind-q">Which equipment or process conditions should be improved first?</p>
+          <span class="ind-sep" aria-hidden="true"></span>
+          <span class="ind-lb">Role of causal inference</span>
+          <p class="ind-r">Compares <b class="nw">effects and priorities by action</b>, such as equipment maintenance, changes to process conditions, and quality responses.</p>
+        </div>
+      </article>
+      <article class="ind-card is-link">
+        <a class="ind-link" href="industry.html#finance" aria-label="Explore Finance Service"></a>
+        <div class="ind-img"><span class="k">AREA 02</span><span class="t">Finance</span></div>
+        <div class="ind-body">
+          <span class="ind-lb">Example question</span>
+          <p class="ind-q">Which credit limits, products, or responses should apply to which customers?</p>
+          <span class="ind-sep" aria-hidden="true"></span>
+          <span class="ind-lb">Role of causal inference</span>
+          <p class="ind-r">Compares the effects of credit limit adjustments, marketing, product offers, and risk management actions <b class="nw">by customer profile</b>.</p>
+        </div>
+      </article>
+      <article class="ind-card">
+        <div class="ind-img"><span class="k">AREA 03</span><span class="t">Retail &amp; Commerce</span></div>
+        <div class="ind-body">
+          <span class="ind-lb">Example question</span>
+          <p class="ind-q">Which promotions, prices, or recommendations actually increased sales and conversions?</p>
+          <span class="ind-sep" aria-hidden="true"></span>
+          <span class="ind-lb">Role of causal inference</span>
+          <p class="ind-r">Analyzes the effects of discounts, coupons, recommendations, and shipping/UX improvements on <b class="nw">conversion, repurchase &amp; customer value</b>.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. CTA ============ -->
+<section class="cta" id="contact" style="background:var(--mist)" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-box">
+      <div class="cta-l">
+        <h2 id="cta-title"><span class="nw">Backs decisions with evidence,</span> <span class="nw">controls risk on its own</span></h2>
+        <p>It uses causal inference to work out causes and action effects, and immediately controls risks within pre-agreed limits.</p>
+      </div>
+      <div class="cta-btns">
+        <a class="btn btn-white" href="contact.html?type=diagnosis">Request a Data Diagnosis</a>
+        <a class="btn btn-ghost" href="product.html#product">Explore AI Agent</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
+
 <footer class="foot">
 <div class="wrap">
 <div class="foot-top">
@@ -816,7 +958,7 @@ html[lang="en"] .hero-copy{max-width:760px}
 </div>
 <div class="foot-right">
 <nav aria-label="Footer menu" class="foot-menus">
-<div><h4>Product</h4><ul><li><a href="product.html#ai-engine-document">AI Engine Document</a></li><li><a href="product.html#ai-engine-factory">AI Engine Factory</a></li></ul></div>
+<div><h4>Product</h4><ul><li><a href="product.html#ai-document-agent">AI Document Agent</a></li><li><a href="product.html#ai-factory-agent">AI Factory Agent</a></li></ul></div>
 <div><h4>Industry</h4><ul><li><a href="industry.html#manufacturing">Manufacturing</a></li><li><a href="industry.html#finance">Finance</a></li></ul></div>
 <div><h4>Resource</h4><ul><li><a href="rnd.html#rnd">R&amp;D</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="company.html#about">About</a></li><li><a href="company.html#news">News</a></li></ul></div>
@@ -843,27 +985,6 @@ html[lang="en"] .hero-copy{max-width:760px}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);btn.focus();}});
 
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* 후기 카드: 예측 AI 질문 -> Causal AI 질문 3쌍 */
-  var pairs=[
-    ['What will happen?','What needs to change for the outcome to change?'],
-    ['What are the risk and the expected outcome?','What is the difference between acting and not acting?'],
-    ['Detects warning signals','Compares action priorities and improvement directions']
-  ];
-  var pred=document.getElementById('tqPred'),cau=document.getElementById('tqCausal'),idx=document.getElementById('tqIdx');
-  var dots=[].slice.call(document.querySelectorAll('.tq-dots button')),cur=0,timer=0,testi=document.getElementById('testi');
-  function show(i){
-    cur=(i+pairs.length)%pairs.length;
-    pred.textContent=pairs[cur][0];cau.textContent=pairs[cur][1];idx.textContent='0'+(cur+1)+' / 03';
-    [pred,cau].forEach(function(el){el.classList.remove('tq-anim');void el.offsetWidth;el.classList.add('tq-anim');});
-    dots.forEach(function(d,k){d.setAttribute('aria-current',k===cur?'true':'false');});
-  }
-  dots.forEach(function(d,k){d.addEventListener('click',function(){show(k);restart();});});
-  function restart(){clearInterval(timer);if(!reduce)timer=setInterval(function(){show(cur+1);},5200);}
-  testi.addEventListener('mouseenter',function(){clearInterval(timer);});
-  testi.addEventListener('mouseleave',restart);
-  testi.addEventListener('focusin',function(){clearInterval(timer);});
-  restart();
 
   /* 히어로 캔버스: 상관관계 네트워크 속 하나의 인과 경로(조치 -> 결과) */
   var cv=document.getElementById('graph');if(!cv||!cv.getContext)return;

@@ -195,7 +195,7 @@ button{font:inherit}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(-52px,-4vw,-36px);position:relative;z-index:2}
 .stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;display:grid;gap:8px;align-content:start;box-shadow:0 22px 50px -36px rgba(11,43,58,.6)}
 .stat b{font-family:var(--f-en);font-size:clamp(24px,1vw + 16px,32px);font-weight:600;color:var(--navy);letter-spacing:-0.02em;line-height:1.15;font-variant-numeric:tabular-nums}
-.stat:nth-child(4) b{color:var(--warn)}
+.stat.warn b{color:var(--warn)}
 .stat span{font-size:13.5px;line-height:1.6}
 .src{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:right}
 
@@ -374,7 +374,7 @@ html[lang="en"] .hero-copy{max-width:760px}
 <nav aria-label="Main menu" class="nav" id="nav">
 <ul class="gnb">
 <li><a class="m" href="product.html#product">Product</a>
-<ul class="sub"><li><a href="product.html#ai-engine-document">AI Engine Document</a></li><li><a href="product.html#ai-engine-factory">AI Engine Factory</a></li></ul></li>
+<ul class="sub"><li><a href="product.html#ai-document-agent">AI Document Agent</a></li><li><a href="product.html#ai-factory-agent">AI Factory Agent</a></li></ul></li>
 <li><a class="m" href="industry.html#industry">Industry</a>
 <ul class="sub"><li><a href="industry.html#manufacturing">Manufacturing</a></li><li><a href="industry.html#finance">Finance</a></li></ul></li>
 <li class="is-on"><a aria-current="page" class="m" href="#rnd">Resource</a>
@@ -415,7 +415,7 @@ html[lang="en"] .hero-copy{max-width:760px}
 </div>
 <div class="foot-right">
 <nav aria-label="Footer menu" class="foot-menus">
-<div><h4>Product</h4><ul><li><a href="product.html#ai-engine-document">AI Engine Document</a></li><li><a href="product.html#ai-engine-factory">AI Engine Factory</a></li></ul></div>
+<div><h4>Product</h4><ul><li><a href="product.html#ai-document-agent">AI Document Agent</a></li><li><a href="product.html#ai-factory-agent">AI Factory Agent</a></li></ul></div>
 <div><h4>Industry</h4><ul><li><a href="industry.html#manufacturing">Manufacturing</a></li><li><a href="industry.html#finance">Finance</a></li></ul></div>
 <div><h4>Resource</h4><ul><li><a href="#rnd">R&amp;D</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="company.html#about">About</a></li><li><a href="company.html#news">News</a></li></ul></div>
@@ -441,6 +441,88 @@ html[lang="en"] .hero-copy{max-width:760px}
    ===================================================================== */
 var WHITEPAPERS = [
   {
+    id: "causal-ontology",
+    date: "2026-11",
+    category: "Ontology & Causal Graphs",
+    title: "Why a knowledge graph alone cannot tell you what to do",
+    subtitle: "From connected data to “causal ontology”",
+    lead: "A knowledge graph tells you what is connected, but not what to change. Drawing on EVA's KOSI PoC, this paper introduces a “causal ontology” approach that separates descriptive from causal relations and treats every causal edge as a claim with its own evidence and approval history.",
+    card: "EVA's causal ontology white paper: it adds causal claims, evidence grades and expert review to a knowledge graph, turning connected data into evidence that can support decisions.",
+    tags: ["Causal ontology", "Knowledge graph", "Causal claims", "Confounders", "GraphRAG"],
+    doc: { title: "Causal Ontology White Paper", lang: "English", pages: 15, format: "PDF · A4", size: "1.0MB",
+           file: "EVA_WhitePaper_CausalOntology_EN.pdf" },
+    evidence: "Knowledge graph and causal levels L3–L4 of the proof of concept built for the Korea Small Business Institute (KOSI), AI+ OpenData Challenge, Task 4, 2026",
+    stats: [
+      { v: "2,035,733", t: "firm nodes in the PoC knowledge graph, loaded with 3.8 million edges" },
+      { v: "9", t: "confounders in the causal graph, fixed by domain experts on 8 August 2026" },
+      { v: "4/4", t: "DoWhy refutation tests passed in the 2022 and 2023 cohorts" },
+      { v: "3,593 / 24,293", t: "nodes / edges in the PoC document graph that feeds the knowledge graph" }
+    ],
+    statsSource: "Source: White paper, p.3 Summary",
+    intro: {
+      heading: "Does connected data tell you what to change?",
+      paragraphs: [
+        "Knowledge graphs have become the standard way to connect what an organization knows: which firm received which program, which machine produced which batch, which document mentions which regulation. Graph-based retrieval (GraphRAG) then lets a language model follow those links instead of guessing from text.",
+        "But a graph answers one kind of question: what is connected to what. Decision-makers ask a different one: what should we change, and what will happen if we do? This white paper introduces the <b>causal ontology</b>, which closes that gap.",
+        "A causal ontology types relations as descriptive or causal, and its design does not allow a correlation to be promoted into a cause. Every causal edge is a claim with its own evidence (knowledge, statistics, time order, experiments, expert review), an evidence grade and an approval history, and experts review only the edges on which the evidence disagrees. When a question cannot be identified from the graph, the system says so and names the data that would make it answerable.",
+        "The paper shows where this method, for which EVA has filed a patent application, was applied in the Korea Small Business Institute (KOSI) PoC, and states what has not been measured yet, such as the graph's contribution to the confounder set, the reduction in review load and the accuracy of edge directions."
+      ]
+    },
+    points: [
+      { title: "What a knowledge graph can and cannot answer", pages: [4, 5],
+        body: "A graph stores what was observed, P(Y | T); decisions need the outcome of an intervention, P(Y | do(T)). Using the KOSI PoC case in which supported firms grew more slowly, the paper shows why accurate links alone cannot separate a selection rule from an effect." },
+      { title: "From ontology to causal variables", pages: [6, 7],
+        body: "In EVA's engine design, four layers (upper, domain, enterprise and instance) with invariants let a new industry change only the domain layer while the engine stays the same. Turning an attribute into a variable also requires fixing the unit of analysis, time resolution, aggregation and lag, and values observed after the outcome are excluded as leakage." },
+      { title: "Causal claims and selective expert review", pages: [8, 9],
+        body: "EVA's engine design models causal statements as first-class claims that record evidence, status, evidence grade and version, and a statistical association is never promoted into a cause automatically. Because observational data only recovers an equivalence class, the engine combines evidence and sends only the edges with conflicting evidence to the expert review queue." },
+      { title: "Fixing the confounders in the KOSI PoC", pages: [10, 11],
+        body: "A knowledge graph of 2,035,733 firm nodes supplied candidate confounders, and a causal graph with nine expert-fixed confounders passed four of four refutation tests in both cohorts. The paper also covers what the engine returns instead of a number when the graph cannot decide: the reason and the additional data required." },
+      { title: "Answering with paths, and stating what is not yet measured", pages: [12],
+        body: "For causal-path, counterfactual and mediation queries, the graph supplies the path, the causal kernel supplies the numbers, and the language model only formalizes the question and phrases the answer. The graph's contribution, the reduction in review load and edge-direction accuracy have not been measured yet; the paper sets out how they will be." }
+    ]
+  },
+  {
+    id: "document-ast",
+    date: "2026-11",
+    category: "Structured Document AI",
+    title: "Why enterprise AI still cannot read your documents",
+    subtitle: "From text chunks to “Document AST”",
+    lead: "Language models have made it easy to ask questions of documents, but not to know whether the answer is right. Drawing on the document layer of EVA's KOSI PoC, this paper introduces the “Document AST”, which reads a document as a tree that records the position and source of every value, rather than as text chunks.",
+    card: "EVA's structured document AI white paper: it reads notices, regulations and manuals as trees that record position and source, and passes only verified values on to retrieval, the knowledge graph and causal analysis.",
+    tags: ["Document AST", "Structured document AI", "RAG", "Evidence grades", "HWP · HWPX"],
+    doc: { title: "Document AST White Paper", lang: "English", pages: 15, format: "PDF · A4", size: "1.0MB",
+           file: "EVA_WhitePaper_DocumentAST_EN.pdf" },
+    evidence: "Document layer (L1) of the proof of concept built for the Korea Small Business Institute (KOSI), AI+ OpenData Challenge, Task 4 “Policy Effect Prediction Analysis”, 2026",
+    stats: [
+      { v: "1,977", t: "original notice documents (1.1 GB) added to the KOSI PoC so that conditions could be read from the source" },
+      { v: "3,593 / 24,293", t: "nodes / edges in the PoC document graph (Neo4j)" },
+      { v: "0", t: "numbers in the PoC decision report generated by the language model" },
+      { v: "0", t: "external LLM APIs in normal operation – models are self-hosted" }
+    ],
+    statsSource: "Source: White paper, p.3 Summary",
+    intro: {
+      heading: "Why does enterprise AI miss the tables and conditions in documents?",
+      paragraphs: [
+        "Most institutional knowledge still lives in documents: notices, regulations, contracts, manuals and inspection reports. The common recipe, retrieval-augmented generation (RAG), cuts text into fixed-length pieces and retrieves them, scattering table cells that only mean something together with their headers, conditions that apply inside one section, footnotes that override the paragraph above, and the page numbers an auditor needs.",
+        "A model that receives fragments still answers fluently, and that is the danger. This white paper introduces the <b>Document AST</b>: structure first, retrieval second.",
+        "Like the abstract syntax tree of a compiler, the Document AST represents a document as a tree of document, section, paragraph, table, row and cell, and every node records where it came from, which model produced it and how confident that model was. In EVA's design, function-separated small language models each do one job, and a verifier checks extracted values against the source before anything moves downstream.",
+        "The paper describes this method, for which EVA has filed a patent application, reports what the document layer delivered in the Korea Small Business Institute (KOSI) PoC, and states what has not been measured yet, such as a head-to-head benchmark against chunk-based retrieval, together with how that measurement will be run."
+      ]
+    },
+    points: [
+      { title: "Five ways a document gets lost in chunk-based retrieval", pages: [4, 5],
+        body: "Fixed-length chunking causes five structural failures: lost context, flattened tables, lost hierarchy and references, no location, and per-template rules that break with every new layout. Using a program notice with two support tracks, the paper shows how an answer can find an amount without knowing which track it belongs to." },
+      { title: "The Document AST: reading documents as typed trees", pages: [6, 7],
+        body: "Documents, sections, paragraphs, lists, tables, rows, cells and footnotes become typed nodes. Every node follows one contract that records its position in the source file (locator), its producer (extractor), its confidence and flags, and parsing the same document again yields the same identifiers." },
+      { title: "A trust pipeline built from six roles", pages: [8, 9],
+        body: "EVA's design assigns six roles (segmentation, global context, schema-constrained extraction, entity and relation extraction, verification and a fallback path) to small models instead of one large model. A schema guarantees the format, a source check confirms the facts, and values that fail verification are never used as evidence downstream. Separating roles also makes on-premises deployment possible." },
+      { title: "Evidence grades: the weakest link decides", pages: [10],
+        body: "In EVA's design, the document layer measures its own losses (block coverage, the share of unclassified content, table consistency and the share of text from OCR) and condenses them into a grade from A to D. When values are combined, the lowest grade is kept rather than the average, so weak evidence is not hidden behind strong evidence." },
+      { title: "Evidence from the KOSI PoC, and what is not yet measured", pages: [11, 12],
+        body: "The PoC added 1,977 original notice documents (1.1 GB) to the 833 notices in the challenge data, parsed them into Document ASTs and built a document graph of 3,593 nodes and 24,293 edges. A head-to-head comparison with chunk-based retrieval has not been run yet, so no accuracy gain is reported; the paper sets out how it will be measured." }
+    ]
+  },
+  {
     id: "causal-policy-analytics",
     date: "2026-10",
     category: "Public Policy AI",
@@ -456,7 +538,7 @@ var WHITEPAPERS = [
       { v: "2,035,733", t: "firms in the service layer, 210 programs, 833 notices – none dropped" },
       { v: "4/4", t: "DoWhy refutation tests passed in the 2022 and 2023 cohorts (target 3 / 4)" },
       { v: "2.6–11.9%", t: "firm-level CATE error, 8 of 8 outcome–cohort combinations within the 15% target" },
-      { v: "−3.56%p", t: "sales-growth estimate (2022 cohort) – and the reason it must not be read as “harm”" }
+      { v: "−3.56%p", warn: true, t: "sales-growth estimate (2022 cohort) – and the reason it must not be read as “harm”" }
     ],
     statsSource: "Source: White paper, p.3 Summary",
     intro: {
@@ -582,7 +664,7 @@ var WHITEPAPERS = [
       '</div><div class="dhero-r"><button class="cover-img" type="button" data-view="1" aria-label="Browse the white paper from the cover"><img src="' + d + 'cover.jpg" alt="' + esc(p.doc.title) + ' cover" width="520" height="736"></button></div></div>' +
       '</div></section>';
     if (p.stats && p.stats.length){
-      h += '<div class="wrap"><div class="stats">' + p.stats.map(function(s){ return '<div class="stat"><b>' + esc(s.v) + '</b><span>' + esc(s.t) + '</span></div>'; }).join("") + '</div>' +
+      h += '<div class="wrap"><div class="stats">' + p.stats.map(function(s){ return '<div class="stat' + (s.warn ? ' warn' : '') + '"><b>' + esc(s.v) + '</b><span>' + esc(s.t) + '</span></div>'; }).join("") + '</div>' +
         '<p class="src">' + esc(p.statsSource) + '</p></div>';
     }
     h += '<section class="dsec"><div class="wrap two"><div class="two-h"><p class="eyebrow ko dot">About This White Paper</p><h2>' + esc(p.intro.heading) + '</h2></div><div class="prose">' +

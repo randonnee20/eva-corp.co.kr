@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <link href="assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
-<title>EVA Product</title>
+<title>EVA Product | AI Agent</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -480,6 +480,333 @@ button.btn-ghost{background:transparent}
 }
 @media (max-width:640px){ .hv{max-width:320px} .hv-chart{max-width:360px} }
 </style>
+<style>
+/* ===== 2026.12 AI Agent 개편: 추가 컴포넌트 (기존 토큰·카드 스타일 재사용) ===== */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.two.wide-l{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.two.wide-r{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.ipb{display:inline-flex;align-items:center;justify-self:start;font-size:12px;font-weight:700;color:var(--teal-dk);background:var(--teal-soft);border:1px solid #CBE9E5;border-radius:999px;padding:4px 10px;line-height:1.3}
+.fnote{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.punch2{margin-top:clamp(28px,4vw,40px);border-radius:14px;background:var(--navy);color:var(--on-dark);padding:20px 24px;font-size:clamp(16px,.5vw + 13px,19px);font-weight:700;line-height:1.6;letter-spacing:-0.02em;text-align:center}
+.punch2 .acc{color:var(--teal-hi)}
+
+/* 비교 표 */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);font-size:15px}
+.cmp th,.cmp td{padding:16px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--line);line-height:1.65}
+.cmp thead th{border-top:0;font-size:13.5px;font-weight:700;color:var(--muted);background:var(--mist)}
+.cmp thead th.us{background:var(--navy);color:var(--teal-hi)}
+.cmp tbody th{width:150px;font-size:14px;font-weight:700;color:var(--ink);background:#FAFCFC}
+.cmp td b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:4px}
+.cmp td.us{background:var(--teal-soft)}
+.cmp td.us b{color:var(--teal-dk)}
+.cmp td small{display:block;color:var(--body);font-size:14px}
+.cmp-wrap{overflow-x:auto;border-radius:14px}
+.cmp.q td:first-child{font-weight:700;color:var(--ink)}
+
+/* 핵심 기술 4 */
+.tech4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tc{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:24px 22px;display:grid;gap:10px;align-content:start}
+.tc h3{font-size:18px}
+.tc p{font-size:14.5px;line-height:1.75}
+.tc .eff{border-top:1px dashed #C9D7DE;padding-top:10px;font-size:14px;font-weight:600;color:var(--teal-dk);line-height:1.6}
+
+/* 플랫폼 스택 (HTML) */
+.stk{display:grid;gap:10px}
+.stk-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:stretch}
+.stk-l{border-radius:10px;background:var(--mist);border:1px solid var(--line);padding:12px 14px;display:grid;align-content:center;gap:2px}
+.stk-l .n{font-family:var(--f-en);font-size:12.5px;font-weight:600;color:var(--teal)}
+.stk-l b{font-family:var(--f-en);font-size:14.5px;color:var(--ink);line-height:1.35}
+.stk-row.core .stk-l{background:var(--navy);border-color:var(--navy)}
+.stk-row.core .stk-l .n{color:var(--teal-hi)}
+.stk-row.core .stk-l b{color:var(--on-dark)}
+.stk-i{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+.stk-i div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px;align-content:center;background:var(--paper)}
+.stk-i b{font-family:var(--f-en);font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.stk-i span{font-size:12.5px;color:var(--teal-dk);font-weight:600;line-height:1.45}
+
+/* 아키텍처 (HTML) */
+.arch{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px;align-items:stretch}
+.arch-m{display:grid;gap:0}
+.al{border-radius:12px;border:1px solid var(--line);background:var(--paper);padding:16px 18px;display:grid;gap:10px}
+.al > small{font-family:var(--f-en);font-size:11.5px;letter-spacing:.16em;font-weight:600;color:var(--teal)}
+.al > b{font-size:16.5px;color:var(--ink);letter-spacing:-0.02em}
+.al.l-ui{background:var(--mist)}
+.al.l-orc{background:#F7FBFB}
+.al.l-core{background:var(--teal-soft);border:2px solid var(--teal)}
+.al.l-data{background:var(--mist)}
+.al .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.al .apps div{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 14px;display:grid;gap:2px}
+.al .apps b{font-family:var(--f-en);font-size:14.5px;color:var(--ink)}
+.al .apps span{font-size:13px;color:var(--body)}
+.al .seq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px;font-weight:600;color:var(--ink)}
+.al .seq span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.al .seq i{width:12px;height:8px;position:relative;display:inline-block}
+.al .seq i::before{content:"";position:absolute;left:0;right:2px;top:50%;height:2px;margin-top:-1px;background:var(--teal)}
+.al .seq i::after{content:"";position:absolute;right:1px;top:50%;width:6px;height:6px;margin-top:-3px;border-top:2px solid var(--teal);border-right:2px solid var(--teal);transform:rotate(45deg)}
+.eng3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.eng{border:1px solid #CBE9E5;background:var(--paper);border-radius:10px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.eng b{font-family:var(--f-en);font-size:14.5px;color:var(--teal-dk)}
+.eng ul{margin:0;padding-left:16px;display:grid;gap:2px;font-size:13px;line-height:1.5;color:var(--ink)}
+.al-dn{height:18px;display:grid;place-items:center}
+.al-dn i{width:2px;height:14px;background:#9FB9BD;position:relative}
+.al-dn i::after{content:"";position:absolute;left:50%;bottom:0;width:7px;height:7px;margin-left:-4px;border-right:2px solid #9FB9BD;border-bottom:2px solid #9FB9BD;transform:rotate(45deg)}
+.arch-g{border-radius:12px;background:var(--navy);padding:18px 16px;display:grid;gap:10px;align-content:start}
+.arch-g small{font-family:var(--f-en);font-size:11.5px;letter-spacing:.16em;font-weight:600;color:var(--teal-hi)}
+.arch-g b{color:var(--on-dark);font-size:16px}
+.arch-g ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+.arch-g li{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:8px;padding:9px 12px;color:var(--on-dark);font-size:13.5px;font-weight:600;line-height:1.45}
+.loop{margin-top:12px;border-radius:12px;border:1.5px dashed var(--teal);background:var(--paper);padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;color:var(--ink)}
+.loop b{color:var(--teal-dk);font-size:14px}
+
+/* 4계층: 에이전트 계층 + 거버넌스 띠 */
+.ly.l-ag{background:#FFFFFF;border:2px solid var(--teal)}
+.ly.l-ag .ly-h small{color:var(--teal-dk)}
+.gov{margin-top:14px;border-radius:14px;background:var(--navy);padding:18px 22px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center}
+.gov > div:first-child{display:grid;gap:2px}
+.gov small{font-family:var(--f-en);font-size:11.5px;letter-spacing:.16em;font-weight:600;color:var(--teal-hi)}
+.gov b{color:var(--on-dark);font-size:16px}
+.gov .chips .chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:var(--on-dark)}
+
+/* 비용 카드 */
+.cost{border-radius:16px;background:var(--navy);padding:clamp(22px,3vw,30px);display:grid;gap:16px;align-content:start;position:relative;overflow:hidden}
+.cost h3{color:var(--on-dark);font-size:18px}
+.cost-i{display:grid;gap:2px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+.cost-i .v{font-family:var(--f-en);font-size:clamp(26px,1.4vw + 16px,34px);font-weight:600;color:var(--teal-hi);line-height:1.15;letter-spacing:-0.01em}
+.cost-i .v span{font-family:var(--f-kr);font-size:.6em;font-weight:700;margin-left:2px}
+.cost-i b{color:var(--on-dark);font-size:15px}
+.cost-i small{color:var(--on-dark-2);font-size:12.5px}
+.cost .tail{color:var(--on-dark);font-weight:700;font-size:15px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+
+/* 세 가지 질문 */
+.q3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.qq{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);display:grid;grid-template-rows:auto auto 1fr}
+.qq-h{background:var(--mist);padding:16px 20px;display:grid;gap:4px}
+.qq-h small{font-family:var(--f-en);font-size:11.5px;letter-spacing:.16em;font-weight:600;color:var(--warn)}
+.qq-h b{font-size:17px;color:var(--ink)}
+.qq-q{padding:18px 20px 6px;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5;letter-spacing:-0.02em}
+.qq-b{padding:6px 20px 20px;display:grid;gap:12px;align-content:start}
+.qq-b > span{font-size:14px;color:var(--body)}
+.qq-if{border-radius:10px;background:var(--teal-soft);border:1px solid #CBE9E5;padding:12px 14px;display:grid;gap:2px}
+.qq-if small{font-size:12px;font-weight:700;color:var(--teal-dk)}
+.qq-if p{font-size:15px;font-weight:700;color:var(--ink);line-height:1.5}
+
+/* 요청 · 기능 */
+.req{display:grid;gap:10px}
+.req q{display:block;quotes:none;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:14px 16px;font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.55}
+.req q::before{content:"요청";display:inline-block;margin-right:10px;font-size:12px;font-weight:700;color:var(--teal-dk);background:var(--teal-soft);border-radius:6px;padding:2px 8px;vertical-align:2px}
+.cap4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.cap4 div{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 18px;display:grid;gap:4px}
+.cap4 b{font-size:16px;color:var(--ink)}
+.cap4 span{font-size:14px;line-height:1.6}
+.cap4 div:nth-child(3){border-color:#BFE4DF;background:var(--teal-soft)}
+.cap4 div:nth-child(4){border-color:#F2CDB8;background:#FDF5F0}
+.shot{margin:0;display:grid;gap:10px;justify-items:center}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 26px 50px -34px rgba(11,43,58,.55);background:var(--paper)}
+.shot.phone img{max-width:380px}
+.shot figcaption{font-size:12.5px;color:var(--muted);text-align:center}
+
+/* 내비게이션: 입력 -> 에이전트 -> 출력 */
+.nav3{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,.9fr) 40px minmax(0,1.2fr);gap:8px;align-items:center}
+.nav3 > .arw{justify-self:center}
+.n-in{display:grid;gap:8px}
+.n-in div{border:1px solid var(--line);border-radius:10px;background:var(--mist);padding:10px 14px;display:grid;gap:1px}
+.n-in b{font-family:var(--f-en);font-size:14px;color:var(--ink)}
+.n-in span{font-size:13px;color:var(--body)}
+.n-ag{border-radius:14px;background:var(--navy);padding:18px 16px;display:grid;gap:8px}
+.n-ag > small{font-family:var(--f-en);font-size:11.5px;letter-spacing:.16em;font-weight:600;color:var(--teal-hi);text-align:center}
+.n-ag > b{color:var(--on-dark);text-align:center;font-size:16px;margin-bottom:4px}
+.n-ag span{border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--on-dark);font-size:14px;font-weight:600;padding:9px 12px;text-align:center}
+.n-ag span:last-child{background:var(--teal);border-color:var(--teal)}
+.n-out{display:grid;gap:12px}
+.n-out figure{margin:0;display:grid;gap:6px}
+.n-out figure b{font-size:14px;color:var(--ink)}
+.n-out img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+
+/* 7단계 흐름 */
+.f7{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;counter-reset:f}
+.f7 li{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 12px;display:grid;gap:6px;align-content:start;text-align:center;justify-items:center;counter-increment:f;position:relative}
+.f7 li::before{content:counter(f);width:32px;height:32px;border-radius:50%;background:var(--teal-dk);color:var(--on-dark);font-family:var(--f-en);font-size:13px;font-weight:600;display:grid;place-items:center}
+.f7 li.on{border-color:var(--teal);background:var(--teal-soft)}
+.f7 li.end::before{background:var(--navy)}
+.f7 b{font-size:15px;color:var(--ink)}
+.f7 span{font-size:12.5px;line-height:1.55}
+.f7-note{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;border-radius:10px;background:var(--mist);padding:12px 16px;font-size:14px;color:var(--ink)}
+.f7-note b{color:var(--teal-dk)}
+
+/* 위험 제어 */
+.rsteps{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rsteps li{border-radius:12px;background:var(--paper);border:1px solid var(--line);padding:14px 14px;display:grid;gap:4px;align-content:start}
+.rsteps li b{font-size:15px;color:var(--ink)}
+.rsteps li b span{font-family:var(--f-en);color:var(--teal);margin-right:6px}
+.rsteps li small{font-size:13px;line-height:1.55;color:var(--body)}
+.risk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rk{border-radius:14px;border:1px solid var(--line);background:var(--paper);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.rk-h{padding:16px 20px;display:grid;gap:2px}
+.rk-h small{font-family:var(--f-en);font-size:11.5px;letter-spacing:.16em;font-weight:600}
+.rk-h b{font-size:17px}
+.rk.low .rk-h{background:var(--teal-soft)}.rk.low small{color:var(--teal-dk)}.rk.low .rk-h b{color:var(--teal-dk)}
+.rk.mid .rk-h{background:#FFF6E5}.rk.mid small{color:#B7791F}.rk.mid .rk-h b{color:#8A5A12}
+.rk.high .rk-h{background:#FBEDE5}.rk.high small{color:var(--warn)}.rk.high .rk-h b{color:#A44515}
+.rk dl{margin:0;padding:16px 20px 20px;display:grid;gap:4px}
+.rk dt{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:6px}
+.rk dt:first-child{margin-top:0}
+.rk dd{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink)}
+
+/* 사용 사례 */
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ucc{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:22px 22px;display:grid;gap:10px;align-content:start}
+.ucc h3{font-size:18px}
+.ucc q{display:block;quotes:none;background:var(--mist);border-radius:8px;padding:9px 12px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.ucc p{font-size:14px;line-height:1.65}
+.ucc .out{border-top:1px dashed #C9D7DE;padding-top:10px;font-size:13.5px;font-weight:600;color:var(--teal-dk);line-height:1.6}
+.ucc .out small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+
+/* 라인업 */
+.ag4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.ag4 div{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px 16px;display:grid;gap:4px;align-content:start}
+.ag4 div:first-child{border:2px solid var(--teal);background:var(--teal-soft)}
+.ag4 small{font-size:12px;font-weight:700;color:var(--teal-dk)}
+.ag4 b{font-size:15.5px;color:var(--ink)}
+.ag4 span{font-size:13px;line-height:1.55}
+.ag-base{margin-top:10px;border-radius:12px;background:var(--navy);color:var(--on-dark);padding:12px 16px;text-align:center;font-weight:700;font-size:14.5px}
+.ag-base span{color:var(--teal-hi);font-family:var(--f-en);margin-right:8px}
+
+/* 검증 */
+.vrf{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:18px;align-items:start}
+.vrf-r{display:grid;gap:12px}
+.prio{display:grid;gap:8px}
+.prio div{border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.prio span{font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px}
+.prio .ok{background:var(--teal-soft);color:var(--teal-dk)}
+.prio .mid{background:#FFF6E5;color:#8A5A12}
+.prio .hold{background:#EEF2F4;color:#56676F}
+.kv{border-radius:12px;background:var(--mist);padding:14px 16px;display:grid;gap:4px;font-size:14px;line-height:1.65}
+.kv b{color:var(--ink)}
+
+/* 가치 · 이익 */
+.val{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vc{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:22px;display:grid;gap:8px;align-content:start}
+.vc h3{font-size:17.5px}
+.vc p{font-size:14.5px;line-height:1.7}
+.vc .eff{border-top:1px dashed #C9D7DE;padding-top:10px;font-size:13.5px;font-weight:600;color:var(--teal-dk)}
+.vc .eff small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.pf-l{display:grid;gap:8px}
+.pf-l div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;background:var(--paper)}
+.pf-l b{font-size:15px;color:var(--ink)}
+.pf-l span{font-size:14px}
+.calc{border-radius:14px;background:var(--navy);padding:22px 24px;display:grid;gap:14px;align-content:center}
+.calc-r{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.calc-r div{display:grid;justify-items:center;gap:2px}
+.calc-r b{font-family:var(--f-en);font-size:clamp(24px,1.2vw + 16px,32px);font-weight:600;color:var(--on-dark);line-height:1.1}
+.calc-r div:last-child b{color:var(--teal-hi)}
+.calc-r small{color:var(--on-dark-2);font-size:12.5px}
+.calc-r i{font-style:normal;color:var(--on-dark-2);font-size:22px}
+.calc q{display:block;quotes:none;color:var(--on-dark);font-size:16px;font-weight:700;text-align:center;line-height:1.55}
+.calc small.c{color:var(--on-dark-2);font-size:12px;text-align:center}
+.chain{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.chain span{border-radius:999px;border:1px solid var(--line);background:var(--paper);padding:8px 14px;font-size:14px;font-weight:700;color:var(--ink)}
+.chain span:last-child{background:var(--teal);border-color:var(--teal);color:var(--on-dark)}
+.chain i{width:16px;height:10px;position:relative;display:inline-block}
+.chain i::before{content:"";position:absolute;left:0;right:2px;top:50%;height:2px;margin-top:-1px;background:#9FB9BD}
+.chain i::after{content:"";position:absolute;right:1px;top:50%;width:6px;height:6px;margin-top:-3px;border-top:2px solid #9FB9BD;border-right:2px solid #9FB9BD;transform:rotate(45deg)}
+
+/* 실증 */
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rf{border-radius:14px;background:var(--navy);padding:24px 22px;display:grid;gap:4px;align-content:start}
+.rf .v{font-family:var(--f-en);font-size:clamp(32px,1.8vw + 18px,44px);font-weight:600;color:var(--teal-hi);line-height:1.1}
+.rf b{color:var(--on-dark);font-size:16px}
+.rf small{color:var(--on-dark-2);font-size:13px;line-height:1.55}
+.cases{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.case{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:22px;display:grid;gap:12px;align-content:start}
+.case-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.case-h small{font-family:var(--f-en);font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--teal)}
+.case-h b{font-size:17px;color:var(--ink)}
+.case-h .v{font-family:var(--f-en);font-size:24px;font-weight:600;color:var(--teal-dk)}
+.case dl{margin:0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px 12px}
+.case dt{font-size:13px;font-weight:700;color:var(--muted)}
+.case dd{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink)}
+
+/* 도입 */
+.sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.sp dl{margin:0;display:grid;grid-template-columns:84px minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.sp dt,.sp dd{margin:0;padding:12px 14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55}
+.sp dt:first-of-type,.sp dd:first-of-type{border-top:0}
+.sp dt{background:var(--mist);font-weight:700;color:var(--muted)}
+.sp dd{color:var(--ink);font-weight:600}
+.sp .why3{margin-top:16px}
+.stage4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stage4 > li{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:18px 18px 20px;display:grid;gap:8px;align-content:start}
+.stage4 > li:last-child{background:var(--navy);border-color:var(--navy)}
+.stage4 > li > small{font-family:var(--f-en);font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.08em}
+.stage4 > li > b{font-size:16.5px;color:var(--ink)}
+.stage4 > li > em{font-style:normal;font-size:13px;font-weight:700;color:var(--teal-dk)}
+.stage4 ul{margin:0;padding-left:16px;display:grid;gap:2px;font-size:13.5px;line-height:1.6}
+.stage4 > li:last-child > small,.stage4 > li:last-child > em{color:var(--teal-hi)}
+.stage4 > li:last-child > b{color:var(--on-dark)}
+.stage4 > li:last-child ul{color:var(--on-dark-2)}
+.bn3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bn{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);display:grid;grid-template-rows:auto 1fr}
+.bn img{display:block;width:100%;height:120px;object-fit:cover}
+.bn div{padding:18px 20px 20px;display:grid;gap:8px;align-content:start}
+.bn small{font-family:var(--f-en);font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--teal)}
+.bn b{font-size:17px;color:var(--ink)}
+.bn p{font-size:14px;line-height:1.65}
+
+/* 권한 구분 · 활용 사례 (Document) */
+.auth2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.au{border-radius:14px;border:1px solid var(--line);padding:20px 22px;display:grid;gap:10px;align-content:start;background:var(--paper)}
+.au.auto{background:var(--teal-soft);border-color:#CBE9E5}
+.au.appr{background:#FDF5F0;border-color:#F2CDB8}
+.au small{font-family:var(--f-en);font-size:11.5px;letter-spacing:.16em;font-weight:600}
+.au.auto small{color:var(--teal-dk)}.au.appr small{color:var(--warn)}
+.au b{font-size:18px;color:var(--ink)}
+.au p{font-size:14.5px;line-height:1.65}
+.esg{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1.2fr) 32px minmax(0,1fr);gap:10px;align-items:stretch}
+.esg > .arw{align-self:center;justify-self:center}
+.esg div{border-radius:12px;border:1px solid var(--line);background:var(--paper);padding:14px 16px;display:grid;gap:4px;align-content:center;text-align:center}
+.esg div:nth-child(3){background:var(--navy);border-color:var(--navy)}
+.esg div:nth-child(3) b{color:var(--on-dark)}
+.esg div:nth-child(3) small{color:var(--teal-hi)}
+.esg small{font-size:12px;font-weight:700;color:var(--muted)}
+.esg b{font-size:15px;color:var(--ink);line-height:1.5}
+.ct2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+/* 반응형 */
+@media (max-width:1100px){
+  .tech4,.ag4,.stage4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f7{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rsteps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .uc,.val{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav3{grid-template-columns:minmax(0,1fr)}
+  .nav3 > .arw{transform:rotate(90deg)}
+  .arch{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:960px){
+  .two,.two.wide-l,.two.wide-r,.vrf,.pf,.sp,.cases,.ct2{grid-template-columns:minmax(0,1fr)}
+  .q3,.risk,.refs,.bn3{grid-template-columns:minmax(0,1fr)}
+  .stk-row{grid-template-columns:minmax(0,1fr)}
+  .eng3{grid-template-columns:minmax(0,1fr)}
+  .gov{grid-template-columns:minmax(0,1fr)}
+  .esg{grid-template-columns:minmax(0,1fr)}
+  .esg > .arw{transform:rotate(90deg)}
+}
+@media (max-width:640px){
+  .tech4,.ag4,.stage4,.uc,.val,.auth2,.cap4,.al .apps{grid-template-columns:minmax(0,1fr)}
+  .f7,.rsteps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf-l div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cmp{font-size:14px}
+  .cmp th,.cmp td{padding:12px 6px}
+  .cmp tbody th{width:76px;font-size:13px}
+  .cmp thead th{font-size:12.5px}
+  .cmp td b{font-size:14px}
+  .cmp td small{font-size:13px}
+  .sp dl{grid-template-columns:72px minmax(0,1fr)}
+}
+/* 영문판 보정 */
+html[lang="en"] .req q::before{content:"Request"}
+html[lang="en"] .cost-i .v span{font-family:var(--f-en)}
+</style>
 <meta content="#0B2B3A" name="theme-color"/>
 <style>
 /* ===== 모바일 웹 버전(768px 이하): 앱 형태 화면 ===== */
@@ -549,7 +876,7 @@ html[lang="en"] .hero-copy{max-width:760px}
 <nav aria-label="Main menu" class="nav" id="nav">
 <ul class="gnb">
 <li class="is-on"><a aria-current="page" class="m" href="#product">Product</a>
-<ul class="sub"><li><a href="#ai-engine-document">AI Engine Document</a></li><li><a href="#ai-engine-factory">AI Engine Factory</a></li></ul></li>
+<ul class="sub"><li><a href="#ai-document-agent">AI Document Agent</a></li><li><a href="#ai-factory-agent">AI Factory Agent</a></li></ul></li>
 <li><a class="m" href="industry.html#industry">Industry</a>
 <ul class="sub"><li><a href="industry.html#manufacturing">Manufacturing</a></li><li><a href="industry.html#finance">Finance</a></li></ul></li>
 <li><a class="m" href="rnd.html#rnd">Resource</a>
@@ -564,521 +891,966 @@ html[lang="en"] .hero-copy{max-width:760px}
 <button aria-controls="nav" aria-expanded="false" class="menu-btn" id="menuBtn" type="button">Menu</button>
 </div>
 </header>
-<nav aria-label="Submenu" class="m-sub"><a data-h="product" href="#product">AI Engine</a><a data-h="ai-engine-document" href="#ai-engine-document">Document</a><a data-h="ai-engine-factory" href="#ai-engine-factory">Factory</a></nav>
+<nav class="m-sub" aria-label="Submenu"><a href="#product" data-h="product">AI Agent</a><a href="#ai-document-agent" data-h="ai-document-agent">Document</a><a href="#ai-factory-agent" data-h="ai-factory-agent">Factory</a></nav>
+
 <main id="product-page">
 <!-- =====================================================================
-     VIEW 1. AI Engine (개요) - 슬라이드 1~4
+     VIEW 1. AI Agent (Overview)
      ===================================================================== -->
 <div class="pview" id="v-product">
-<section aria-labelledby="t1" class="phero on-dark hub hub-blue">
-<div class="wrap">
-<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Home</a><i></i><span aria-current="page">Product</span></nav>
-<div class="phero-grid hub-grid">
-<div class="phero-l">
-<p class="eyebrow">Product</p>
-<h1 id="t1">AI Engine</h1>
-<p class="tag">From AI that understands data to AI that changes outcomes</p>
-<p class="body">Connects your company’s document, process, equipment, quality, and supply chain data into a single knowledge structure. AI Engine goes beyond simply finding information or making predictions: it also presents the causes that influenced the results and the actions that need to change going forward.</p>
-<div class="hl"><b>When you have plenty of data but decisions are still hard</b><span>AI Engine is a decision AI that understands and explains your company’s data and turns it into action.</span></div>
-<div class="hero-cta" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-teal" href="contact.html?type=adoption">Inquire About Adoption</a></div>
+  <section class="phero on-dark hub hub-blue" aria-labelledby="t1">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><span aria-current="page">Product</span></nav>
+      <div class="phero-grid hub-grid">
+        <div class="phero-l">
+          <p class="eyebrow">Product</p>
+          <h1 id="t1">AI Agent</h1>
+          <p class="tag">From AI that understands data to AI that changes outcomes and controls risk</p>
+          <p class="body">Connects your company’s document, process, equipment, quality, and supply chain data into a single knowledge structure. AI Agent goes beyond simply finding information or making predictions: it also presents the causes behind the results and the actions needed to change them going forward, and controls risks within pre-set limits on its own.</p>
+          <div class="hl"><b>When you have plenty of data but decisions are still hard</b><span>AI Agent takes your goal, presents the causes and the effects of actions with evidence, and immediately controls risks within pre-agreed limits.</span></div>
+          <div class="hero-cta" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-teal" href="contact.html?type=adoption">Inquire About Adoption</a></div>
+        </div>
+        <div class="hv" aria-hidden="true"><canvas id="waferViz"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t1a">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">What is AI Agent?</p>
+        <h2 class="h2" id="t1a">Give it a goal, not a question, <span class="acc">and the Agent takes it from cause to action</span></h2>
+        <p class="lead">Companies already have plenty of data and AI tools. AI Agent takes requests from the field, finds the data it needs, presents the causes and the effects of actions with evidence, and, within pre-set limits, follows through to execution.</p>
+      </div>
+      <div class="qcards">
+        <div class="qc"><span class="n">Document</span><p>&ldquo;Find the payment terms in the supply contract and the clauses behind them&rdquo;</p></div>
+        <div class="qc"><span class="n">Factory</span><p>&ldquo;Bring the Line 3 defect rate down to 2% or less this week&rdquo;</p></div>
+        <div class="qc"><span class="n">Factory</span><p>&ldquo;Check the risk of a late delivery to Customer A next week, and prepare an alternative sourcing plan if needed&rdquo;</p></div>
+        <div class="qc"><span class="n">Factory</span><p>&ldquo;If you see signs of an equipment anomaly, act first within the allowed range and report the results&rdquo;</p></div>
+      </div>
+      <div class="vs">
+        <div class="vs-a"><small>If typical search and summarization AI</small><p>tells you &ldquo;what is there,&rdquo;</p></div>
+        <span class="arw" aria-hidden="true"></span>
+        <div class="vs-b"><small>AI Agent answers this question and follows through to execution within limits:</small><p>&ldquo;Why did this result occur, and what effect can we expect from which action?&rdquo;</p></div>
+      </div>
+      <div class="fig" role="figure" aria-label="Comparison of typical AI chatbots and dashboards with AI Agent">
+        <div class="fig-h"><span class="en">DIFFERENTIATION</span><b>Typical AI stops at &lsquo;what is abnormal&rsquo;</b></div>
+        <div class="cmp-wrap"><table class="cmp">
+          <thead><tr><th scope="col">Aspect</th><th scope="col">Typical AI chatbots · search · dashboards</th><th scope="col" class="us">EVA AI Agent</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Answer scope</th><td><b>Stops at lookup and alerts</b><small>Only shows data and flags anomalies; people still have to work out the cause and the next step themselves.</small></td><td class="us"><b>Presents causes and actions</b><small>Presents the top 3 candidate causes with evidence and similar past cases, and compares the expected effect, cost, and risk of each action.</small></td></tr>
+            <tr><th scope="row">Evidence</th><td><b>Limits of correlation</b><small>Answers only from &lsquo;what moved together,&rsquo; so it is hard to explain the evidence beyond &ldquo;that is what the data says.&rdquo;</small></td><td class="us"><b>Estimates causal effects</b><small>Estimates the expected effect of an intervention and explains the causal path that led to the conclusion.</small></td></tr>
+            <tr><th scope="row">Execution</th><td><b>Execution gap</b><small>Even when a risk is visible, alerts and work orders are separate manual tasks, and the effect is not checked again after action is taken.</small></td><td class="us"><b>Autonomous control and tracking within limits</b><small>When a risk is detected, it controls it immediately within limits and executes high-risk actions only after approval; after action, it tracks KPIs and learns from the results.</small></td></tr>
+          </tbody>
+        </table></div>
+        <p class="fnote">The examples in the table are based on AI Factory Agent.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t1b">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Agent Core</p>
+        <h2 class="h2" id="t1b">Both Agents <span class="acc">run on a single Agent Core</span></h2>
+        <p class="lead">Agent Core is the causal inference engine that connects data in the language of your business, understands causes beyond correlation, and turns analysis into actionable decisions.</p>
+      </div>
+      <div class="pcards">
+        <article class="pc"><span class="mk">01</span><h3>Connects data in the language of your business</h3><p>Documents, sensors, equipment logs, quality data, and work history are scattered in different formats. Agent Core structures them into the objects and relationships of real business operations, such as products, processes, equipment, materials, quality, and events.</p></article>
+        <article class="pc"><span class="mk">02</span><h3>Understands causes, beyond correlation</h3><p>The correlation &ldquo;there are more defects when the temperature is high&rdquo; is not enough on its own. Agent Core analyzes the causal path through which a temperature change carries over to <span class="nw">viscosity, thickness, and defect rate</span>, and pinpoints where improvement is needed.</p></article>
+        <article class="pc"><span class="mk">03</span><h3>Turns analysis into actionable decisions</h3><p>Analysis results do not stop at a dashboard. Agent Core proposes which conditions to adjust, what the expected effect is, and even the order in which to respond.</p></article>
+      </div>
+
+      <div class="fig" role="figure" aria-label="Four core technologies of Agent Core">
+        <div class="fig-h"><span class="en">CORE TECHNOLOGY</span><b>Four core technologies produce explainable recommendations</b></div>
+        <div class="tech4">
+          <article class="tc"><span class="mk">01</span><h3>Manufacturing ontology</h3><p>Connects equipment, processes, operators, material lots, products, defects, customers, suppliers, and orders in a single relational model.</p><p class="eff">Query and cross-analyze scattered data with a single question</p><span class="ipb">Patent pending</span></article>
+          <article class="tc"><span class="mk">02</span><h3>Causal graph</h3><p>Structures the paths through which temperature, pressure, cycle time, and material properties affect quality, yield, and defect rate.</p><p class="eff">Explains candidate causes along with their paths</p></article>
+          <article class="tc"><span class="mk">03</span><h3>Causal AI</h3><p>Estimates the expected effect of an intervention, not a correlation.</p><p class="eff">Act on the highest-impact measures first and cut waste</p></article>
+          <article class="tc"><span class="mk">04</span><h3>GraphRAG · document structuring</h3><p>Searches past cases and reports for the same lot, the same equipment, and the same defect type, and presents them as evidence.</p><p class="eff">Reuse past responses and results, turning know-how into an organizational asset</p><span class="ipb">Patent pending</span></article>
+        </div>
+      </div>
+
+      <div class="fig" role="figure" aria-label="Agent Core platform stack: six layers from data to decision-making">
+        <div class="fig-h"><span class="en">PLATFORM STACK</span><b>Platform architecture from data to decision-making</b></div>
+        <div class="stk">
+          <div class="stk-row"><div class="stk-l"><span class="n">05</span><b>Decisions &amp; Learning</b></div><div class="stk-i">
+            <div><b>Decision Capture</b><span>KPI monitoring · anomaly alerts</span></div><div><b>Decision Simulation</b><span>What-if scenario simulation</span></div><div><b>Root-Cause Analysis</b><span>Equipment · process defect causes</span></div><div><b>Writeback</b><span>Decision history · audit</span></div><div><b>Edge Sync</b><span>Recommended actions + evidence</span></div></div></div>
+          <div class="stk-row"><div class="stk-l"><span class="n">04</span><b>Applications, Workflows, Visualization</b></div><div class="stk-i">
+            <div><b>Data Exploration</b><span>NL query processing</span></div><div><b>Real-Time Analytics</b><span>Real-time anomaly · process analysis</span></div><div><b>Application Building</b><span>Root-cause analysis apps</span></div><div><b>Low / No-Code</b><span>Explains Multi-hop Reasoning</span></div><div><b>Visualization</b><span>Causal path dashboard</span></div></div></div>
+          <div class="stk-row"><div class="stk-l"><span class="n">03</span><b>Semantic Layer &amp; Self-Serve</b></div><div class="stk-i">
+            <div><b>Data &amp; Model Catalog</b><span>Manufacturing ontology catalog</span></div><div><b>Semantic Data Layer</b><span>Product·Process·Resource definitions</span></div><div><b>Semantic Action Layer</b><span>causes/leadsTo/occursAt relations</span></div><div><b>Process Modeling</b><span>Plant · process sub-ontologies</span></div></div></div>
+          <div class="stk-row"><div class="stk-l"><span class="n">02</span><b>Model / AI Creation &amp; Integration</b></div><div class="stk-i">
+            <div><b>Model Building</b><span>Causal graph design · Causal Discovery</span></div><div><b>Model Monitoring</b><span>Causal model performance</span></div><div><b>Model Evaluation</b><span>Placebo Test·Robustness Check</span></div><div><b>Model Deployment</b><span>Model deployment · operation</span></div><div><b>Live Feedback</b><span>Real-time field feedback</span></div></div></div>
+          <div class="stk-row"><div class="stk-l"><span class="n">01</span><b>Data Connection &amp; Integration</b></div><div class="stk-i">
+            <div><b>200+ Connectors</b><span>MES · ERP · QMS integration</span></div><div><b>Data Preparation</b><span>Multimodal data cleansing</span></div><div><b>Versioning</b><span>Data version control</span></div><div><b>Lineage</b><span>Data lineage tracking</span></div><div><b>Data Quality</b><span>Process data validation</span></div><div><b>Metadata</b><span>Manufacturing metadata</span></div></div></div>
+          <div class="stk-row core"><div class="stk-l"><span class="n">00</span><b>Agent Core</b></div><div class="stk-i">
+            <div><b>Multimodal Security</b><span>MFA · security layer</span></div><div><b>Cloud/Infra-Agnostic</b><span>On-prem or cloud</span></div><div><b>Fully API-Driven Service Mesh</b><span>API-based service mesh</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t1c">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Architecture</p>
+        <h2 class="h2" id="t1c">On top of your existing systems, <span class="acc">connecting everything from goal to control</span></h2>
+        <p class="lead">Agent, knowledge, data, and governance are separated into layers that sit on top of your existing systems.</p>
+      </div>
+      <div class="fig" style="margin-top:0" role="figure" aria-label="AI Agent architecture: screens, agent orchestration, Agent Core, data and execution layer with governance, and learning loop">
+        <div class="fig-h"><span class="en">ARCHITECTURE</span><b>AI Agent architecture</b></div>
+        <div class="arch">
+          <div class="arch-m">
+            <div class="al l-ui"><small>AGENT</small><b>Agent screens</b>
+              <div class="apps"><div><b>AI Document Agent</b><span>AI query · evidence viewer · relationship view · document registration · workflow integration</span></div><div><b>AI Factory Agent</b><span>Conversational query · risk dashboard · approval inbox</span></div></div></div>
+            <div class="al-dn" aria-hidden="true"><i></i></div>
+            <div class="al l-orc"><small>ORCHESTRATION</small><b>Agent orchestration</b>
+              <div class="seq"><span>Interpret goal</span><i></i><span>Detect risk</span><i></i><span>Estimate impact</span><i></i><span>Permission check</span><i></i><span>Control</span><i></i><span>Track</span></div></div>
+            <div class="al-dn" aria-hidden="true"><i></i></div>
+            <div class="al l-core"><small>AGENT CORE</small><b>Knowledge · reasoning layer</b>
+              <div class="eng3">
+                <div class="eng"><b>Ontology Engine</b><ul><li>Product · Process · Resource core object definitions</li><li>WorkOrder · Defect · Event occurrence objects</li><li>causes / leadsTo / occursAt causal relation mapping</li><li>Sub-ontologies by plant and process</li><li>Neo4j knowledge graph construction</li></ul></div>
+                <div class="eng"><b>Causal Inference Engine</b><ul><li>Ontology-based causal graph design · Causal Discovery</li><li>Confounder identification · Do-calculus</li><li>Propensity Score · Causal Forest effect estimation</li><li>Refutation tests such as Placebo Test</li><li>What-if intervention simulation · counterfactual reasoning</li></ul></div>
+                <div class="eng"><b>GraphRAG + LLM Agent</b><ul><li>Natural language query processing</li><li>Graph + vector search</li><li>Multi-hop reasoning over ontology relations</li><li>Recommended actions + causal evidence</li><li>Answer verification against domain facts</li></ul></div>
+              </div></div>
+            <div class="al-dn" aria-hidden="true"><i></i></div>
+            <div class="al l-data"><small>DATA &amp; EXECUTION</small><b>Data · execution layer</b>
+              <div class="chips"><span class="chip">MES</span><span class="chip">ERP</span><span class="chip">SCADA</span><span class="chip">IoT</span><span class="chip">QMS</span><span class="chip">WMS</span><span class="chip">CRM</span><span class="chip">Documents (HWP · PDF · DOCX)</span></div></div>
+          </div>
+          <div class="arch-g"><small>GOVERNANCE</small><b>Governance · all layers</b>
+            <ul><li>Permissions &amp; role separation</li><li>Execution limits &amp; high-risk approval</li><li>Audit logs</li><li>Data security &amp; on-premises</li><li>Model evidence explanation</li></ul></div>
+        </div>
+        <div class="loop"><b>Learning loop</b><span>Action results are recorded in the knowledge layer, improving the accuracy of the next root-cause inference and recommendation.</span></div>
+        <p class="fnote">On-premises · cloud support · integrates without replacing existing systems</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t1d">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Why AI Agent?</p>
+        <h2 class="h2" id="t1d">Why choose AI Agent</h2>
+      </div>
+      <div class="why4">
+        <article class="pc"><span class="mk">01</span><h3>Explainable AI</h3><p>Shows the evidence and the path behind each conclusion the AI reaches.</p></article>
+        <article class="pc"><span class="mk">02</span><h3>Knowledge structure that fits your operations</h3><p>Reflects your company’s products, processes, equipment, and regulatory framework as they are.</p></article>
+        <article class="pc"><span class="mk">03</span><h3>Repeatable decision-making</h3><p>Turns judgments that relied on individual experience into organizational knowledge.</p></article>
+        <article class="pc"><span class="mk">04</span><h3>Scalable structure</h3><p>Expand into new business areas on the same engine, from documents to manufacturing, supply chain, and R&amp;D.</p></article>
+      </div>
+      <div class="fig" role="figure" aria-label="Six safeguards">
+        <div class="fig-h"><span class="en">SAFEGUARDS</span><b>Controls on its own, governed by limits and approvals</b></div>
+        <div class="kf">
+          <article class="kfc"><span class="mk">01</span><h3>Read-only first</h3><p>At first, only data lookup, analysis, and report generation are allowed.</p></article>
+          <article class="kfc"><span class="mk">02</span><h3>Role-based permissions</h3><p>Separates data and execution permissions by role: operator, quality, equipment, and manager.</p></article>
+          <article class="kfc"><span class="mk">03</span><h3>Human approval for high risk</h3><p>Equipment stops, purchase orders, customer notifications, and plan changes always require approval.</p></article>
+          <article class="kfc"><span class="mk">04</span><h3>Audit logs</h3><p>Records which data the AI looked at and the evidence behind each recommendation.</p></article>
+          <article class="kfc"><span class="mk">05</span><h3>Execution limits</h3><p>Limits the scope of automatic execution by budget, quantity, time, and equipment.</p></article>
+          <article class="kfc"><span class="mk">06</span><h3>Rollback plan</h3><p>Prepares recovery procedures to reverse incorrect work orders or plan changes.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t1e">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Products</p>
+        <h2 class="h2" id="t1e">AI Agent products</h2>
+      </div>
+      <div class="lineup">
+        <button class="lu" type="button" data-go="ai-document-agent">
+          <span class="lu-top"><span class="en">PRODUCT 01</span><b>AI Document Agent</b><span class="t">Beyond documents, to the evidence behind decisions</span></span>
+          <span class="lu-body"><p>Connects your company’s regulations, contracts, reports, policy materials, research materials, and customer inquiry history into a single knowledge structure, and links the knowledge in documents to business decisions, with evidence.</p><span class="lu-go">Learn More <span class="arw" aria-hidden="true"></span></span></span>
+        </button>
+        <button class="lu" type="button" data-go="ai-factory-agent">
+          <span class="lu-top"><span class="en">PRODUCT 02</span><b>AI Factory Agent</b><span class="t">Backs decisions with evidence, controls risk on its own</span></span>
+          <span class="lu-body"><p>A manufacturing-specialized AI Agent built on causal inference. It supports decisions with evidence on causes and the effects of actions, and controls risks within pre-set limits on its own.</p><span class="lu-go">Learn More <span class="arw" aria-hidden="true"></span></span></span>
+        </button>
+      </div>
+    </div>
+  </section>
 </div>
-<div aria-hidden="true" class="hv"><canvas id="waferViz"></canvas></div>
-</div>
-</div>
-</section>
-<section aria-labelledby="t1a" class="sec">
-<div class="wrap">
-<div class="left-head">
-<p class="eyebrow dot">What is AI Engine?</p>
-<h2 class="h2" id="t1a">Why the result happened, <span class="acc">and what needs to change</span></h2>
-<p class="lead">Companies already have plenty of data and AI tools. Yet on the ground, questions like these are still hard to answer:</p>
-</div>
-<div class="qcards">
-<div class="qc"><span class="n">Q1</span><p>Where in our documents are the regulations and the basis for decisions?</p></div>
-<div class="qc"><span class="n">Q2</span><p>Why do defects and yield losses keep recurring?</p></div>
-<div class="qc"><span class="n">Q3</span><p>How much will quality and productivity change if we adjust process conditions?</p></div>
-<div class="qc"><span class="n">Q4</span><p>Out of all this data, which action would be most effective right now?</p></div>
-</div>
-<p class="note">AI Engine connects scattered data into a structure that reflects how your company actually works, analyzes cause-and-effect relationships, and delivers actionable decisions.</p>
-<div class="vs">
-<div class="vs-a"><small>If typical search and summarization AI</small><p>tells you “what is there,”</p></div>
-<span aria-hidden="true" class="arw"></span>
-<div class="vs-b"><small>AI Engine also answers:</small><p>“Why did this result occur, and what effect can we expect from which action?”</p></div>
-</div>
-</div>
-</section>
-<section aria-labelledby="t1b" class="sec mist">
-<div class="wrap">
-<div class="left-head">
-<p class="eyebrow dot">The Principles of the AI Engine</p>
-<h2 class="h2" id="t1b">AI Engine principles</h2>
-</div>
-<div class="pcards">
-<article class="pc"><span class="mk">01</span><h3>Connects data in the language of your business</h3><p>Documents, sensors, equipment logs, quality data, and work history are scattered in different formats. AI Engine structures them into the objects and relationships of real business operations, such as products, processes, equipment, materials, quality, and events.</p></article>
-<article class="pc"><span class="mk">02</span><h3>Understands causes, beyond correlation</h3><p>The correlation “there are more defects when the temperature is high” is not enough on its own. AI Engine analyzes the causal path through which a temperature change carries over to viscosity, thickness, and defect rate, and pinpoints where improvement is needed.</p></article>
-<article class="pc"><span class="mk">03</span><h3>Turns analysis into actionable decisions</h3><p>Analysis results do not stop at a dashboard. AI Engine proposes which conditions to adjust, what the expected effect is, and even the order in which to respond.</p></article>
-</div>
-<div aria-label="AI Engine platform stack: platform architecture from data to decision-making" class="fig figimg" role="figure">
-<div class="fig-h"><span class="en">PLATFORM STACK</span><b>Platform architecture from data to decision-making</b></div>
-<div class="imgwrap"><img alt="AI Engine platform stack. Six layers, from 00 Foundry Core through 01 Data Connection &amp; Integration, 02 Model / AI Creation &amp; Integration, 03 Semantic Layer &amp; Self-Serve, 04 Applications, Workflows, Visualization, to 05 Decisions &amp; Learning, with the screens for each layer" height="884" src="assets/img/309c3e6f23c3.jpg" width="1600"/></div><p class="ko-note">Labels in this image are shown in Korean.</p>
-</div>
-</div>
-</section>
-<section aria-labelledby="t1c" class="sec">
-<div class="wrap">
-<div class="left-head">
-<p class="eyebrow dot">Why AI Engine?</p>
-<h2 class="h2" id="t1c">Why choose AI Engine</h2>
-</div>
-<div class="why4">
-<article class="pc"><span class="mk">01</span><h3>Explainable AI</h3><p>Shows the evidence and the path behind each conclusion the AI reaches.</p></article>
-<article class="pc"><span class="mk">02</span><h3>Knowledge structure that fits your operations</h3><p>Reflects your company’s products, processes, equipment, and regulatory framework as they are.</p></article>
-<article class="pc"><span class="mk">03</span><h3>Repeatable decision-making</h3><p>Turns judgments that relied on individual experience into organizational knowledge.</p></article>
-<article class="pc"><span class="mk">04</span><h3>Scalable structure</h3><p>Expand into new business areas on the same engine, from documents to manufacturing, supply chain, and R&amp;D.</p></article>
-</div>
-<div aria-label="AI Engine architecture" class="fig figimg" role="figure">
-<div class="fig-h"><span class="en">ARCHITECTURE</span><b>AI Engine architecture</b></div>
-<div class="imgwrap"><img alt="AI Engine architecture. Multi-modal Input, Protocol Bridge, Core Service Layer (Ontology Engine, Causal Inference Engine, GraphRAG + LLM Agent, Governance), Decision Dashboard, Storage Layer, Infra &amp; Runtime, and Feedback Loop" height="877" src="assets/img/9c6658d0bf5e.jpg" width="1600"/></div><p class="ko-note">Labels in this image are shown in Korean.</p>
-</div>
-</div>
-</section>
-<section aria-labelledby="t1d" class="sec mist">
-<div class="wrap">
-<div class="left-head">
-<p class="eyebrow dot">Products</p>
-<h2 class="h2" id="t1d">AI Engine products</h2>
-</div>
-<div class="lineup">
-<button class="lu" data-go="ai-engine-document" type="button">
-<span class="lu-top"><span class="en">PRODUCT 01</span><b>AI Engine Document</b><span class="t">Beyond documents, to the evidence behind decisions</span></span>
-<span class="lu-body"><p>Connects your company’s regulations, contracts, reports, policy materials, research materials, and customer inquiry history into a single knowledge structure.</p><span class="lu-go">Learn More <span aria-hidden="true" class="arw"></span></span></span>
-</button>
-<button class="lu" data-go="ai-engine-factory" type="button">
-<span class="lu-top"><span class="en">PRODUCT 02</span><b>AI Engine Factory</b><span class="t">Manufacturing AI that finds causes and predicts effects</span></span>
-<span class="lu-body"><p>Connects production, quality, equipment, process, materials, and supply chain data to analyze the causes of defects and yield losses, and proposes the most effective improvement actions.</p><span class="lu-go">Learn More <span aria-hidden="true" class="arw"></span></span></span>
-</button>
-</div>
-</div>
-</section>
-</div>
+
 <!-- =====================================================================
-     VIEW 2. AI Engine Document - 슬라이드 5~12
+     VIEW 2. AI Document Agent
      ===================================================================== -->
-<div class="pview" hidden="" id="v-ai-engine-document">
-<section aria-labelledby="t2" class="phero on-dark">
-<div class="wrap">
-<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Home</a><i></i><a data-go="product" href="#product">Product</a><i></i><span aria-current="page">AI Engine Document</span></nav>
-<div class="phero-grid">
-<div class="phero-l">
-<p class="eyebrow">Product 01</p>
-<h1 id="t2">AI Engine Document</h1>
-<p class="tag">Beyond documents, to the evidence behind decisions</p>
-<p class="body">AI Engine Document connects your company’s regulations, contracts, reports, policy materials, research materials, and customer inquiry history into a single knowledge structure. It is a document intelligence AI that helps you find the information you need, check its sources, and put it to immediate use in business decisions.</p>
-<div class="hl"><b>When you have many documents but the knowledge you need is hard to find</b><span>With AI Engine Document, turn time spent searching for documents into time spent making decisions.</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-teal" href="contact.html?type=adoption">Inquire About Adoption</a></div>
+<div class="pview" id="v-ai-document-agent" hidden>
+  <section class="phero on-dark" aria-labelledby="t2">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><a href="#product" data-go="product">Product</a><i></i><span aria-current="page">AI Document Agent</span></nav>
+      <div class="phero-grid">
+        <div class="phero-l">
+          <p class="eyebrow">Product 01</p>
+          <h1 id="t2">AI Document Agent</h1>
+          <p class="tag">Beyond documents, to the evidence behind decisions</p>
+          <p class="body">AI Document Agent connects your company’s regulations, contracts, reports, policy materials, research materials, and customer inquiry history into a single knowledge structure. Ask a question, and it finds the documents and answers with the location in the source document, flags conflicting clauses and revision history, and connects them to your business workflows. It handles classification, tagging, and outdated-version warnings on its own, and carries out external distribution and regulation revisions after obtaining approval.</p>
+          <div class="hl"><b>When you have many documents but the knowledge you need is hard to find</b><span>With AI Document Agent, turn time spent searching for documents into time spent making decisions.</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-teal" href="contact.html?type=adoption">Inquire About Adoption</a></div>
+        </div>
+        <div class="phero-r">
+          <div class="flowv" aria-label="From documents to business decisions">
+            <span class="cap">AI DOCUMENT AGENT</span>
+            <div class="st"><span class="n">01</span><b>Documents</b></div><span class="dn"></span>
+            <div class="st"><span class="n">02</span><b>Knowledge</b></div><span class="dn"></span>
+            <div class="st"><span class="n">03</span><b>Business Decisions</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t2a">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">What problem does it solve?</p>
+        <h2 class="h2" id="t2a">Not a system for storing documents, but <span class="acc">an AI Agent that connects the knowledge in documents to <span class="nw">business decisions</span></span></h2>
+        <p class="lead">Companies accumulate a wide range of documents: PDFs, HWP, Word and Excel files, images, scanned documents, contracts, policy materials, meeting minutes, reports, and more. Yet when they are needed, the same challenges come up again and again:</p>
+      </div>
+      <div class="p3" role="figure" aria-label="Accumulated documents, recurring challenges, and the way forward">
+        <div>
+          <div class="p3-h"><span class="en">STEP 1</span><b>Accumulated documents</b><span>A wide variety of documents piles up across the company</span></div>
+          <div class="docs">
+            <div class="g"><span>PDF</span><span>HWP</span><span>Word</span><span>Excel</span><span>Images &amp; Scans</span><span>Contracts</span><span>Policy Materials</span><span>Meeting Minutes</span><span>Reports</span></div>
+            <p>Documents keep piling up, but <b>when they are needed</b>, the same challenges recur.</p>
+          </div>
+        </div>
+        <span class="arw" aria-hidden="true"></span>
+        <div>
+          <div class="p3-h"><span class="en">STEP 2</span><b>Recurring challenges</b><span>5 problems you run into when you need information</span></div>
+          <div class="probs">
+            <div class="prob"><span class="n">01</span><b>Hard to find</b><span>There are many documents, but finding what you need quickly is difficult.</span></div>
+            <div class="prob"><span class="n">02</span><b>Unclear standards</b><span>Similar regulations are scattered across multiple documents, leaving the standard unclear.</span></div>
+            <div class="prob"><span class="n">03</span><b>Hard to confirm the latest standard</b><span>Revision history and scope of application are not organized, making it hard to confirm the latest standard.</span></div>
+            <div class="prob"><span class="n">04</span><b>Hard to validate evidence</b><span>Even when AI gives an answer, it is hard to check which documents it was based on.</span></div>
+            <div class="prob"><span class="n">05</span><b>Know-how not retained</b><span>Experts’ judgment and know-how stay with individuals instead of being built up as organizational knowledge.</span></div>
+          </div>
+        </div>
+        <span class="arw" aria-hidden="true"></span>
+        <div>
+          <div class="p3-h"><span class="en">STEP 3</span><b>The way forward</b><span>Not storage, but a connection to decisions</span></div>
+          <div class="sol">
+            <span class="t">AI Document Agent</span>
+            <p>Not a system for storing documents,</p>
+            <p class="big">but an AI Agent that connects the <em>knowledge</em> in documents<br>to <em>business decisions</em></p>
+            <div class="fl"><span>Documents</span><i></i><span>Knowledge</span><i></i><span>Business Decisions</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="note" style="font-weight:700;color:var(--ink)">AI Document Agent is not a system for storing documents; it is an AI Agent that connects the knowledge in documents to business decisions.</p>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t2e">
+    <div class="wrap">
+      <div class="left-head"><p class="eyebrow dot">What does the Agent do?</p><h2 class="h2" id="t2e">What AI Document Agent does</h2></div>
+      <div class="kf">
+        <article class="kfc"><span class="mk">01</span><h3>Intelligent document search</h3><p>Find the documents and content you need by asking business questions, not by keyword search.</p><q>&ldquo;Which of our contracts with this customer include penalty terms for delivery delays?&rdquo;</q><q>&ldquo;Under the latest internal approval standards, what amount threshold requires reporting to executive management?&rdquo;</q></article>
+        <article class="kfc"><span class="mk">02</span><h3>Evidence-traced answers</h3><p>Every answer comes with its location in the source text, the document version, and the page, clause, or table location. You can clearly tell whether an answer was generated by AI or is actually backed by the documents.</p></article>
+        <article class="kfc"><span class="mk">03</span><h3>Cross-document relationship analysis</h3><p>Shows similar regulations, conflicting clauses, referenced documents, preceding and subsequent procedures, and revision history in connection with one another. You can review standards scattered across multiple documents from a single perspective.</p></article>
+        <article class="kfc"><span class="mk">04</span><h3>Automatic knowledge classification</h3><p>Automatically organizes document type, scope of application, version, responsible department, validity period, importance, and more. Document managers can operate documents as knowledge actually used in business, rather than simply archiving them.</p></article>
+        <article class="kfc"><span class="mk">05</span><h3>Task-specific query agents</h3><p>Provides purpose-specific query environments for legal and contracts, finance and accounting, HR and labor, policy and regulations, research and technology, customer support, and more. Even for the same document, it presents the information and evidence each person needs based on their role.</p></article>
+        <article class="kfc"><span class="mk">06</span><h3>Accumulate knowledge</h3><p>Accumulates questions from the field, answers, review history, and user feedback. Over time, the organization’s document knowledge becomes more accurate and reusable.</p></article>
+      </div>
+
+      <div class="fig" role="figure" aria-label="Automatic handling versus human approval">
+        <div class="fig-h"><span class="en">AUTONOMY</span><b>Separates what it handles on its own from what needs approval</b></div>
+        <div class="auth2">
+          <div class="au auto"><small>AUTO</small><b>Automatic handling</b><p>The Agent handles these immediately and records the results.</p><div class="chips"><span class="chip">Document Classification</span><span class="chip">Tagging</span><span class="chip">Outdated-Version Warning</span></div></div>
+          <div class="au appr"><small>APPROVAL</small><b>Human approval</b><p>The Agent compiles the evidence, requests approval, and executes once approved.</p><div class="chips"><span class="chip">External Sending</span><span class="chip">Regulation Revision</span></div></div>
+        </div>
+        <p class="fnote">The scope of automatic handling is defined at adoption to match the customer’s authorization structure.</p>
+      </div>
+
+      <div class="fig" role="figure" aria-label="Use case: ESG, carbon, and energy documents">
+        <div class="fig-h"><span class="en">USE CASE</span><b>ESG, carbon, and energy documents</b></div>
+        <div class="esg">
+          <div><small>Target</small><b>Unstructured energy documents</b></div>
+          <span class="arw" aria-hidden="true"></span>
+          <div><small>Agent action</small><b>Normalizes and structures documents<br>for automatic carbon emission aggregation</b></div>
+          <span class="arw" aria-hidden="true"></span>
+          <div><small>Technology</small><b>Document AST · On-device AI</b><span class="ipb" style="justify-self:center">Patent pending</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t2b">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">How does it work?</p>
+        <h2 class="h2" id="t2b">How <span class="nw">AI Document Agent</span> works</h2>
+      </div>
+      <div class="how">
+        <div>
+          <ol class="olist">
+            <li><p>AI Document Agent takes in PDFs, HWP, Word and Excel files, images, scanned documents, tables, and attachments, and interprets the structure and meaning of each document.</p></li>
+            <li><p>It distinguishes clauses, contract terms, approval procedures, policy criteria, revision history, and information in images, converting them into business information rather than plain text.</p></li>
+          </ol>
+          <p class="note" style="margin-top:20px">For example, the contract sentence &ldquo;Payment shall be made within 30 days of receipt of the tax invoice&rdquo; is structured as follows:</p>
+          <div class="assert" role="figure" aria-label="Example of a source sentence converted into structured business information">
+            <div class="src"><small>Source sentence</small><p>&ldquo;Payment shall be made within 30 days of receipt of the tax invoice&rdquo;</p></div>
+            <div class="adn" aria-hidden="true"><i></i></div><div class="hd">Structured business information <span>(Assertion)</span></div>
+            <dl><dt>Doc Type</dt><dd>Supply contract</dd><dt>Clause</dt><dd>Payment</dd><dt>Parties</dt><dd>Supplier, buyer</dd><dt>Reference Date</dt><dd>Tax invoice receipt date</dd><dt>Condition</dt><dd>Payment due within 30 days</dd><dt>Evidence Location</dt><dd>Contract Article 7, page 3</dd><dt>Version</dt><dd class="span3">Contract v2.1</dd></dl>
+          </div>
+          <ol class="olist" style="counter-reset:s 2;margin-top:22px">
+            <li><p>The structured information is linked to organizations, departments, customers, projects, policies, and procedures, helping you quickly find the standards and procedures that apply to a specific situation.</p></li>
+            <li><p>When a user asks a question, it searches the relevant documents and answers, providing the location in the source text along with the source.</p></li>
+            <li><p>AI Document Agent connects to real business workflows, including contract review, report writing, responding to regulation inquiries, <span class="nw">audit and compliance</span>, onboarding, customer service, and technical document review.</p></li>
+          </ol>
+        </div>
+        <div class="fig" style="margin-top:0" role="figure" aria-label="Document processing in 5 steps">
+          <div class="fig-h"><span class="en">PROCESS</span><b>From input documents to business workflows</b></div>
+          <div class="vflow">
+            <div class="in"><b>Input Documents</b><div class="chips"><span class="chip">PDF</span><span class="chip">HWP</span><span class="chip">Word</span><span class="chip">Excel</span><span class="chip">Images</span><span class="chip">Scanned Documents</span><span class="chip">Tables</span><span class="chip">Attachments</span></div></div>
+            <div class="vdn"><i></i></div>
+            <div class="vstep"><div class="s"><b>1. Understand document structure</b><small>Chapters, sections, clauses, tables, signatures</small></div><div class="d">Titles, clauses, lists, tables<br>Version, revision date, referenced documents</div></div>
+            <div class="vdn"><i></i></div>
+            <div class="vstep"><div class="s"><b>2. Convert to business information</b><small>Measurements, events, states, assertions</small></div><div class="d">Type, clause, parties, conditions<br>Evidence location, applicable version</div></div>
+            <div class="vdn"><i></i></div>
+            <div class="vstep"><div class="s"><b>3. Link to business structure</b><small>Organizations, projects, policies, KPIs</small></div><div class="d">What exists<br>Which standards apply</div></div>
+            <div class="vdn"><i></i></div>
+            <div class="vstep"><div class="s"><b>4. Evidence-based answers</b><small>Source location and citation</small></div><div class="d"><span>Query <i class="arw" style="width:14px;height:8px" aria-hidden="true"></i> Related document search</span>Answer + evidence documents</div></div>
+            <div class="vdn"><i></i></div>
+            <div class="vstep last"><div class="s"><b>5. Connect to workflows</b><small>Contracts, audits, onboarding, FAQ</small></div><div class="d">Proposal writing, term comparison<br>Regulation inquiries, training, knowledge management</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t2c">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Agent Core</p>
+        <h2 class="h2" id="t2c">The structure of <span class="nw">AI Document Agent</span></h2>
+        <p class="lead">AI Document Agent runs on Agent Core, which turns documents into a knowledge graph. Starting from the layer that ingests documents and data, it flows through agent orchestration all the way to applications that support business decisions, with governance spanning every layer.</p>
+      </div>
+      <div class="lyr" role="figure" aria-label="AI Document Agent layer structure">
+        <div class="ly l4c"><div class="ly-h"><small>LAYER 4</small><b class="kr">Document-based business decision applications</b><em>Connects to decisions on the ground</em><div class="chips"><span class="chip">Document Search &amp; Q&amp;A</span><span class="chip">Regulation &amp; Standard Comparison</span><span class="chip">Revision History &amp; Scope Check</span><span class="chip">Answer Evidence Validation</span><span class="chip">Know-how Capture</span></div></div>
+          <div class="ly-d">Delivers inference results to the following five tasks. The screens consist of the AI Query &amp; Evidence Viewer, Relationship View, Document Registration, and Workflow Integration.</div></div>
+        <div class="up" aria-hidden="true"><i></i></div>
+        <div class="ly l-ag"><div class="ly-h"><small>AGENT</small><b class="kr">Agent orchestration</b><em>Interprets goals and acts according to permissions</em><div class="chips"><span class="chip">Question &amp; Goal Interpretation</span><span class="chip">Document Search &amp; Evidence Tracing</span><span class="chip">Permission Check</span><span class="chip">Auto-Handle or Request Approval</span><span class="chip">Workflow Linking &amp; Tracking</span></div></div>
+          <div class="ly-d">Handles classification, tagging, and outdated-version warnings automatically; for external distribution and regulation revisions, it compiles the evidence and requests approval.</div></div>
+        <div class="up" aria-hidden="true"><i></i></div>
+        <div class="ly l3c"><div class="ly-h"><small>LAYER 3 · AGENT CORE</small><b>Agent Core Reasoning &mdash; Document</b><em>Infers answers to questions</em><div class="chips"><span class="chip">Document Search</span><span class="chip">Data Lookup</span><span class="chip">Relationship Exploration</span><span class="chip">Causal Inference</span><span class="chip">Simulation</span><span class="chip">Evidence Tracing &amp; Audit Logs</span></div></div>
+          <div class="ly-d">Combines document search, data lookup, relationship exploration, causal inference, and simulation to answer complex business questions. The entire process by which each answer is produced is recorded in evidence traces and audit logs.</div></div>
+        <div class="up" aria-hidden="true"><i></i></div>
+        <div class="ly l2c"><div class="ly-h"><small>LAYER 2 · AGENT CORE</small><b>Ontology &amp; Evidence Layer</b><em>Defines meaning and preserves evidence</em><div class="chips"><span class="chip en">Domain Ontology</span><span class="chip en">Enterprise Ontology</span><span class="chip en">Entity Resolution</span><span class="chip en">Observation</span><span class="chip en">M-AST</span><span class="chip en">Provenance</span></div></div>
+          <div class="ly-d"><ul><li>Domain Ontology and Enterprise Ontology define business objects, their attributes, and relationships.</li><li>Entity Resolution links the same entity recorded under different names into one.</li><li>Observation records observed facts.</li><li>M-AST organizes document structure.</li><li>Provenance manages the source of all information.</li></ul></div></div>
+        <div class="up" aria-hidden="true"><i></i></div>
+        <div class="ly l1c"><div class="ly-h"><small>LAYER 1</small><b>Document &amp; Data Adapters</b><em>Ingests documents and data</em><div class="chips"><span class="chip">PDF</span><span class="chip">HWP</span><span class="chip">Word</span><span class="chip">Excel</span><span class="chip">Images &amp; Scanned Documents</span><span class="chip">Drawings</span><span class="chip">Databases &amp; Business Systems</span><span class="chip">Sensors &amp; Logs</span></div></div>
+          <div class="ly-d">Takes in materials in different formats, such as PDF, HWP, Word, Excel, images and scanned documents, drawings, databases and business systems, and sensors and logs, and converts them into a form that can be analyzed.</div></div>
+      </div>
+      <div class="gov"><div><small>GOVERNANCE</small><b>Governance · all layers</b></div><div class="chips"><span class="chip">Permissions &amp; role separation</span><span class="chip">Automation scope &amp; approval</span><span class="chip">Audit logs</span><span class="chip">Data security &amp; on-premises</span><span class="chip">Evidence explanation</span></div></div>
+      <div class="loop"><b>Learning loop</b><span>Questions, answers, review history, and user feedback accumulate as knowledge, so answers become more accurate over time.</span></div>
+
+      <div class="fig" role="figure" aria-label="Core technologies of AI Document Agent">
+        <div class="fig-h"><span class="en">CORE TECHNOLOGY</span><b>Two technologies that turn documents into a knowledge graph</b></div>
+        <div class="ct2">
+          <article class="tc"><span class="mk">01</span><h3>Document structuring (Document AST)</h3><p>Structures HWP, PDF, and DOCX documents in 6 stages to generate a knowledge graph. Based on a small language model, it automatically structures multi-format documents into an AST (document structure) and stores them as canonical JSON.</p><span class="ipb">Patent pending</span></article>
+          <article class="tc"><span class="mk">02</span><h3>Ontology-based GraphRAG search</h3><p>Performs multi-hop reasoning search and question answering on the knowledge graph. Each answer comes with evidence showing which documents and relationships it was derived from.</p><span class="ipb">Patent pending</span></article>
+        </div>
+        <p class="fnote">Shop-floor documents such as work standards, quality reports, and maintenance reports also serve as inputs to AI Factory Agent’s root-cause inference and as evidence from past cases.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t2d">
+    <div class="wrap">
+      <div class="left-head"><p class="eyebrow dot">Core Value</p><h2 class="h2" id="t2d">Core value of <span class="nw">AI Document Agent</span></h2></div>
+      <div class="cv">
+        <article class="cvc"><span class="en">CONNECT</span><h3>Connects scattered data into a single semantic framework</h3><p>Connects databases and documents, sensors and logs, images and drawings, and experimental results and business systems. Data managed in different formats and terminology is integrated around business objects, attributes, and relationships, defining what the data means and how it is connected.</p></article>
+        <article class="cvc"><span class="en">UNDERSTAND</span><h3>Understands the meaning and relationships in data</h3><p>AI Document Agent does not just check surface-level values. It analyzes the relationships among business objects and events, and between conditions and outcomes, to understand the context in which a given phenomenon occurred.</p></article>
+        <article class="cvc"><span class="en">EXPLAIN</span><h3>Lets you verify the evidence and reasoning behind answers</h3><p>Rather than taking the AI’s results at face value, you can review the data and documents, variables and relationships, and formulas and analysis process used in each answer.</p></article>
+        <article class="cvc"><span class="en">REASON</span><h3>Follows causes and impacts to reach actionable answers</h3><p>AI Document Agent combines document search, data lookup, relationship exploration, causal inference, and simulation to answer complex business questions. It does not stop at explaining &ldquo;what happened&rdquo; but carries through to actionable answers.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t2f">
+    <div class="wrap exp">
+      <div>
+        <div class="left-head" style="margin-bottom:24px"><p class="eyebrow dot">Expectation</p><h2 class="h2" id="t2f">Expected benefits</h2></div>
+        <ul class="elist">
+          <li>Reduces the time spent searching for documents and checking materials.</li>
+          <li>Business standards and the basis for decisions remain easy to check, even when the person in charge changes.</li>
+          <li>Reduces the risk of inconsistent standards across documents, omissions, and use of outdated versions.</li>
+          <li>AI answer sources can be verified, making internal reviews and audit response easier.</li>
+          <li>Turns know-how held only by individuals into knowledge the organization can reuse.</li>
+          <li>Goes beyond document search to connect with contract, reporting, audit, training, and customer service work.</li>
+        </ul>
+      </div>
+      <div class="screens" data-screens>
+        <div class="stabs" role="tablist" aria-label="Screen examples">
+          <button class="stab" type="button" role="tab" aria-selected="true" data-src="assets/img/5c81d31530ea.jpg" data-cap="Document Registration">Document Registration</button>
+          <button class="stab" type="button" role="tab" aria-selected="false" data-src="assets/img/c1ecefdd0db8.jpg" data-cap="Document Search · AI Query · Evidence Viewer">AI Query &amp; Evidence Viewer</button>
+          <button class="stab" type="button" role="tab" aria-selected="false" data-src="assets/img/2f943f7cbbad.jpg" data-cap="Relationship View">Relationship View</button>
+          <button class="stab" type="button" role="tab" aria-selected="false" data-src="assets/img/c8d4961ae7bd.jpg" data-cap="Workflow Integration">Workflow Integration</button>
+        </div>
+        <div class="sframe"><div class="bar"><span>AI Document Agent Workspace</span></div><img src="assets/img/5c81d31530ea.jpg" alt="AI Document Agent screen example: Document registration" width="1200" height="817"></div>
+        <p class="scap">These are example screens. Actual screens may vary depending on the deployment environment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t2g">
+    <div class="wrap reco">
+      <div class="reco-img"><img src="assets/img/6f340b6d9960.jpg" alt="Piles of documents stacked in boxes and on a desk" width="1200" height="839"></div>
+      <div>
+        <p class="eyebrow dot">Recommended for companies like this</p>
+        <h2 class="h2" id="t2g" style="margin-top:12px">Who it’s for</h2>
+        <ul class="rlist">
+          <li><span>01</span>Companies that manage large volumes of contracts, proposals, policy materials, and internal regulations</li>
+          <li><span>02</span>Organizations where regulations and approval procedure documents are critical, such as finance, insurance, and public institutions</li>
+          <li><span>03</span>R&amp;D organizations with vast volumes of research reports, technical documents, and patent and paper materials</li>
+          <li><span>04</span>Organizations with recurring document-based onboarding and training</li>
+          <li><span>05</span>Organizations that can search documents but struggle to verify evidence and apply it to their work</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" aria-label="Inquire About Adoption">
+    <div class="wrap"><div class="ctab"><div><h2>When you have many documents but the knowledge you need is hard to find</h2><p>With AI Document Agent, turn time spent searching for documents into time spent making decisions.</p></div><div class="btns"><a class="btn btn-white" href="contact.html?type=adoption">Inquire About Adoption</a><button class="btn btn-ghost" type="button" data-go="ai-factory-agent">Explore AI Factory Agent</button></div></div></div>
+  </section>
 </div>
-<div class="phero-r">
-<div aria-label="From documents to business decisions" class="flowv">
-<span class="cap">AI ENGINE DOCUMENT</span>
-<div class="st"><span class="n">01</span><b>Documents</b></div><span class="dn"></span>
-<div class="st"><span class="n">02</span><b>Knowledge</b></div><span class="dn"></span>
-<div class="st"><span class="n">03</span><b>Business Decisions</b></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section aria-labelledby="t2a" class="sec">
-<div class="wrap">
-<div class="left-head">
-<p class="eyebrow dot">What problem does it solve?</p>
-<h2 class="h2" id="t2a">Not a system for storing documents, but <span class="acc">AI that connects the knowledge in documents to <span class="nw">business decisions</span></span></h2>
-<p class="lead">Companies accumulate a wide range of documents: PDFs, Word and Excel files, images, scanned documents, contracts, policy materials, meeting minutes, reports, and more. Yet when they are needed, the same challenges come up again and again:</p>
-</div>
-<div aria-label="Accumulated documents, recurring challenges, and the way forward" class="p3" role="figure">
-<div>
-<div class="p3-h"><span class="en">STEP 1</span><b>Accumulated documents</b><span>A wide variety of documents piles up across the company</span></div>
-<div class="docs">
-<div class="g"><span>PDF</span><span>Word</span><span>Excel</span><span>Images</span><span>Scanned Documents</span><span>Contracts</span><span>Policy Materials</span><span>Meeting Minutes</span><span>Reports</span></div>
-<p>Documents keep piling up, but <b>when they are needed</b>, the same challenges recur.</p>
-</div>
-</div>
-<span aria-hidden="true" class="arw"></span>
-<div>
-<div class="p3-h"><span class="en">STEP 2</span><b>Recurring challenges</b><span>Five problems you run into when you need information</span></div>
-<div class="probs">
-<div class="prob"><span class="n">01</span><b>Hard to find</b><span>There are many documents, but finding what you need quickly is difficult.</span></div>
-<div class="prob"><span class="n">02</span><b>Unclear standards</b><span>Similar regulations are scattered across multiple documents, leaving the standard unclear.</span></div>
-<div class="prob"><span class="n">03</span><b>Hard to confirm the latest standard</b><span>Revision history and scope of application are not organized, making it hard to confirm the latest standard.</span></div>
-<div class="prob"><span class="n">04</span><b>Hard to validate evidence</b><span>Even when AI gives an answer, it is hard to check which documents it was based on.</span></div>
-<div class="prob"><span class="n">05</span><b>Know-how not retained</b><span>Experts’ judgment and know-how stay with individuals instead of being built up as organizational knowledge.</span></div>
-</div>
-</div>
-<span aria-hidden="true" class="arw"></span>
-<div>
-<div class="p3-h"><span class="en">STEP 3</span><b>The way forward</b><span>Not storage, but a connection to decisions</span></div>
-<div class="sol">
-<span class="t">AI Engine Document</span>
-<p>Not a system for storing documents,</p>
-<p class="big">AI that connects the <em>knowledge</em> in documents<br/>to <em>business decisions</em></p>
-<div class="fl"><span>Documents</span><i></i><span>Knowledge</span><i></i><span>Business Decisions</span></div>
-</div>
-</div>
-</div>
-<p class="note" style="font-weight:700;color:var(--ink)">AI Engine Document is not a system for storing documents; it is AI that connects the knowledge in documents to business decisions.</p>
-</div>
-</section>
-<section aria-labelledby="t2b" class="sec mist">
-<div class="wrap">
-<div class="left-head">
-<p class="eyebrow dot">How does it work?</p>
-<h2 class="h2" id="t2b">How <span class="nw">AI Engine Document</span> works</h2>
-</div>
-<div class="how">
-<div>
-<ol class="olist">
-<li><p>AI Engine Document takes in PDFs, Word and Excel files, images, scanned documents, tables, and attachments, and interprets the structure and meaning of each document.</p></li>
-<li><p>It distinguishes clauses, contract terms, approval procedures, policy criteria, revision history, and information in images, converting them into business information rather than plain text.</p></li>
-</ol>
-<p class="note" style="margin-top:20px">For example, the contract sentence “Payment shall be made within 30 days of receipt of the tax invoice” is structured as follows:</p>
-<div aria-label="Example of an original sentence converted into structured business information" class="assert" role="figure">
-<div class="src"><small>Original sentence</small><p>“Payment shall be made within 30 days of receipt of the tax invoice”</p></div>
-<div aria-hidden="true" class="adn"><i></i></div><div class="hd">Structured business information <span>(Assertion)</span></div>
-<dl><dt>Doc Type</dt><dd>Supply contract</dd><dt>Clause</dt><dd>Payment</dd><dt>Parties</dt><dd>Supplier, buyer</dd><dt>Reference Date</dt><dd>Tax invoice receipt date</dd><dt>Condition</dt><dd>Payment due within 30 days</dd><dt>Evidence Location</dt><dd>Contract Article 7, page 3</dd><dt>Version</dt><dd class="span3">Contract v2.1</dd></dl>
-</div>
-<ol class="olist" style="counter-reset:s 2;margin-top:22px">
-<li><p>The structured information is linked to organizations, departments, customers, projects, policies, and procedures, helping you quickly find the standards and procedures that apply to a specific situation.</p></li>
-<li><p>When a user asks a question, it searches the relevant documents and answers, providing the location in the original text and the source.</p></li>
-<li><p>AI Engine Document connects to real business workflows, including contract review, report writing, responding to regulation inquiries, <span class="nw">audit and compliance</span>, onboarding, customer service, and technical document review.</p></li>
-</ol>
-</div>
-<div aria-label="Five steps of document processing" class="fig" role="figure" style="margin-top:0">
-<div class="fig-h"><span class="en">PROCESS</span><b>From input documents to business workflows</b></div>
-<div class="vflow">
-<div class="in"><b>Input Documents</b><div class="chips"><span class="chip">PDF</span><span class="chip">Word</span><span class="chip">Excel</span><span class="chip">Images</span><span class="chip">Scanned Documents</span><span class="chip">Tables</span><span class="chip">Attachments</span></div></div>
-<div class="vdn"><i></i></div>
-<div class="vstep"><div class="s"><b>1. Understand document structure</b><small>Chapters, sections, clauses, tables, signatures</small></div><div class="d">Titles, clauses, lists, tables<br/>Version, revision date, referenced documents</div></div>
-<div class="vdn"><i></i></div>
-<div class="vstep"><div class="s"><b>2. Convert to business information</b><small>Measurements, events, states, assertions</small></div><div class="d">Type, clause, parties, conditions<br/>Evidence location, applicable version</div></div>
-<div class="vdn"><i></i></div>
-<div class="vstep"><div class="s"><b>3. Link to business structure</b><small>Organizations, projects, policies, KPIs</small></div><div class="d">What exists<br/>Which standards apply</div></div>
-<div class="vdn"><i></i></div>
-<div class="vstep"><div class="s"><b>4. Evidence-based answers</b><small>Original location and source provided</small></div><div class="d"><span>Query <i aria-hidden="true" class="arw" style="width:14px;height:8px"></i> Related document search</span>Answer + evidence documents</div></div>
-<div class="vdn"><i></i></div>
-<div class="vstep last"><div class="s"><b>5. Connect to workflows</b><small>Contracts, audits, onboarding, FAQ</small></div><div class="d">Proposal writing, term comparison<br/>Regulation inquiries, training, knowledge management</div></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section aria-labelledby="t2c" class="sec">
-<div class="wrap">
-<div class="left-head">
-<p class="eyebrow dot">Structure</p>
-<h2 class="h2" id="t2c">The four layers of <span class="nw">AI Engine Document</span></h2>
-<p class="lead">AI Engine Document consists of four layers. Starting from the layer that ingests documents and data, it flows all the way to applications that support business decisions.</p>
-</div>
-<div aria-label="AI Engine Document four-layer structure" class="lyr" role="figure">
-<div class="ly l4c"><div class="ly-h"><small>LAYER 4</small><b class="kr">Document-based business decision applications</b><em>Connects to decisions on the ground</em><div class="chips"><span class="chip">Document Search &amp; Q&amp;A</span><span class="chip">Regulation &amp; Standard Comparison</span><span class="chip">Revision History &amp; Scope Check</span><span class="chip">Answer Evidence Validation</span><span class="chip">Know-how Capture</span></div></div>
-<div class="ly-d">Delivers inference results to the following five tasks.</div></div>
-<div aria-hidden="true" class="up"><i></i></div>
-<div class="ly l3c"><div class="ly-h"><small>LAYER 3</small><b>AI Engine Document Reasoning Platform</b><em>Infers answers to questions</em><div class="chips"><span class="chip">Document Search</span><span class="chip">Data Lookup</span><span class="chip">Relationship Exploration</span><span class="chip">Causal Inference</span><span class="chip">Simulation</span><span class="chip">Evidence Tracing &amp; Audit Logs</span></div></div>
-<div class="ly-d">Combines document search, data lookup, relationship exploration, causal inference, and simulation to answer complex business questions. The entire process by which each answer is produced is recorded in evidence traces and audit logs.</div></div>
-<div aria-hidden="true" class="up"><i></i></div>
-<div class="ly l2c"><div class="ly-h"><small>LAYER 2</small><b>Ontology &amp; Evidence Layer</b><em>Defines meaning and preserves evidence</em><div class="chips"><span class="chip en">Domain Ontology</span><span class="chip en">Enterprise Ontology</span><span class="chip en">Entity Resolution</span><span class="chip en">Observation</span><span class="chip en">M-AST</span><span class="chip en">Provenance</span></div></div>
-<div class="ly-d"><ul><li>Domain Ontology and Enterprise Ontology define business objects, their attributes, and relationships.</li><li>Entity Resolution links the same entity recorded under different names into one.</li><li>Observation records observed facts.</li><li>M-AST organizes document structure.</li><li>Provenance manages the source of all information.</li></ul></div></div>
-<div aria-hidden="true" class="up"><i></i></div>
-<div class="ly l1c"><div class="ly-h"><small>LAYER 1</small><b>Document &amp; Data Adapters</b><em>Ingests documents and data</em><div class="chips"><span class="chip">PDF</span><span class="chip">Word</span><span class="chip">Excel</span><span class="chip">Images &amp; Scanned Documents</span><span class="chip">Drawings</span><span class="chip">Databases &amp; Business Systems</span><span class="chip">Sensors &amp; Logs</span></div></div>
-<div class="ly-d">Takes in materials in different formats, such as PDF, Word, Excel, images and scanned documents, drawings, databases and business systems, and sensors and logs, and converts them into a form that can be analyzed.</div></div>
-</div>
-</div>
-</section>
-<section aria-labelledby="t2d" class="sec mist">
-<div class="wrap">
-<div class="left-head"><p class="eyebrow dot">Core Value</p><h2 class="h2" id="t2d">Core value of <span class="nw">AI Engine Document</span></h2></div>
-<div class="cv">
-<article class="cvc"><span class="en">CONNECT</span><h3>Connects scattered data into a single semantic framework</h3><p>Connects databases and documents, sensors and logs, images and drawings, and experimental results and business systems. Data managed in different formats and terminology is integrated around business objects, attributes, and relationships, defining what the data means and how it is connected.</p></article>
-<article class="cvc"><span class="en">UNDERSTAND</span><h3>Understands the meaning and relationships in data</h3><p>AI Engine Document does not just check surface-level values. It analyzes the relationships among business objects and events, and between conditions and outcomes, to understand the context in which a given phenomenon occurred.</p></article>
-<article class="cvc"><span class="en">EXPLAIN</span><h3>Lets you verify the evidence and reasoning behind answers</h3><p>Rather than taking the AI’s results at face value, you can review the data and documents, variables and relationships, and formulas and analysis process used in each answer.</p></article>
-<article class="cvc"><span class="en">REASON</span><h3>Follows causes and impacts to reach actionable answers</h3><p>AI Engine Document combines document search, data lookup, relationship exploration, causal inference, and simulation to answer complex business questions. It does not stop at explaining “what happened” but carries through to actionable answers.</p></article>
-</div>
-</div>
-</section>
-<section aria-labelledby="t2e" class="sec">
-<div class="wrap">
-<div class="left-head"><p class="eyebrow dot">Key Features</p><h2 class="h2" id="t2e">Key features</h2></div>
-<div class="kf">
-<article class="kfc"><span class="mk">01</span><h3>Intelligent document search</h3><p>Find the documents and content you need by asking business questions, not by keyword search.</p><q>“Which of our contracts with this customer include penalty terms for delivery delays?”</q><q>“Under the latest internal approval standards, what amount threshold requires reporting to executive management?”</q></article>
-<article class="kfc"><span class="mk">02</span><h3>Evidence-traced answers</h3><p>Every answer comes with its location in the original text, the document version, and the page, clause, or table location. You can clearly tell whether an answer was generated by AI or is actually backed by the documents.</p></article>
-<article class="kfc"><span class="mk">03</span><h3>Cross-document relationship analysis</h3><p>Shows similar regulations, conflicting clauses, referenced documents, preceding and subsequent procedures, and revision history in connection with one another. You can review standards scattered across multiple documents from a single perspective.</p></article>
-<article class="kfc"><span class="mk">04</span><h3>Automatic knowledge classification</h3><p>Automatically organizes document type, scope of application, version, responsible department, validity period, importance, and more. Document managers can operate documents as knowledge actually used in business, rather than simply archiving them.</p></article>
-<article class="kfc"><span class="mk">05</span><h3>Task-specific query agents</h3><p>Provides purpose-specific query environments for legal and contracts, finance and accounting, HR and labor, policy and regulations, research and technology, customer support, and more. Even for the same document, it presents the information and evidence each person needs based on their role.</p></article>
-<article class="kfc"><span class="mk">06</span><h3>Accumulate knowledge</h3><p>Accumulates on-site questions, answers, review history, and user feedback. Over time, the organization’s document knowledge becomes more accurate and reusable.</p></article>
-</div>
-</div>
-</section>
-<section aria-labelledby="t2f" class="sec mist">
-<div class="wrap exp">
-<div>
-<div class="left-head" style="margin-bottom:24px"><p class="eyebrow dot">Expectation</p><h2 class="h2" id="t2f">Expected benefits</h2></div>
-<ul class="elist">
-<li>Reduces the time spent searching for documents and checking materials.</li>
-<li>Business standards and the basis for decisions remain easy to check, even when the person in charge changes.</li>
-<li>Reduces the risk of inconsistent standards across documents, omissions, and use of outdated versions.</li>
-<li>AI answer sources can be verified, making internal reviews and audit response easier.</li>
-<li>Turns know-how held only by individuals into knowledge the organization can reuse.</li>
-<li>Goes beyond document search to connect with contract, reporting, audit, training, and customer service work.</li>
-</ul>
-</div>
-<div class="screens" data-screens="">
-<div aria-label="Screen examples" class="stabs" role="tablist">
-<button aria-selected="true" class="stab" data-cap="Document Registration" data-src="assets/img/f5eb38b84331.jpg" role="tab" type="button">Document Registration</button>
-<button aria-selected="false" class="stab" data-cap="Document Search · AI Query · Evidence Viewer" data-src="assets/img/87a07bb74c3a.jpg" role="tab" type="button">AI Query &amp; Evidence Viewer</button>
-<button aria-selected="false" class="stab" data-cap="Relationship View" data-src="assets/img/b0500fe7ff43.jpg" role="tab" type="button">Relationship View</button>
-<button aria-selected="false" class="stab" data-cap="Workflow Integration" data-src="assets/img/e3845a28864b.jpg" role="tab" type="button">Workflow Integration</button>
-</div>
-<div class="sframe"><div class="bar"><span>AI Engine Document Workspace</span></div><img alt="AI Engine Document screen example: Document registration" height="817" src="assets/img/f5eb38b84331.jpg" width="1200"/></div><p class="ko-note">Labels in this image are shown in Korean.</p>
-<p class="scap">These are example screens. Actual screens may vary depending on the deployment environment.</p>
-</div>
-</div>
-</section>
-<section aria-labelledby="t2g" class="sec">
-<div class="wrap reco">
-<div class="reco-img"><img alt="Piles of documents stacked in boxes and on a desk" height="839" src="assets/img/6f340b6d9960.jpg" width="1200"/></div>
-<div>
-<p class="eyebrow dot">Recommended for companies like this</p>
-<h2 class="h2" id="t2g" style="margin-top:12px">Recommended for</h2>
-<ul class="rlist">
-<li><span>01</span>Companies that manage large volumes of contracts, proposals, policy materials, and internal regulations</li>
-<li><span>02</span>Organizations where regulations and approval procedure documents are critical, such as finance, insurance, and public institutions</li>
-<li><span>03</span>R&amp;D organizations with vast volumes of research reports, technical documents, and patent and paper materials</li>
-<li><span>04</span>Organizations with recurring document-based onboarding and training</li>
-<li><span>05</span>Organizations that can search documents but struggle to verify evidence and apply it to their work</li>
-</ul>
-</div>
-</div>
-</section>
-<section aria-label="Adoption inquiry" class="sec" style="padding-top:0">
-<div class="wrap"><div class="ctab"><div><h2>When you have many documents but the knowledge you need is hard to find</h2><p>With AI Engine Document, turn time spent searching for documents into time spent making decisions.</p></div><div class="btns"><a class="btn btn-white" href="contact.html?type=adoption">Inquire About Adoption</a><button class="btn btn-ghost" data-go="ai-engine-factory" type="button">Explore AI Engine Factory</button></div></div></div>
-</section>
-</div>
+
 <!-- =====================================================================
-     VIEW 3. AI Engine Factory - 슬라이드 14~21
+     VIEW 3. AI Factory Agent
      ===================================================================== -->
-<div class="pview" hidden="" id="v-ai-engine-factory">
-<section aria-labelledby="t3" class="phero on-dark">
-<div class="wrap">
-<nav aria-label="Breadcrumb" class="crumb"><a href="index.html">Home</a><i></i><a data-go="product" href="#product">Product</a><i></i><span aria-current="page">AI Engine Factory</span></nav>
-<div class="phero-grid">
-<div class="phero-l">
-<p class="eyebrow">Product 02</p>
-<h1 id="t3">AI Engine Factory</h1>
-<p class="tag">Manufacturing AI that finds causes and predicts effects</p>
-<p class="body">Connects production, quality, equipment, process, materials, and supply chain data to analyze the causes of defects and yield losses, and proposes the most effective improvement actions.</p>
-<div class="hl"><b>Beyond prediction, to improvement</b><span>AI Engine Factory connects manufacturing data to cause analysis, effect prediction, and action.</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-teal" href="contact.html?type=adoption">Inquire About Adoption</a></div>
-</div>
-<div class="phero-r">
-<div aria-label="From cause analysis to action" class="flowv">
-<span class="cap">AI ENGINE FACTORY</span>
-<div class="st"><span class="n">01</span><b>Cause Analysis</b></div><span class="dn"></span>
-<div class="st"><span class="n">02</span><b>Effect Prediction</b></div><span class="dn"></span>
-<div class="st"><span class="n">03</span><b>Action</b></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section aria-labelledby="t3a" class="sec">
-<div class="wrap">
-<div class="left-head">
-<p class="eyebrow dot">What problem does it solve?</p>
-<h2 class="h2" id="t3a">Beyond “What is the problem?” <span class="acc">to “Where and how should we change things to improve?”</span></h2>
-<p class="lead">Manufacturing sites have plenty of data. But more data does not necessarily make decision-making easier.</p>
-</div>
-<div class="probs nt">
-<div class="prob"><span class="n">01</span><span>When defect rates rise, it is hard to tell whether the cause is equipment, raw materials, or process conditions.</span></div>
-<div class="prob"><span class="n">02</span><span>Predictive models flag risks, but they do not tell you “so what should we change.”</span></div>
-<div class="prob"><span class="n">03</span><span>The same problems recur across lines, plants, and products.</span></div>
-<div class="prob"><span class="n">04</span><span>Reliance on the experience of skilled engineers makes response speed and quality vary from person to person.</span></div>
-<div class="prob"><span class="n">05</span><span>It is hard to validate in advance how process changes will affect quality, output, and cost.</span></div>
-</div>
-<p class="note" style="font-weight:700;color:var(--ink)">AI Engine Factory goes beyond “What is the problem?” to answer “Where and how should we change things to improve?”</p>
-<div aria-label="Flow from data to cause analysis to action" class="fig" role="figure">
-<div class="fig-h"><span class="en">DATA TO ACTION</span><b>From shop-floor data to on-site action</b></div>
-<div class="gflow">
-<div class="grp"><span class="gl">Data</span><div class="gs">
-<div class="srow"><span class="s first">Shop-Floor Data Input</span><span class="d">MES · ERP · QMS · SCADA<br/>Sensors · Inspection · Work Orders</span></div>
-<div class="srow"><span class="s">Data Structuring</span><span class="d">Equipment · Process · Product · Lot<br/>Materials · Operators · Quality · Environment</span></div>
-<div class="srow"><span class="s">Knowledge Linking</span><span class="d">Process ontology · Quality history<br/>Equipment history · Operating conditions</span></div>
-</div></div>
-<div class="grp"><span class="gl">Cause Analysis</span><div class="gs">
-<div class="srow"><span class="s">Causal Analysis</span><span class="d">Causal Claim · Causal Graph<br/>Root Cause · Effect Estimate</span></div>
-<div class="srow"><span class="s">Validation</span><span class="d">Confidence intervals · Data support<br/>Sensitivity · Refutation tests</span></div>
-</div></div>
-<div class="grp"><span class="gl">Action</span><div class="gs">
-<div class="srow"><span class="s">Decision-Making</span><span class="d">What-if · Counterfactual analysis<br/>Improvement priorities · Actions</span></div>
-<div class="srow"><span class="s last">Shop-Floor Application</span><span class="d">Quality response · Equipment maintenance · Process adjustment<br/>Production planning · Reporting</span></div>
-</div></div>
-</div>
-</div>
-</div>
-</section>
-<section aria-labelledby="t3b" class="sec mist">
-<div class="wrap">
-<div class="left-head">
-<p class="eyebrow dot">How does it work?</p>
-<h2 class="h2" id="t3b">How <span class="nw">AI Engine Factory</span> works</h2>
-</div>
-<div class="how">
-<div>
-<ol class="olist">
-<li><p>AI Engine Factory integrates MES, ERP, QMS, SCADA, equipment logs, sensor data, work orders, and inspection reports into a single ontology that links equipment, processes, products, lots, materials, operators, defects, inspection values, and environmental conditions.</p></li>
-<li><p>This makes it possible to trace which equipment, processes, materials, and operating conditions a specific defect or yield loss is linked to.</p></li>
-<li><p>By analyzing causal paths rather than simple correlations, it prioritizes the key factors that affect target KPIs such as defect rate, yield, and cycle time.</p></li>
-<li><p>It quantitatively estimates action effects, such as “How much will the defect rate drop if we lower the temperature?”, and also analyzes effects by condition, such as equipment, shift, and product group.</p></li>
-<li><p>It validates the reliability of results through sensitivity analysis and data support checks.</p></li>
-<li><p>What-if simulation compares outcomes before and after actions such as changing preventive maintenance intervals, adjusting process conditions, or replacing material lots.</p></li>
-<li><p>Based on the analysis, it proposes priority inspection targets, process conditions to adjust, and maintenance and quality responses, along with the evidence and causal paths behind them.</p></li>
-</ol>
-</div>
-<div aria-label="Six steps of factory data processing" class="fig" role="figure" style="margin-top:0">
-<div class="fig-h"><span class="en">PROCESS</span><b>From factory data to action</b></div>
-<div class="vflow">
-<div class="in"><b>Factory Data</b><div class="chips"><span class="chip">MES</span><span class="chip">ERP</span><span class="chip">QMS</span><span class="chip">SCADA</span><span class="chip">Equipment Logs</span><span class="chip">Sensor Data</span><span class="chip">Work Orders</span><span class="chip">Inspection Reports</span></div></div>
-<div class="vdn"><i></i></div>
-<div class="vstep"><div class="s"><b>1. Link data to the ontology</b><small>Integrated into 10 core objects</small></div><div class="d">Equipment, process, materials, conditions<br/>Trace causes of defects and yield loss</div></div>
-<div class="vdn"><i></i></div>
-<div class="vstep"><div class="s"><b>2. Causal path analysis</b><small>Causal paths, not correlations</small></div><div class="d">Graph variable paths<br/>Prioritize factors affecting KPIs</div></div>
-<div class="vdn"><i></i></div>
-<div class="vstep"><div class="s"><b>3. Quantify causal effects</b><small>Effect size and confidence intervals</small></div><div class="d">Overall average effect (ATE)<br/>Effect by condition (CATE)</div></div>
-<div class="vdn"><i></i></div>
-<div class="vstep"><div class="s"><b>4. Validate results</b><small>Reliability provided alongside</small></div><div class="d">Sensitivity analysis and refutation tests<br/>Data support checks</div></div>
-<div class="vdn"><i></i></div>
-<div class="vstep"><div class="s"><b>5. What-if simulation</b><small>Intervention scenarios and counterfactual analysis</small></div><div class="d">Before and after actions<br/>Compare expected outcomes</div></div>
-<div class="vdn"><i></i></div>
-<div class="vstep last"><div class="s"><b>6. Recommend actions</b><small>Presented with evidence and paths</small></div><div class="d">Inspection targets and process conditions<br/>Maintenance and quality response</div></div>
-</div>
-</div>
-</div>
-<div aria-label="Core objects of the factory ontology" class="fig" role="figure">
-<div class="fig-h"><span class="en">FACTORY ONTOLOGY</span><b>Core objects of the factory ontology</b></div>
-<div class="objs">
-<div class="obj"><b>Machine</b><span>Equipment, devices, modules</span></div>
-<div class="obj"><b>Mold</b><span>Molds, jigs, tools</span></div>
-<div class="obj"><b>Process</b><span>Processes, lines, work steps</span></div>
-<div class="obj"><b>Operator</b><span>Operators, shifts</span></div>
-<div class="obj"><b>Product</b><span>Products, items, models</span></div>
-<div class="obj"><b>Defect</b><span>Defects, nonconformities, quality anomalies</span></div>
-<div class="obj"><b>Lot</b><span>Production lots, batches, work units</span></div>
-<div class="obj"><b>Measurement</b><span>Inspection values, sensor readings</span></div>
-<div class="obj"><b>Material</b><span>Raw materials, secondary materials, consumables</span></div>
-<div class="obj"><b>Environment</b><span>Temperature, humidity, dust, etc.</span></div>
-</div>
-<div aria-hidden="true" class="adn"><i></i></div><div class="obj-out"><b>Trace defects and yield loss</b><small>Which equipment, processes, materials, and operating conditions are they linked to?</small></div>
-</div>
-<div aria-label="Example causal path from a cause to a target KPI" class="fig" role="figure">
-<div class="fig-h"><span class="en">CAUSAL PATH</span><b>Example causal path</b></div>
-<div class="cpath">
-<div class="cnode cause"><b>Process temperature rise</b><small>Cause</small></div><span aria-hidden="true" class="arw"></span>
-<div class="cnode"><b>Viscosity change</b><small>Mediator</small></div><span aria-hidden="true" class="arw"></span>
-<div class="cnode"><b>Coating thickness decrease</b><small>Mediator</small></div><span aria-hidden="true" class="arw"></span>
-<div class="cnode kpi"><b>Defect rate increase</b><small>Target KPI</small></div>
-</div>
-<p class="cpath-note">Prioritizes the factors with the greatest impact on target KPIs such as defect rate, yield, and cycle time</p>
-</div>
-</div>
-</section>
-<section aria-labelledby="t3c" class="sec">
-<div class="wrap">
-<div class="left-head">
-<p class="eyebrow dot">Structure</p>
-<h2 class="h2" id="t3c">The four layers of <span class="nw">AI Engine Factory</span></h2>
-<p class="lead">AI Engine Factory consists of four layers. Starting from the layer that ingests factory data, it flows all the way to applications that support decision-making on the manufacturing floor.</p>
-</div>
-<div aria-label="AI Engine Factory four-layer structure" class="lyr" role="figure">
-<div class="ly l4c"><div class="ly-h"><small>LAYER 4</small><b class="kr">Manufacturing decision applications</b><em>Connects to decisions on the ground</em><div class="chips"><span class="chip">Defect &amp; Yield Cause Analysis</span><span class="chip">Optimal Conditions &amp; Recurrence Prevention</span><span class="chip">Early Supply Risk Detection</span><span class="chip">Inventory, Production &amp; Delivery Optimization</span></div></div>
-<div class="ly-d">Delivers analysis results to decision-making in two areas.<ul><li>Process, Quality &amp; Yield: defect and yield cause analysis, optimal conditions and recurrence prevention</li><li>Materials, Supply Chain &amp; Inventory: early supply risk detection, inventory, production, and delivery optimization</li></ul></div></div>
-<div aria-hidden="true" class="up"><i></i></div>
-<div class="ly l3c"><div class="ly-h"><small>LAYER 3</small><b>AI Engine Factory Reasoning Platform</b><em>Finds causes and derives the optimal plan</em><div class="chips"><span class="chip">Cause &amp; Impact Analysis</span><span class="chip">Effect Prediction by Action</span><span class="chip">Cost, Delivery &amp; Quality Constraint Optimization</span><span class="chip">Outcome Monitoring &amp; Effect Validation</span><span class="chip">Evidence Tracing &amp; Audit Logs</span></div></div>
-<div class="ly-d"><ul><li>Analyzes the causes and impacts of process conditions, material lots, and supply factors on KPIs.</li><li>Predicts the effect of each action in advance.</li><li>Derives the optimal plan, reflecting cost, delivery, and quality constraints.</li><li>After on-site actions are taken, monitors outcomes and validates the improvement effect.</li><li>The entire process is recorded in evidence traces and audit logs.</li></ul></div></div>
-<div aria-hidden="true" class="up"><i></i></div>
-<div class="ly l2c"><div class="ly-h"><small>LAYER 2</small><b>Ontology &amp; Evidence Layer</b><em>Defines meaning and preserves evidence</em><div class="chips"><span class="chip en">Domain Ontology</span><span class="chip en">Enterprise Ontology</span><span class="chip en">Entity Resolution</span><span class="chip en">Observation</span><span class="chip en">M-AST</span><span class="chip en">Provenance</span></div></div>
-<div class="ly-d"><ul><li>Domain Ontology and Enterprise Ontology define business objects such as products, processes, equipment, and materials, along with their attributes and relationships.</li><li>Entity Resolution links the same entity recorded differently across systems into one.</li><li>Observation records observed facts.</li><li>M-AST organizes document structure.</li><li>Provenance manages the source of all information.</li></ul></div></div>
-<div aria-hidden="true" class="up"><i></i></div>
-<div class="ly l1c"><div class="ly-h"><small>LAYER 1</small><b>Factory Data Adapters</b><em>Ingests factory data</em><div class="chips"><span class="chip">MES</span><span class="chip">ERP</span><span class="chip">QMS</span><span class="chip">SCADA</span><span class="chip">Equipment</span><span class="chip">Materials</span><span class="chip">Supply Chain</span></div></div>
-<div class="ly-d">Takes in MES, ERP, QMS, SCADA, equipment, materials, and supply chain data and integrates it into a form that can be analyzed.</div></div>
-</div>
-</div>
-</section>
-<section aria-labelledby="t3d" class="sec mist">
-<div class="wrap">
-<div class="left-head"><p class="eyebrow dot">Core Value</p><h2 class="h2" id="t3d">Core value of <span class="nw">AI Engine Factory</span></h2></div>
-<div class="cv">
-<article class="cvc"><span class="en">CONNECT</span><h3>Connects scattered factory data into a single semantic framework</h3><p>Connects MES, ERP, QMS, SCADA, equipment, materials, and supply chain data into one. Data managed in different formats and terminology across systems is integrated around the ontology’s business objects, attributes, and relationships. It then defines what each piece of data means and how the pieces are connected.</p></article>
-<article class="cvc"><span class="en">UNDERSTAND</span><h3>Understands the relationship between processes and outcomes</h3><p>AI Engine Factory does not just check surface-level values. It unifies the same entity recorded differently across systems and reads observed facts together. On this basis, it analyzes the relationships between process conditions, material lots, supply factors, and KPIs to understand the context in which defects or yield losses occurred.</p></article>
-<article class="cvc"><span class="en">EXPLAIN</span><h3>Lets you verify the evidence and reasoning behind analysis results</h3><p>You do not have to take the AI’s results at face value. You can review the data and variables, relationships and formulas, and analysis process used, together with their sources.</p></article>
-<article class="cvc"><span class="en">REASON</span><h3>Follows causes and impacts to derive actionable optimal plans</h3><p>AI Engine Factory combines cause-and-impact analysis with effect prediction for each action, and derives the optimal plan while reflecting cost, delivery, and quality constraints. It does not stop at explaining “what happened” but carries through to monitoring outcomes after on-site actions and validating the improvement effect. The results feed into manufacturing decisions such as defect and yield cause analysis, optimal conditions and recurrence prevention, early supply risk detection, and inventory, production, and delivery optimization.</p></article>
-</div>
-</div>
-</section>
-<section aria-labelledby="t3e" class="sec">
-<div class="wrap">
-<div class="left-head"><p class="eyebrow dot">Key Features</p><h2 class="h2" id="t3e">Key features</h2></div>
-<div class="kf">
-<article class="kfc"><span class="mk">01</span><h3>Process ontology</h3><p>Connects product–process–equipment–material–lot–operator–quality–maintenance data into a business structure. Common concepts can be reused across different plants, lines, and product groups, while site-specific characteristics can be extended through sub-ontologies.</p></article>
-<article class="kfc"><span class="mk">02</span><h3>Root cause analysis</h3><p>Automatically explores the causal paths behind defects, yield loss, increased cycle time, equipment downtime, and more. Even in complex problems with many intertwined factors, it shows the main paths that influenced the outcome first.</p></article>
-<article class="kfc"><span class="mk">03</span><h3>Causal effect estimation</h3><p>Estimates the effects of process conditions, equipment status, material properties, and work patterns on quality and production KPIs. Estimation methods suited to the nature of the problem can be used, including DML, difference-in-differences (DiD), g-formula, IPW, and regression discontinuity design (RDD).</p></article>
-<article class="kfc"><span class="mk">04</span><h3>What-if simulation</h3><p>Predicts in advance the impact on quality and production of changes to process conditions, equipment status, or material properties. You can compare improvement directions and filter out high-risk conditions before actual line testing.</p></article>
-<article class="kfc"><span class="mk">05</span><h3>Improvement priority recommendations</h3><p>Presents priority action items based on KPI impact, feasibility, and cost and other constraints. It goes beyond “What is the problem?” to suggest “What should we change first?”</p></article>
-<article class="kfc"><span class="mk">06</span><h3>Explainable analysis screens</h3><p>Provides causal paths, supporting data, estimation results, reliability, and expected effects together. It is designed to make it easy for engineers and site managers to review AI results and use them in decision-making.</p></article>
-</div>
-</div>
-</section>
-<section aria-labelledby="t3f" class="sec mist">
-<div class="wrap exp">
-<div>
-<div class="left-head" style="margin-bottom:24px"><p class="eyebrow dot">Expectation</p><h2 class="h2" id="t3f">Expected benefits</h2></div>
-<ul class="elist">
-<li>Reduces the time it takes to identify and address the causes of defects.</li>
-<li>Shifts experience-dependent responses to data- and evidence-based decision-making.</li>
-<li>Reduces unnecessary process changes and repeated experiments.</li>
-<li>Lets you focus on improving yield, quality, equipment utilization, and production stability.</li>
-<li>Shop-floor, quality, production, and equipment teams collaborate quickly on the same evidence.</li>
-<li>Builds up on-site response experience as organizational decision-making knowledge.</li>
-</ul>
-</div>
-<div class="screens" data-screens="">
-<div aria-label="Screen examples" class="stabs" role="tablist">
-<button aria-selected="true" class="stab" data-cap="Status Dashboard · Anomaly Detection" data-src="assets/img/a437bcd44808.jpg" role="tab" type="button">Status Dashboard</button>
-<button aria-selected="false" class="stab" data-cap="Cause Analysis" data-src="assets/img/97f217d59e4e.jpg" role="tab" type="button">Cause Analysis</button>
-<button aria-selected="false" class="stab" data-cap="What-if Simulation · Action Recommendations" data-src="assets/img/429742385651.jpg" role="tab" type="button">What-if simulation</button>
-<button aria-selected="false" class="stab" data-cap="Action History · Reporting &amp; Collaboration" data-src="assets/img/2b890044920e.jpg" role="tab" type="button">Action History</button>
-</div>
-<div class="sframe"><div class="bar"><span>AI Engine Factory Workspace</span></div><img alt="AI Engine Factory screen example: Status dashboard and anomaly detection" height="861" src="assets/img/a437bcd44808.jpg" width="1200"/></div><p class="ko-note">Labels in this image are shown in Korean.</p>
-<p class="scap">These are example screens. Actual screens may vary depending on the deployment environment.</p>
-</div>
-</div>
-</section>
-<section aria-labelledby="t3g" class="sec">
-<div class="wrap reco">
-<div class="reco-img"><img alt="Image of a smart factory connected by data" height="581" src="assets/img/b49ff17952e8.jpg" width="1200"/></div>
-<div>
-<p class="eyebrow dot">Recommended for companies like this</p>
-<h2 class="h2" id="t3g" style="margin-top:12px">Recommended for</h2>
-<ul class="rlist">
-<li><span>01</span>Manufacturers operating multi-stage processes and diverse equipment</li>
-<li><span>02</span>Sites where defect, yield, and quality variation issues keep recurring</li>
-<li><span>03</span>Smart factory organizations that want to connect and use equipment data and quality data together</li>
-<li><span>04</span>R&amp;D and production organizations that repeatedly develop new products, switch recipes, and optimize processes</li>
-<li><span>05</span>Companies seeking to integrate production planning, supply chain, quality, and equipment decisions</li>
-</ul>
-</div>
-</div>
-</section>
-<section aria-label="Adoption inquiry" class="sec" style="padding-top:0">
-<div class="wrap"><div class="ctab"><div><h2>Beyond prediction, to improvement</h2><p>AI Engine Factory connects manufacturing data to cause analysis, effect prediction, and action.</p></div><div class="btns"><a class="btn btn-white" href="contact.html?type=adoption">Inquire About Adoption</a><button class="btn btn-ghost" data-go="ai-engine-document" type="button">Explore AI Engine Document</button></div></div></div>
-</section>
+<div class="pview" id="v-ai-factory-agent" hidden>
+  <section class="phero on-dark" aria-labelledby="t3">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><a href="#product" data-go="product">Product</a><i></i><span aria-current="page">AI Factory Agent</span></nav>
+      <div class="phero-grid">
+        <div class="phero-l">
+          <p class="eyebrow">Product 02</p>
+          <h1 id="t3">AI Factory Agent</h1>
+          <p class="tag">AI that backs decisions with evidence and controls risk on its own</p>
+          <p class="body">A manufacturing-specialized AI Agent built on causal inference. It supports decisions with evidence on causes and the effects of actions, and controls risks within pre-set limits on its own.</p>
+          <div class="hl"><b>From decision support to risk control</b><span>An AI Agent that safeguards the shop floor</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-teal" href="contact.html?type=adoption">Inquire About Adoption</a></div>
+        </div>
+        <div class="phero-r">
+          <div class="flowv" aria-label="From goal interpretation to control and approval">
+            <span class="cap">AI FACTORY AGENT</span>
+            <div class="st"><span class="n">01</span><b>Interpret goal &amp; plan</b></div><span class="dn"></span>
+            <div class="st"><span class="n">02</span><b>Infer causes</b></div><span class="dn"></span>
+            <div class="st"><span class="n">03</span><b>Compare scenarios</b></div><span class="dn"></span>
+            <div class="st"><span class="n">04</span><b>Control &amp; approve</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3a">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">What problem does it solve?</p>
+        <h2 class="h2" id="t3a">Data keeps piling up, <span class="acc">so why is factory problem-solving still stuck in human hands?</span></h2>
+        <p class="lead">Causes are hard to find, and costly to miss.</p>
+      </div>
+      <div class="two wide-l">
+        <div class="probs">
+          <div class="prob"><span class="n">01</span><b>Disconnected data</b><span>MES, ERP, SCADA, and QMS are separate systems that are hard to connect.</span></div>
+          <div class="prob"><span class="n">02</span><b>Compound factors</b><span>Equipment, materials, process conditions, and work all change at the same time.</span></div>
+          <div class="prob"><span class="n">03</span><b>Execution gap</b><span>Even when the cause is found, people still have to relay work orders and alerts.</span></div>
+          <div class="prob"><span class="n">04</span><b>Limits of correlation</b><span>Dashboards only show the data; they cannot prove the effect of an action.</span></div>
+        </div>
+        <div class="cost">
+          <h3>The cost of downtime, scrap, and delays</h3>
+          <div class="cost-i"><span class="v">$1.4<span> trillion</span></span><b>Annual unplanned downtime losses at the world’s 500 largest companies</b><small>Siemens (2024)</small></div>
+          <div class="cost-i"><span class="v">$2.3<span> million</span></span><b>Loss per hour of downtime at a large automotive plant</b><small>Siemens (2024)</small></div>
+          <div class="cost-i"><span class="v">$150<span> million</span></span><b>Annual net profit from a 1% yield improvement at an advanced logic fab</b><small>Entegris (2020)</small></div>
+          <p class="tail">The later the cause is found, the longer the losses last</p>
+        </div>
+      </div>
+      <p class="fnote">Sources: Siemens, The True Cost of Downtime 2024 (based on the Fortune Global 500; 11% of revenue) / Entegris, A World Class Advanced Materials Company (Aug. 2020, IR deck p. 9; assumes 10nm logic and 60,000 wafers per month)</p>
+
+      <div class="fig" role="figure" aria-label="Three questions that keep coming up in the field">
+        <div class="fig-h"><span class="en">WHERE IT STARTED</span><b>AI Factory Agent started with questions from the field</b></div>
+        <p class="note" style="margin:0 0 20px">The same three questions come up every time a problem occurs, and today’s tools could neither answer them nor carry the answer through to action.</p>
+        <div class="q3">
+          <article class="qq"><div class="qq-h"><small>QUESTION 01</small><b>Causes unknown</b></div><p class="qq-q">&ldquo;Defects are up, but what is the real cause?&rdquo;</p><div class="qq-b"><span>Equipment, materials, and conditions all shift at once</span><div class="qq-if"><small>What if</small><p>you only stated the goal, and it found the data and traced the cause?</p></div></div></article>
+          <article class="qq"><div class="qq-h"><small>QUESTION 02</small><b>Effects unproven</b></div><p class="qq-q">&ldquo;We took action, but did it really work?&rdquo;</p><div class="qq-b"><span>No way to tell whether conditions were simply good to begin with</span><div class="qq-if"><small>What if</small><p>you could calculate the effect before taking action?</p></div></div></article>
+          <article class="qq"><div class="qq-h"><small>QUESTION 03</small><b>Response too late</b></div><p class="qq-q">&ldquo;We saw the warning signs, but who stops it, and when?&rdquo;</p><div class="qq-b"><span>Alerts, work orders, and reports are relayed by hand</span><div class="qq-if"><small>What if</small><p>it took control within limits the moment it detected a risk?</p></div></div></article>
+        </div>
+        <p class="punch2">The answer to these three &lsquo;what ifs&rsquo; is <span class="acc">AI Factory Agent</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t3b">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Solution</p>
+        <h2 class="h2" id="t3b">Backs decisions with evidence, <span class="acc">controls risk on its own</span></h2>
+        <p class="lead">Give it a goal, and it presents the causes and the effects of actions with evidence, while immediately controlling risks within pre-agreed limits.</p>
+      </div>
+      <div class="two wide-l">
+        <div>
+          <p class="eyebrow ko" style="margin-bottom:12px">Example requests from the field</p>
+          <div class="req">
+            <q>Bring the Line 3 defect rate down to 2% or less this week</q>
+            <q>Check the risk of a late delivery to Customer A next week, and prepare an alternative sourcing plan if needed</q>
+            <q>If you see signs of an equipment anomaly, act first within the allowed range and report the results</q>
+          </div>
+          <div class="cap4">
+            <div><b>Decision support</b><span>Compares causes, action effects, and risks with evidence</span></div>
+            <div><b>Continuous risk monitoring</b><span>Continuously detects quality, equipment, and delivery risk signals</span></div>
+            <div><b>Autonomous control within limits</b><span>Controls risks within limits immediately and reports back</span></div>
+            <div><b>Human approval for high risk</b><span>Stoppages, purchase orders, notifications, and plan changes require approval</span></div>
+          </div>
+        </div>
+        <figure class="shot phone"><img src="assets/img/8260351e6d9a.jpg" alt="AI Factory Agent chat screen example: presents the top 3 candidate causes and recommended actions for the Line 3 defect-rate goal" width="1000" height="1300" loading="lazy"><figcaption>The screen is a service concept example; figures are hypothetical data</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3c">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">How does it work?</p>
+        <h2 class="h2" id="t3c">AI Factory Agent is <span class="acc">a navigation system for factory problems</span></h2>
+        <p class="lead">It connects scattered factory data through a causal inference agent, guides you through cause paths and action scenarios, and controls risks immediately.</p>
+      </div>
+      <div class="fig" style="margin-top:0" role="figure" aria-label="From scattered factory data, through the causal inference agent, to cause paths and action scenarios">
+        <div class="fig-h"><span class="en">FACTORY NAVIGATION</span><b>Scattered data → causal inference agent → cause paths · action scenarios</b></div>
+        <div class="nav3">
+          <div class="n-in">
+            <div><b>MES · QMS</b><span>Production · quality inspection history</span></div>
+            <div><b>SCADA · IoT</b><span>Equipment sensors · vibration · temperature</span></div>
+            <div><b>ERP · WMS</b><span>Orders · materials · inventory</span></div>
+            <div><b>Supply chain data</b><span>Supplier lead times · unit prices</span></div>
+            <div><b>Shop-floor documents</b><span>Work standards · quality · maintenance reports</span></div>
+          </div>
+          <span class="arw" aria-hidden="true"></span>
+          <div class="n-ag"><small>CAUSAL AGENT</small><b>Causal inference agent</b><span>1 Interpret goal &amp; plan</span><span>2 Infer causes</span><span>3 Compare scenarios</span><span>4 Control &amp; approve</span></div>
+          <span class="arw" aria-hidden="true"></span>
+          <div class="n-out">
+            <figure><b>Cause path tracing</b><img src="assets/img/83185bb3fa8a.jpg" alt="Cause path tracing example: injection molder No. 3, mold temperature deviation, more dimensional defects, higher Line 3 defect rate; recommended action: adjust mold temperature" width="1500" height="600" loading="lazy"></figure>
+            <figure><b>Action scenario comparison</b><img src="assets/img/8f73b880cace.jpg" alt="Action scenario comparison example: expected effect, cost, risk, and time required compared for adjusting mold temperature, replacing the material lot, and performing predictive maintenance" width="1500" height="600" loading="lazy"></figure>
+          </div>
+        </div>
+        <p class="punch2">Experience-based guesswork turns into <span class="acc">data-verified decisions</span>. AI controls risks within limits immediately, and people make the important decisions</p>
+        <p class="fnote">Screens and figures are examples based on hypothetical data.</p>
+      </div>
+
+      <div class="fig" role="figure" aria-label="Seven-step service flow">
+        <div class="fig-h"><span class="en">SERVICE FLOW</span><b>State a goal, and it carries through from diagnosis to control and tracking</b></div>
+        <ol class="f7">
+          <li><b>Goal setting</b><span>Enter KPI targets · risk limits</span></li>
+          <li><b>Diagnosis</b><span>Detects anomaly patterns and risk signals in production, quality, and equipment data</span></li>
+          <li><b>Cause search</b><span>Ranks candidate causes using the ontology, causal graph, and past cases</span></li>
+          <li><b>Scenario proposal</b><span>Compares each action’s expected effect, cost, risk, and time required</span></li>
+          <li class="on"><b>Permission check</b><span>Auto-executes within limits; stops, purchase orders, notifications, and plan changes need approval</span></li>
+          <li><b>Control · tracking</b><span>Creates tasks in MES, ERP, and collaboration tools; tracks control results and KPIs</span></li>
+          <li class="end"><b>Learning loop</b><span>Records action results to improve the accuracy of the next inference and recommendation</span></li>
+        </ol>
+        <div class="f7-note"><span><b>Cycle</b> Action results become evidence for the next cause search · It gets more accurate the more you use it</span><span><b>Example goal</b> &ldquo;Line 2 defect rate 3.5% → 2.5%&rdquo;</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t3d">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Risk Control</p>
+        <h2 class="h2" id="t3d">The moment a risk is detected, <span class="acc">the agent controls it on its own within pre-set limits</span></h2>
+        <p class="lead">The agent’s authority varies with the level of risk. Low risks are controlled immediately; for high risks, it requests approval with evidence.</p>
+      </div>
+      <ol class="rsteps">
+        <li><b><span>1</span>Risk detection</b><small>Continuously detects risk signals in quality, equipment, and delivery data</small></li>
+        <li><b><span>2</span>Impact estimation</b><small>Estimates the size of the impact on defects, downtime, and delivery with the causal graph</small></li>
+        <li><b><span>3</span>Permission check</b><small>Decides whether to auto-execute based on risk level and pre-set limits</small></li>
+        <li><b><span>4</span>Control execution</b><small>Executes immediately within limits; requests approval beyond them</small></li>
+        <li><b><span>5</span>Verification · recovery</b><small>Tracks effects, rolls back if something goes wrong, and records audit logs</small></li>
+      </ol>
+      <div class="risk">
+        <article class="rk low"><div class="rk-h"><small>LOW RISK</small><b>Low risk · auto-execute · report afterward</b></div><dl><dt>How it runs</dt><dd>The agent executes immediately and reports the result to the person in charge</dd><dt>Example actions</dt><dd>Tighter inspection sampling · flag suspect lots as on hold · notify the person in charge · issue an inspection checklist</dd></dl></article>
+        <article class="rk mid"><div class="rk-h"><small>MEDIUM RISK</small><b>Medium risk · auto-execute within limits · notify immediately</b></div><dl><dt>How it runs</dt><dd>Executes within agreed limits (equipment · quantity · time), notifies the person in charge immediately, and can be canceled</dd><dt>Example actions</dt><dd>Correct process conditions within the allowed range · create maintenance work orders · resequence jobs within the plan</dd></dl></article>
+        <article class="rk high"><div class="rk-h"><small>HIGH RISK</small><b>High risk · execute after human approval</b></div><dl><dt>How it runs</dt><dd>Summarizes evidence, expected effects, and risks, requests approval, and executes once approved</dd><dt>Example actions</dt><dd>Equipment stops · purchase orders · customer notifications · production plan changes</dd></dl></article>
+      </div>
+      <p class="punch2"><span class="acc">Limits are set together with the customer.</span> The scope of automatic execution by equipment, quantity, time, and budget is agreed at adoption, and every control action is recorded in audit logs</p>
+      <p class="fnote">Risk levels, limits, and example actions are defined at adoption to fit the customer’s processes and authority structure (service concept example).</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3e">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Same question, different answer</p>
+        <h2 class="h2" id="t3e">Same question, different answer: <span class="acc">evidence-based answers from cause to control</span></h2>
+        <p class="lead">Your existing systems stay as they are; on top of them, it carries through from root-cause analysis to control within limits. Below is an injection molding example.</p>
+      </div>
+      <div class="cmp-wrap"><table class="cmp q">
+        <thead><tr><th scope="col">Questions from the field</th><th scope="col">Current approach</th><th scope="col" class="us">AI Factory Agent</th></tr></thead>
+        <tbody>
+          <tr><td>&ldquo;Why did defects on Line 3 go up today?&rdquo;</td><td>&ldquo;I’ll pull the data from each system&rdquo;</td><td class="us"><b>Data connection</b><small>Automatically queries MES, equipment sensors, material lots, and work logs</small></td></tr>
+          <tr><td>&ldquo;What’s the last maintenance record for that machine?&rdquo;</td><td>&ldquo;I’ll look for the report&rdquo;</td><td class="us"><b>Cause inference</b><small>Injection molding machine No. 3 → mold temperature deviation → dimensional defects → higher defect rate</small></td></tr>
+          <tr><td>&ldquo;Will changing the mold temperature help?&rdquo;</td><td>&ldquo;We won’t know until we try&rdquo;</td><td class="us"><b>Action scenario</b><small>Adjusting mold temperature: expected defect rate change −0.8%p (example)</small></td></tr>
+          <tr><td>&ldquo;So who takes action?&rdquo;</td><td>&ldquo;I’ll pass it on to the person in charge separately&rdquo;</td><td class="us"><b>Control and approval</b><small>Mold temperature corrections within the allowed range run automatically; beyond that range, it requests approval</small></td></tr>
+        </tbody>
+      </table></div>
+      <div class="two" style="margin-top:14px">
+        <div class="kv"><b>Current approach</b><span>Data is scattered, and judgment and execution are still left to people.</span></div>
+        <div class="kv" style="background:var(--teal-soft)"><b>Ready-to-use output</b><span>Cause path · evidence · similar cases / control records · approval requests · inspection items &mdash; &ldquo;The correction is done; I’m requesting approval for further action&rdquo;</span></div>
+      </div>
+      <p class="fnote">Deployment: in-house servers (on-premises) or cloud · integrates without replacing existing systems | Screens and figures are examples based on hypothetical data</p>
+
+      <div class="fig" role="figure" aria-label="Typical manufacturing AI chatbots and dashboards compared with AI Factory Agent">
+        <div class="fig-h"><span class="en">DIFFERENTIATION</span><b>AI Factory Agent answers with causes, actions, and even control</b></div>
+        <p class="note" style="margin:0 0 18px">Typical manufacturing AI chatbots and dashboards stop at &lsquo;what is abnormal.&rsquo; AI Factory Agent answers &lsquo;what will change the outcome.&rsquo;</p>
+        <div class="cmp-wrap"><table class="cmp">
+          <thead><tr><th scope="col">Aspect</th><th scope="col">Typical manufacturing AI chatbots · dashboards</th><th scope="col" class="us">AI Factory Agent</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Answer scope</th><td><b>Stops at lookup and alerts</b><small>Only shows data and flags anomalies; people still have to work out the cause and the next step themselves.</small></td><td class="us"><b>Presents causes and actions</b><small>Presents the top 3 candidate causes with evidence and similar past cases, and compares the expected effect, cost, and risk of each action.</small></td></tr>
+            <tr><th scope="row">Evidence</th><td><b>Limits of correlation</b><small>Answers only from &lsquo;what moved together,&rsquo; so it is hard to explain the evidence beyond &ldquo;that is what the data says.&rdquo;</small></td><td class="us"><b>Estimates causal effects</b><small>Estimates the expected effect of an intervention (e.g., injection temperature 5° ↓ → defect rate about 0.8%p ↓) and explains the causal path that led to the conclusion.</small></td></tr>
+            <tr><th scope="row">Execution</th><td><b>Execution gap</b><small>Even when a risk is visible, alerts and work orders are separate manual tasks, and the effect is not checked again after action is taken.</small></td><td class="us"><b>Autonomous control and tracking within limits</b><small>When a risk is detected, it controls it immediately within limits and executes high-risk actions only after approval; after action, it tracks KPIs and learns from the results.</small></td></tr>
+          </tbody>
+        </table></div>
+        <p class="fnote">The &lsquo;injection temperature&rsquo; example uses hypothetical figures to illustrate the service concept.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t3f">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Use Case</p>
+        <h2 class="h2" id="t3f">Across six areas of manufacturing work, <span class="acc">it supports decisions and controls risk</span></h2>
+        <p class="lead">The same agent handles goals and risks across quality, equipment, production, supply chain, R&amp;D, and anomaly response.</p>
+      </div>
+      <div class="uc">
+        <article class="ucc"><span class="mk">01</span><h3>Quality management</h3><q>&ldquo;Defect rate to 2% or less this week&rdquo;</q><p>Cross-analyzes defect types, processes, equipment, and material lots</p><p class="out"><small>Outputs</small>Cause hypotheses · suspect lots on hold · owner alerts</p></article>
+        <article class="ucc"><span class="mk">02</span><h3>Equipment operations</h3><q>&ldquo;Minimize line stoppages&rdquo;</q><p>Detects vibration, temperature, and cycle-time anomalies; judges the need for predictive maintenance</p><p class="out"><small>Outputs</small>Maintenance priorities · parts stock check · work orders</p></article>
+        <article class="ucc"><span class="mk">03</span><h3>Production planning</h3><q>&ldquo;Prevent late delivery to Customer A&rdquo;</q><p>Assesses delay risk from orders, inventory, operations, material receipts, and logistics</p><p class="out"><small>Outputs</small>Alternative production plan · sourcing options · draft customer notice</p></article>
+        <article class="ucc"><span class="mk">04</span><h3>Supply chain</h3><q>&ldquo;Resolve key material shortage risk&rdquo;</q><p>Compares scenarios for supplier lead times, inventory, alternative materials, and unit prices</p><p class="out"><small>Outputs</small>Sourcing scenarios · approval request · handoff to purchasing</p></article>
+        <article class="ucc"><span class="mk">05</span><h3>R&amp;D · process development</h3><q>&ldquo;Find conditions to improve yield by 5%&rdquo;</q><p>Searches for promising conditions using experiment history, process variables, and quality results</p><p class="out"><small>Outputs</small>Candidate experiments · expected effects · next experiment plan</p></article>
+        <article class="ucc"><span class="mk">06</span><h3>Anomaly response</h3><q>&ldquo;Find the cause of the line anomaly now&rdquo;</q><p>Connects real-time equipment, quality, and work logs to present candidate causes</p><p class="out"><small>Outputs</small>Immediate action within limits · checklist · escalation</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3g">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Agent Core</p>
+        <h2 class="h2" id="t3g">Four core technologies <span class="acc">produce explainable recommendations</span></h2>
+        <p class="lead">Instead of answering &lsquo;the data says so,&rsquo; the AI explains the evidence and causal path that led to its conclusion. Agent Core performs the cause search and scenario proposal steps of the service flow.</p>
+      </div>
+      <div class="tech4">
+        <article class="tc"><span class="mk">01</span><h3>Manufacturing ontology</h3><p>Connects equipment, processes, operators, material lots, products, defects, customers, suppliers, and orders in a single relational model.</p><p class="eff">Query and cross-analyze scattered data with a single question</p><span class="ipb">Patent pending</span></article>
+        <article class="tc"><span class="mk">02</span><h3>Causal graph</h3><p>Structures the paths through which temperature, pressure, cycle time, and material properties affect quality, yield, and defect rate.</p><p class="eff">Explains candidate causes along with their paths</p></article>
+        <article class="tc"><span class="mk">03</span><h3>Causal AI</h3><p>Estimates the expected effect of an intervention, not a correlation (e.g., injection temperature 5° ↓ → defect rate likely about 0.8%p ↓; hypothetical figures).</p><p class="eff">Act on the highest-impact measures first and cut waste</p></article>
+        <article class="tc"><span class="mk">04</span><h3>GraphRAG · document structuring</h3><p>Searches past cases and reports for the same lot, the same equipment, and the same defect type, and presents them as evidence.</p><p class="eff">Reuse past responses and results, turning know-how into an organizational asset</p><span class="ipb">Patent pending</span></article>
+      </div>
+
+      <h3 class="h3" style="margin:clamp(44px,5vw,60px) 0 20px">How the causal analysis engine works</h3>
+      <div class="how">
+        <div>
+          <ol class="olist">
+            <li><p>Agent Core integrates MES, ERP, QMS, SCADA, equipment logs, sensor data, work orders, and inspection reports into a single ontology that links equipment, molds, processes, products, lots, materials, operators, defects, inspection values, environmental conditions, customers, suppliers, and orders.</p></li>
+            <li><p>This makes it possible to trace which equipment, processes, materials, and operating conditions a specific defect or yield loss is linked to.</p></li>
+            <li><p>By analyzing causal paths rather than simple correlations, it prioritizes the key factors that affect target KPIs such as defect rate, yield, and cycle time.</p></li>
+            <li><p>It quantitatively estimates action effects, such as &ldquo;How much will the defect rate drop if we lower the temperature?&rdquo;, and also analyzes effects by condition, such as equipment, shift, and product group.</p></li>
+            <li><p>It validates the reliability of results through sensitivity analysis and data support checks.</p></li>
+            <li><p>What-if simulation compares outcomes before and after actions such as changing preventive maintenance intervals, adjusting process conditions, or replacing material lots.</p></li>
+            <li><p>Based on the analysis, it proposes priority inspection targets, process conditions to adjust, and maintenance and quality responses, along with the evidence and causal paths behind them.</p></li>
+          </ol>
+        </div>
+        <div class="fig" style="margin-top:0" role="figure" aria-label="Six steps of factory data processing">
+          <div class="fig-h"><span class="en">PROCESS</span><b>From factory data to action</b></div>
+          <div class="vflow">
+            <div class="in"><b>Factory Data</b><div class="chips"><span class="chip">MES</span><span class="chip">ERP</span><span class="chip">QMS</span><span class="chip">SCADA</span><span class="chip">Equipment Logs</span><span class="chip">Sensor Data</span><span class="chip">Work Orders</span><span class="chip">Inspection Reports</span></div></div>
+            <div class="vdn"><i></i></div>
+            <div class="vstep"><div class="s"><b>1. Link data to the ontology</b><small>Integrated into 13 core objects</small></div><div class="d">Equipment, process, materials, conditions<br>Trace causes of defects and yield loss</div></div>
+            <div class="vdn"><i></i></div>
+            <div class="vstep"><div class="s"><b>2. Causal path analysis</b><small>Causal paths, not correlations</small></div><div class="d">Graph variable paths<br>Prioritize factors affecting KPIs</div></div>
+            <div class="vdn"><i></i></div>
+            <div class="vstep"><div class="s"><b>3. Quantify causal effects</b><small>Effect size and confidence intervals</small></div><div class="d">Overall average effect (ATE)<br>Effect by condition (CATE)</div></div>
+            <div class="vdn"><i></i></div>
+            <div class="vstep"><div class="s"><b>4. Validate results</b><small>Reliability provided alongside</small></div><div class="d">Sensitivity analysis and refutation tests<br>Data support checks</div></div>
+            <div class="vdn"><i></i></div>
+            <div class="vstep"><div class="s"><b>5. What-if simulation</b><small>Intervention scenarios and counterfactual analysis</small></div><div class="d">Before and after actions<br>Compare expected outcomes</div></div>
+            <div class="vdn"><i></i></div>
+            <div class="vstep last"><div class="s"><b>6. Recommend actions</b><small>Presented with evidence and paths</small></div><div class="d">Inspection targets and process conditions<br>Maintenance and quality response</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fig" role="figure" aria-label="13 core objects of the factory ontology">
+        <div class="fig-h"><span class="en">FACTORY ONTOLOGY</span><b>Core objects of the factory ontology</b></div>
+        <div class="objs">
+          <div class="obj"><b>Machine</b><span>Equipment, devices, modules</span></div>
+          <div class="obj"><b>Mold</b><span>Molds, jigs, tools</span></div>
+          <div class="obj"><b>Process</b><span>Processes, lines, work steps</span></div>
+          <div class="obj"><b>Operator</b><span>Operators, shifts</span></div>
+          <div class="obj"><b>Product</b><span>Products, items, models</span></div>
+          <div class="obj"><b>Defect</b><span>Defects, nonconformities, quality anomalies</span></div>
+          <div class="obj"><b>Lot</b><span>Production lots, batches, work units</span></div>
+          <div class="obj"><b>Measurement</b><span>Inspection values, sensor readings</span></div>
+          <div class="obj"><b>Material</b><span>Raw &amp; secondary materials, consumables</span></div>
+          <div class="obj"><b>Environment</b><span>Temperature, humidity, dust, etc.</span></div>
+          <div class="obj"><b>Customer</b><span>Customers</span></div>
+          <div class="obj"><b>Supplier</b><span>Suppliers</span></div>
+          <div class="obj"><b>Order</b><span>Orders</span></div>
+        </div>
+        <div class="adn" aria-hidden="true"><i></i></div><div class="obj-out"><b>Trace defects and yield loss</b><small>Which equipment, processes, materials, and operating conditions are they linked to?</small></div>
+      </div>
+
+      <div class="fig" role="figure" aria-label="Example causal path from a cause to a target KPI">
+        <div class="fig-h"><span class="en">CAUSAL PATH</span><b>Example causal path</b></div>
+        <div class="cpath">
+          <div class="cnode cause"><b>Process temperature rise</b><small>Cause</small></div><span class="arw" aria-hidden="true"></span>
+          <div class="cnode"><b>Viscosity change</b><small>Mediator</small></div><span class="arw" aria-hidden="true"></span>
+          <div class="cnode"><b>Coating thickness decrease</b><small>Mediator</small></div><span class="arw" aria-hidden="true"></span>
+          <div class="cnode kpi"><b>Defect rate increase</b><small>Target KPI</small></div>
+        </div>
+        <p class="cpath-note">Prioritizes the factors with the greatest impact on target KPIs such as defect rate, yield, and cycle time</p>
+      </div>
+
+      <h3 class="h3" style="margin:clamp(44px,5vw,60px) 0 20px">Key features</h3>
+      <div class="kf">
+        <article class="kfc"><span class="mk">01</span><h3>Process ontology</h3><p>Connects product–process–equipment–material–lot–operator–quality–maintenance data into a business structure. Common concepts can be reused across different plants, lines, and product groups, while site-specific characteristics can be extended through sub-ontologies.</p></article>
+        <article class="kfc"><span class="mk">02</span><h3>Root cause analysis</h3><p>Automatically explores the causal paths behind defects, yield loss, increased cycle time, equipment downtime, and more. Even in complex problems with many intertwined factors, it shows the main paths that influenced the outcome first.</p></article>
+        <article class="kfc"><span class="mk">03</span><h3>Causal effect estimation</h3><p>Estimates the effects of process conditions, equipment status, material properties, and work patterns on quality and production KPIs. Estimation methods suited to the nature of the problem can be used, including DML, difference-in-differences (DiD), g-formula, IPW, and regression discontinuity design (RDD).</p></article>
+        <article class="kfc"><span class="mk">04</span><h3>What-if simulation</h3><p>Predicts in advance the impact on quality and production of changes to process conditions, equipment status, or material properties. You can compare improvement directions and filter out high-risk conditions before actual line testing.</p></article>
+        <article class="kfc"><span class="mk">05</span><h3>Improvement priority recommendations</h3><p>Presents priority action items based on KPI impact, feasibility, and cost and other constraints. It goes beyond &ldquo;What is the problem?&rdquo; to suggest &ldquo;What should we change first?&rdquo;</p></article>
+        <article class="kfc"><span class="mk">06</span><h3>Explainable analysis screens</h3><p>Provides causal paths, supporting data, estimation results, reliability, and expected effects together. It is designed to make it easy for engineers and site managers to review AI results and use them in decision-making.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t3h">
+    <div class="wrap">
+      <div class="left-head"><p class="eyebrow dot">Core Value</p><h2 class="h2" id="t3h">Core value of <span class="nw">AI Factory Agent</span></h2></div>
+      <div class="cv">
+        <article class="cvc"><span class="en">CONNECT</span><h3>Connects scattered factory data into a single semantic framework</h3><p>Connects MES, ERP, QMS, SCADA, equipment, materials, and supply chain data into one. Data managed in different formats and terminology across systems is integrated around the ontology’s business objects, attributes, and relationships. It then defines what each piece of data means and how the pieces are connected.</p></article>
+        <article class="cvc"><span class="en">UNDERSTAND</span><h3>Understands the relationship between processes and outcomes</h3><p>AI Factory Agent does not just check surface-level values. It unifies the same entity recorded differently across systems and reads observed facts together. On this basis, it analyzes the relationships between process conditions, material lots, supply factors, and KPIs to understand the context in which defects or yield losses occurred.</p></article>
+        <article class="cvc"><span class="en">EXPLAIN</span><h3>Lets you verify the evidence and reasoning behind analysis results</h3><p>You do not have to take the AI’s results at face value. You can review the data and variables, relationships and formulas, and analysis process used, together with their sources.</p></article>
+        <article class="cvc"><span class="en">REASON</span><h3>Follows causes and impacts to derive actionable optimal plans</h3><p>AI Factory Agent combines cause-and-impact analysis with effect prediction for each action, and derives the optimal plan while reflecting cost, delivery, and quality constraints. It does not stop at explaining &ldquo;what happened&rdquo; but carries through to monitoring outcomes after on-site actions and validating the improvement effect. The results feed into manufacturing decisions such as defect and yield cause analysis, optimal conditions and recurrence prevention, early supply risk detection, and inventory, production, and delivery optimization.</p></article>
+      </div>
+      <div class="fig" role="figure" aria-label="Lineup of task-specific Agents added one by one on top of Agent Core">
+        <div class="fig-h"><span class="en">AGENT LINEUP</span><b>One engine, a growing lineup of agents</b></div>
+        <div class="ag4">
+          <div><small>Starting point</small><b>Quality Anomaly Root-Cause Agent</b><span>Root-cause analysis of recurring defects and yield drops, read-only</span></div>
+          <div><small>Next phase</small><b>Equipment Operations Agent</b><span>Anomaly detection · predictive maintenance · maintenance work orders</span></div>
+          <div><small>Next phase</small><b>Production &amp; Delivery Agent</b><span>Delivery delay risk · alternative production plans · draft customer notices</span></div>
+          <div><small>Next phase</small><b>Supply Chain &amp; Autonomous Control Agent</b><span>Sourcing scenarios · continuous risk control within limits</span></div>
+        </div>
+        <div class="ag-base"><span>AGENT CORE</span>Manufacturing ontology · causal graph · GraphRAG · Causal AI</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3i">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Architecture</p>
+        <h2 class="h2" id="t3i">On top of the factory’s existing systems, <span class="acc">connecting everything from goal to control</span></h2>
+        <p class="lead">Agent, knowledge, data, and governance are separated into layers that sit on top of the factory’s existing systems.</p>
+      </div>
+      <div class="lyr" role="figure" aria-label="AI Factory Agent layer structure">
+        <div class="ly l4c"><div class="ly-h"><small>LAYER 4</small><b class="kr">AI Factory Agent screens · manufacturing decision applications</b><em>Connects to decisions on the ground</em><div class="chips"><span class="chip">Conversational Query</span><span class="chip">Risk Dashboard</span><span class="chip">Approval Inbox</span><span class="chip">Defect &amp; Yield Cause Analysis</span><span class="chip">Optimal Conditions &amp; Recurrence Prevention</span><span class="chip">Early Supply Risk Detection</span><span class="chip">Inventory, Production &amp; Delivery Optimization</span></div></div>
+          <div class="ly-d">Delivers analysis results to decision-making in two areas.<ul><li>Process, Quality &amp; Yield: defect and yield cause analysis, optimal conditions and recurrence prevention</li><li>Materials, Supply Chain &amp; Inventory: early supply risk detection, inventory, production, and delivery optimization</li></ul></div></div>
+        <div class="up" aria-hidden="true"><i></i></div>
+        <div class="ly l-ag"><div class="ly-h"><small>AGENT</small><b class="kr">Agent orchestration</b><em>Carries through from goal to control</em><div class="chips"><span class="chip">Goal Interpretation</span><span class="chip">Risk Detection</span><span class="chip">Impact Estimation</span><span class="chip">Permission Check</span><span class="chip">Control</span><span class="chip">Tracking</span></div></div>
+          <div class="ly-d">Interprets goals, detects risks, and estimates their impact; it then checks permissions, controls actions within limits directly, and executes and tracks all other actions after approval.</div></div>
+        <div class="up" aria-hidden="true"><i></i></div>
+        <div class="ly l3c"><div class="ly-h"><small>LAYER 3 · AGENT CORE</small><b>Agent Core Reasoning &mdash; Factory</b><em>Finds causes and derives the optimal plan</em><div class="chips"><span class="chip">Cause &amp; Impact Analysis</span><span class="chip">Effect Prediction by Action</span><span class="chip">Cost, Delivery &amp; Quality Constraint Optimization</span><span class="chip">Outcome Monitoring &amp; Effect Validation</span><span class="chip">Evidence Tracing &amp; Audit Logs</span></div></div>
+          <div class="ly-d"><ul><li>Analyzes the causes and impacts of process conditions, material lots, and supply factors on KPIs.</li><li>Predicts the effect of each action in advance.</li><li>Derives the optimal plan, reflecting cost, delivery, and quality constraints.</li><li>After on-site actions are taken, monitors outcomes and validates the improvement effect.</li><li>The entire process is recorded in evidence traces and audit logs.</li></ul></div></div>
+        <div class="up" aria-hidden="true"><i></i></div>
+        <div class="ly l2c"><div class="ly-h"><small>LAYER 2 · AGENT CORE</small><b>Ontology &amp; Evidence Layer</b><em>Defines meaning and preserves evidence</em><div class="chips"><span class="chip en">Domain Ontology</span><span class="chip en">Enterprise Ontology</span><span class="chip en">Entity Resolution</span><span class="chip en">Observation</span><span class="chip en">M-AST</span><span class="chip en">Provenance</span></div></div>
+          <div class="ly-d"><ul><li>Domain Ontology and Enterprise Ontology define business objects such as products, processes, equipment, and materials, along with their attributes and relationships.</li><li>Entity Resolution links the same entity recorded differently across systems into one.</li><li>Observation records observed facts.</li><li>M-AST organizes document structure.</li><li>Provenance manages the source of all information.</li></ul></div></div>
+        <div class="up" aria-hidden="true"><i></i></div>
+        <div class="ly l1c"><div class="ly-h"><small>LAYER 1</small><b>Factory Data Adapters</b><em>Ingests factory data</em><div class="chips"><span class="chip">MES</span><span class="chip">ERP</span><span class="chip">QMS</span><span class="chip">SCADA</span><span class="chip">IoT &amp; Equipment</span><span class="chip">WMS &amp; Materials</span><span class="chip">Supply Chain</span><span class="chip">CRM</span><span class="chip">Shop-Floor Documents</span></div></div>
+          <div class="ly-d">Takes in MES, ERP, QMS, SCADA, IoT and equipment, WMS and materials, supply chain, CRM, and shop-floor document data and integrates it into a form that can be analyzed.</div></div>
+      </div>
+      <div class="gov"><div><small>GOVERNANCE</small><b>Governance · all layers</b></div><div class="chips"><span class="chip">Permissions &amp; role separation</span><span class="chip">Execution limits &amp; high-risk approval</span><span class="chip">Audit logs</span><span class="chip">Data security &amp; on-premises</span><span class="chip">Model evidence explanation</span></div></div>
+      <div class="loop"><b>Learning loop</b><span>Action results are recorded in the knowledge layer, improving the accuracy of the next root-cause inference and recommendation.</span></div>
+      <p class="fnote">On-premises · cloud support</p>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t3j">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Trust</p>
+        <h2 class="h2" id="t3j">Controls on its own, <span class="acc">governed by limits and approvals</span></h2>
+        <p class="lead">The more authority an agent has, the more control matters. Six safeguards keep the shop floor in control.</p>
+      </div>
+      <div class="kf">
+        <article class="kfc"><span class="mk">01</span><h3>Read-only first</h3><p>At first, only data lookup, analysis, and report generation are allowed.</p></article>
+        <article class="kfc"><span class="mk">02</span><h3>Role-based permissions</h3><p>Separates data and execution permissions by role: operator, quality, equipment, and manager.</p></article>
+        <article class="kfc"><span class="mk">03</span><h3>Human approval for high risk</h3><p>Equipment stops, purchase orders, customer notifications, and plan changes always require approval.</p></article>
+        <article class="kfc"><span class="mk">04</span><h3>Audit logs</h3><p>Records which data the AI looked at and the evidence behind each recommendation.</p></article>
+        <article class="kfc"><span class="mk">05</span><h3>Execution limits</h3><p>Limits the scope of automatic execution by budget, quantity, time, and equipment.</p></article>
+        <article class="kfc"><span class="mk">06</span><h3>Rollback plan</h3><p>Prepares recovery procedures to reverse incorrect work orders or plan changes.</p></article>
+      </div>
+      <p class="punch2"><span class="acc">Adoption principle</span> Authority expands in this order: read-only to build trust → alerts · recommendations → approval-based execution → autonomous control within limits</p>
+
+      <div class="fig" role="figure" aria-label="Action effect verification and priority by target">
+        <div class="fig-h"><span class="en">VERIFICATION</span><b>Before recommending, it verifies effects and sets priorities</b></div>
+        <p class="note" style="margin:0 0 18px">It questions the results first and verifies them with confidence intervals, then orders actions starting with the targets whose effects are large and reliable. Below is a semiconductor process analysis example.</p>
+        <div class="vrf">
+          <figure class="shot"><img src="assets/img/09b80b6e5997.jpg" alt="Action effect verification screen example: effects of etch equipment RF recalibration on 4 metrics, 95% confidence intervals, and results of 5 tests" width="1600" height="900" loading="lazy"><figcaption>Action effect verification (analysis screen)</figcaption></figure>
+          <div class="vrf-r">
+            <div class="prio" aria-label="Priority by target">
+              <div>1 &nbsp;Etch<span class="ok">Adopt</span></div>
+              <div>2 &nbsp;Clean<span class="mid">Strengthen</span></div>
+              <div>3 &nbsp;Litho<span class="hold">Hold</span></div>
+            </div>
+            <div class="kv"><b>Example action</b><span>Etch equipment RF recalibration → effects on 4 metrics, 95% confidence intervals, and results of 5 tests on one screen</span></div>
+            <div class="kv"><b>Principle</b><span>Effect size × reliability of results. When the sample is too small, the result is set aside as &lsquo;for reference only&rsquo;</span></div>
+          </div>
+        </div>
+        <p class="fnote">Semiconductor process analysis example; screens and figures are based on hypothetical data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3k">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Customer Value</p>
+        <h2 class="h2" id="t3k">From problem identification to work standardization, <span class="acc">the factory’s numbers change</span></h2>
+        <p class="lead">Six customer benefits show up in the numbers for quality, equipment, delivery, and the organization.</p>
+      </div>
+      <div class="val">
+        <article class="vc"><span class="mk">01</span><h3>Faster problem identification</h3><p>A single conversational question brings up candidate causes, related lots, and similar cases.</p><p class="eff"><small>Expected benefits</small>Shorter root-cause analysis lead time · faster night-time response</p></article>
+        <article class="vc"><span class="mk">02</span><h3>Less defect and yield loss</h3><p>Presents the key factors that affected quality and the conditions for improvement.</p><p class="eff"><small>Expected benefits</small>Lower defect rate · less rework · lower claim risk</p></article>
+        <article class="vc"><span class="mk">03</span><h3>Minimal equipment downtime</h3><p>Catches warning signs early and proposes maintenance priorities and work orders.</p><p class="eff"><small>Expected benefits</small>Less unplanned downtime · better utilization</p></article>
+        <article class="vc"><span class="mk">04</span><h3>Balanced delivery and inventory</h3><p>Presents optimal plans that weigh materials, production, equipment, and orders together.</p><p class="eff"><small>Expected benefits</small>Fewer delivery delays, rush orders, and excess inventory</p></article>
+        <article class="vc"><span class="mk">05</span><h3>Explainable decisions</h3><p>Provides the data reviewed, the influencing factors, and the reasons for each recommendation, with evidence.</p><p class="eff"><small>Expected benefits</small>Greater trust on the floor · easier audits</p></article>
+        <article class="vc"><span class="mk">06</span><h3>Standardized shop-floor work</h3><p>Creates a repeatable flow: goal → cause → action · control → result check.</p><p class="eff"><small>Expected benefits</small>Faster onboarding · less variation between shifts</p></article>
+      </div>
+
+      <div class="fig" role="figure" aria-label="How shop-floor improvement becomes customer profit">
+        <div class="fig-h"><span class="en">FROM IMPROVEMENT TO PROFIT</span><b>AI Factory Agent turns shop-floor improvement into customer profit</b></div>
+        <p class="note" style="margin:0 0 18px">Customer value is measured in defects, downtime, delivery, and work hours, so the basis for purchase is clear.</p>
+        <div class="pf">
+          <div class="pf-l">
+            <div><b>Fewer defects</b><span>More good units from the same output → lower cost · higher shipments</span></div>
+            <div><b>Less unplanned downtime</b><span>Less time stopped → capacity secured · smaller losses</span></div>
+            <div><b>Fewer delivery delays</b><span>Fewer rush orders and shipments → customer trust · lower logistics costs</span></div>
+            <div><b>Less analysis and reporting time</b><span>Lighter workload for staff → focus on improvement</span></div>
+          </div>
+          <div class="calc">
+            <div class="calc-r"><div><b>1 million</b><small>Monthly output (units)</small></div><i>×</i><div><b>1%p</b><small>Defect rate improvement</small></div><i>=</i><div><b>10,000</b><small>Extra good units per month</small></div></div>
+            <q>The shop floor’s digital lead, turning a 1%p defect-rate improvement into 10,000 good units every month.</q>
+            <small class="c">Calculation example with arbitrary assumed values · Extra good units = output × defect rate improvement</small>
+          </div>
+        </div>
+        <div class="chain" aria-label="How shop-floor improvement becomes profit"><span>Fewer defects · stops</span><i></i><span>More good units · uptime</span><i></i><span>Lower unit cost</span><i></i><span>On-time delivery</span><i></i><span>Customer trust</span><i></i><span>Higher profit</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t3l">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Reference</p>
+        <h2 class="h2" id="t3l">Field validation <span class="acc">has confirmed the effect</span></h2>
+        <p class="lead">From identifying causes to improving yield and return on investment, the results have been verified in numbers.</p>
+      </div>
+      <div class="refs">
+        <div class="rf"><span class="v">719%</span><b>Field-validated ROI (6 months after adoption)</b><small>Surface-mount (SMT) Line 3, electronics manufacturer in Gumi</small></div>
+        <div class="rf"><span class="v">80%+</span><b>Causal inference AI PoC success rate</b></div>
+        <div class="rf"><span class="v">99.2%</span><b>Equipment failure prediction training accuracy</b><small>NEXIO manufacturing AX platform · SMT line</small></div>
+      </div>
+      <div class="cases">
+        <article class="case"><div class="case-h"><div><small>CASE 1</small><br><b>Semiconductor process yield improvement</b></div><span class="v">+1.8-2.4%p</span></div>
+          <dl><dt>Cause</dt><dd>Combined effect of equipment pressure deviation and a specific material lot</dd><dt>Action</dt><dd>Adjusted process conditions and changed the input priority of that material lot</dd><dt>Result</dt><dd>Improved yield and prevented recurrence of micro-defects in downstream processes</dd></dl></article>
+        <article class="case"><div class="case-h"><div><small>CASE 2</small><br><b>Response to a line yield drop</b></div><span class="v">3.4%p</span></div>
+          <dl><dt>Scope</dt><dd>Identified the cause of the yield drop over 7 days</dd><dt>Cause</dt><dd>Cleaning process equipment pressure deviation and the effect of a specific material lot</dd><dt>Action</dt><dd>Equipment inspection · pressure baseline reset, quarantine of that material lot</dd><dt>Result</dt><dd>Quality verification of the next 3 lots confirmed the cause was resolved</dd></dl></article>
+      </div>
+      <p class="fnote">ROI · accuracy · CASE figures: EVA field validation data</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3m">
+    <div class="wrap">
+      <div class="left-head"><p class="eyebrow dot">Workspace</p><h2 class="h2" id="t3m">AI Factory Agent screen examples</h2></div>
+      <div class="screens" data-screens style="max-width:960px">
+        <div class="stabs" role="tablist" aria-label="Screen examples">
+          <button class="stab" type="button" role="tab" aria-selected="true" data-src="assets/img/da51880e0a34.jpg" data-cap="Status Dashboard · Anomaly Detection">Status Dashboard</button>
+          <button class="stab" type="button" role="tab" aria-selected="false" data-src="assets/img/134d7e7e33aa.jpg" data-cap="Cause Analysis">Cause Analysis</button>
+          <button class="stab" type="button" role="tab" aria-selected="false" data-src="assets/img/543166ae23f5.jpg" data-cap="What-if Simulation · Action Recommendations">What-if simulation</button>
+          <button class="stab" type="button" role="tab" aria-selected="false" data-src="assets/img/9f3c2d808d7b.jpg" data-cap="Action History · Reporting &amp; Collaboration">Action History</button>
+        </div>
+        <div class="sframe"><div class="bar"><span>AI Factory Agent Workspace</span></div><img src="assets/img/da51880e0a34.jpg" alt="AI Factory Agent screen example: Status dashboard and anomaly detection" width="1200" height="861"></div>
+        <p class="scap">These are example screens. Actual screens may vary depending on the deployment environment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t3n">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Start Point</p>
+        <h2 class="h2" id="t3n">Adoption starts <span class="acc">with the Quality Anomaly Root-Cause Agent</span></h2>
+        <p class="lead">Start with one line, one defect type, and one recurring task, and confirm the value first, without any equipment control.</p>
+      </div>
+      <div class="sp">
+        <div>
+          <dl><dt>Target</dt><dd>Recurring defects on a specific production line</dd><dt>Inputs</dt><dd>MES quality inspection · equipment sensors · work logs · material lots</dd><dt>Sample query</dt><dd>&ldquo;Why did defects on Line 3 increase today?&rdquo;</dd><dt>Access</dt><dd>Read-only · analysis · report generation (no equipment control)</dd></dl>
+          <div class="why3">
+            <p class="eyebrow ko" style="margin-bottom:6px">Why start here</p>
+            <ul class="elist">
+              <li>Every factory has recurring defects, so the effect can be measured quickly.</li>
+              <li>Analysis alone, without equipment control, makes it easier to earn trust on the shop floor.</li>
+              <li>As trust builds, scope expands to approval-based execution → autonomous control within limits.</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="shot"><img src="assets/img/64ca2991c60e.jpg" alt="Quality Anomaly Root-Cause Agent screen example: time of anomaly, top 3 candidate causes, similar past cases, draft action request to the person in charge, and improvement experiment items" width="1300" height="1100" loading="lazy"><figcaption>Quality Anomaly Root-Cause Agent screen example · hypothetical data</figcaption></figure>
+      </div>
+
+      <div class="fig" role="figure" aria-label="Four stages from diagnosis to autonomous control">
+        <div class="fig-h"><span class="en">ADOPTION PATH</span><b>From diagnosis to autonomous control, the agent’s authority expands in four stages</b></div>
+        <ol class="stage4">
+          <li><small>STEP 1</small><b>Diagnostic Agent</b><em>Goal · build trust</em><ul><li>Conversational queries on quality and yield anomalies</li><li>Search for candidate causes and similar cases</li></ul></li>
+          <li><small>STEP 2</small><b>Responsive Agent</b><em>Goal · connect workflows</em><ul><li>Integration with equipment, materials, and production plans</li><li>Action recommendations · owner alerts</li></ul></li>
+          <li><small>STEP 3</small><b>Execution Agent</b><em>Goal · human-in-the-loop automation</em><ul><li>Approval-based work orders · maintenance requests</li><li>Report generation · result tracking</li></ul></li>
+          <li><small>STEP 4</small><b>Autonomous Control Agent</b><em>Goal · autonomous control within limits</em><ul><li>Continuous risk monitoring · immediate control within limits</li><li>High-risk approval · learning from results</li></ul></li>
+        </ol>
+      </div>
+
+      <div class="fig" role="figure" aria-label="How adoption works">
+        <div class="fig-h"><span class="en">HOW WE START</span><b>Diagnose small, deploy line by line, then expand across the factory</b></div>
+        <div class="bn3">
+          <article class="bn"><img src="assets/img/53c3f0bbc931.jpg" alt="" width="1200" height="360" loading="lazy"><div><small>STEP 1</small><b>Diagnostic Agent</b><p>A diagnosis (3-4 weeks) and a PoC (2 months) confirm the effect on one recurring defect in numbers.</p></div></article>
+          <article class="bn"><img src="assets/img/c306467ecbbb.jpg" alt="" width="1200" height="360" loading="lazy"><div><small>STEP 2</small><b>Line-level deployment</b><p>Once the PoC effect is confirmed, deployment proceeds line by line, with installation on in-house servers (on-premises) to meet security requirements.</p></div></article>
+          <article class="bn"><img src="assets/img/f2ed37e2889d.jpg" alt="" width="1200" height="360" loading="lazy"><div><small>STEP 3</small><b>Agent expansion</b><p>Equipment, production, and supply chain Agents are added on the same engine, expanding from line → factory → multiple factories.</p></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3o">
+    <div class="wrap reco">
+      <div class="reco-img"><img src="assets/img/b49ff17952e8.jpg" alt="Image of a smart factory connected by data" width="1200" height="581"></div>
+      <div>
+        <p class="eyebrow dot">Recommended for companies like this</p>
+        <h2 class="h2" id="t3o" style="margin-top:12px">Who it’s for</h2>
+        <ul class="rlist">
+          <li><span>01</span>Manufacturers operating multi-stage processes and diverse equipment</li>
+          <li><span>02</span>Sites where defect, yield, and quality variation issues keep recurring</li>
+          <li><span>03</span>Smart factory organizations that want to connect and use equipment data and quality data together</li>
+          <li><span>04</span>R&amp;D and production organizations that repeatedly develop new products, switch recipes, and optimize processes</li>
+          <li><span>05</span>Companies seeking to integrate production planning, supply chain, quality, and equipment decisions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" aria-label="Inquire About Adoption">
+    <div class="wrap"><div class="ctab"><div><h2>Backs decisions with evidence, controls risk on its own</h2><p>It uses causal inference to work out causes and action effects, and immediately controls risks within pre-agreed limits.</p></div><div class="btns"><a class="btn btn-white" href="contact.html?type=adoption">Inquire About Adoption</a><button class="btn btn-ghost" type="button" data-go="ai-document-agent">Explore AI Document Agent</button></div></div></div>
+  </section>
 </div>
 </main>
 <footer class="foot">
@@ -1090,7 +1862,7 @@ html[lang="en"] .hero-copy{max-width:760px}
 </div>
 <div class="foot-right">
 <nav aria-label="Footer menu" class="foot-menus">
-<div><h4>Product</h4><ul><li><a href="#ai-engine-document">AI Engine Document</a></li><li><a href="#ai-engine-factory">AI Engine Factory</a></li></ul></div>
+<div><h4>Product</h4><ul><li><a href="#ai-document-agent">AI Document Agent</a></li><li><a href="#ai-factory-agent">AI Factory Agent</a></li></ul></div>
 <div><h4>Industry</h4><ul><li><a href="industry.html#manufacturing">Manufacturing</a></li><li><a href="industry.html#finance">Finance</a></li></ul></div>
 <div><h4>Resource</h4><ul><li><a href="rnd.html#rnd">R&amp;D</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="company.html#about">About</a></li><li><a href="company.html#news">News</a></li></ul></div>
@@ -1109,11 +1881,13 @@ html[lang="en"] .hero-copy{max-width:760px}
 </footer>
 <script>
 (function(){
-  /* 보기 전환: #product / #ai-engine-document / #ai-engine-factory */
-  var VIEWS = ["product", "ai-engine-document", "ai-engine-factory"];
-  var TITLES = { "product": "EVA Product | AI Engine", "ai-engine-document": "EVA Product | AI Engine Document", "ai-engine-factory": "EVA Product | AI Engine Factory" };
+  /* 보기 전환: #product / #ai-document-agent / #ai-factory-agent (이전 주소 #ai-engine-* 도 연결) */
+  var VIEWS = ["product", "ai-document-agent", "ai-factory-agent"];
+  var ALIAS = { "ai-engine-document": "ai-document-agent", "ai-engine-factory": "ai-factory-agent" };
+  var TITLES = { "product": "EVA Product | AI Agent", "ai-document-agent": "EVA Product | AI Document Agent", "ai-factory-agent": "EVA Product | AI Factory Agent" };
   function route(){
     var h = (location.hash || "").replace("#", "");
+    if (ALIAS[h]){ h = ALIAS[h]; if (history.replaceState) history.replaceState(null, "", "#" + h); }
     var v = VIEWS.indexOf(h) > -1 ? h : "product";
     VIEWS.forEach(function(id){ document.getElementById("v-" + id).hidden = id !== v; });
     document.title = TITLES[v];
