@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<title>EVA Product</title>
+<title>EVA Product | AI Agent</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -480,6 +480,333 @@ button.btn-ghost{background:transparent}
 }
 @media (max-width:640px){ .hv{max-width:320px} .hv-chart{max-width:360px} }
 </style>
+<style>
+/* ===== 2026.12 AI Agent 개편: 추가 컴포넌트 (기존 토큰·카드 스타일 재사용) ===== */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.two.wide-l{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.two.wide-r{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.ipb{display:inline-flex;align-items:center;justify-self:start;font-size:12px;font-weight:700;color:var(--teal-dk);background:var(--teal-soft);border:1px solid #CBE9E5;border-radius:999px;padding:4px 10px;line-height:1.3}
+.fnote{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.punch2{margin-top:clamp(28px,4vw,40px);border-radius:14px;background:var(--navy);color:var(--on-dark);padding:20px 24px;font-size:clamp(16px,.5vw + 13px,19px);font-weight:700;line-height:1.6;letter-spacing:-0.02em;text-align:center}
+.punch2 .acc{color:var(--teal-hi)}
+
+/* 비교 표 */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);font-size:15px}
+.cmp th,.cmp td{padding:16px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--line);line-height:1.65}
+.cmp thead th{border-top:0;font-size:13.5px;font-weight:700;color:var(--muted);background:var(--mist)}
+.cmp thead th.us{background:var(--navy);color:var(--teal-hi)}
+.cmp tbody th{width:150px;font-size:14px;font-weight:700;color:var(--ink);background:#FAFCFC}
+.cmp td b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:4px}
+.cmp td.us{background:var(--teal-soft)}
+.cmp td.us b{color:var(--teal-dk)}
+.cmp td small{display:block;color:var(--body);font-size:14px}
+.cmp-wrap{overflow-x:auto;border-radius:14px}
+.cmp.q td:first-child{font-weight:700;color:var(--ink)}
+
+/* 핵심 기술 4 */
+.tech4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tc{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:24px 22px;display:grid;gap:10px;align-content:start}
+.tc h3{font-size:18px}
+.tc p{font-size:14.5px;line-height:1.75}
+.tc .eff{border-top:1px dashed #C9D7DE;padding-top:10px;font-size:14px;font-weight:600;color:var(--teal-dk);line-height:1.6}
+
+/* 플랫폼 스택 (HTML) */
+.stk{display:grid;gap:10px}
+.stk-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:stretch}
+.stk-l{border-radius:10px;background:var(--mist);border:1px solid var(--line);padding:12px 14px;display:grid;align-content:center;gap:2px}
+.stk-l .n{font-family:var(--f-en);font-size:12.5px;font-weight:600;color:var(--teal)}
+.stk-l b{font-family:var(--f-en);font-size:14.5px;color:var(--ink);line-height:1.35}
+.stk-row.core .stk-l{background:var(--navy);border-color:var(--navy)}
+.stk-row.core .stk-l .n{color:var(--teal-hi)}
+.stk-row.core .stk-l b{color:var(--on-dark)}
+.stk-i{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+.stk-i div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px;align-content:center;background:var(--paper)}
+.stk-i b{font-family:var(--f-en);font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.stk-i span{font-size:12.5px;color:var(--teal-dk);font-weight:600;line-height:1.45}
+
+/* 아키텍처 (HTML) */
+.arch{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px;align-items:stretch}
+.arch-m{display:grid;gap:0}
+.al{border-radius:12px;border:1px solid var(--line);background:var(--paper);padding:16px 18px;display:grid;gap:10px}
+.al > small{font-family:var(--f-en);font-size:11.5px;letter-spacing:.16em;font-weight:600;color:var(--teal)}
+.al > b{font-size:16.5px;color:var(--ink);letter-spacing:-0.02em}
+.al.l-ui{background:var(--mist)}
+.al.l-orc{background:#F7FBFB}
+.al.l-core{background:var(--teal-soft);border:2px solid var(--teal)}
+.al.l-data{background:var(--mist)}
+.al .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.al .apps div{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 14px;display:grid;gap:2px}
+.al .apps b{font-family:var(--f-en);font-size:14.5px;color:var(--ink)}
+.al .apps span{font-size:13px;color:var(--body)}
+.al .seq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px;font-weight:600;color:var(--ink)}
+.al .seq span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.al .seq i{width:12px;height:8px;position:relative;display:inline-block}
+.al .seq i::before{content:"";position:absolute;left:0;right:2px;top:50%;height:2px;margin-top:-1px;background:var(--teal)}
+.al .seq i::after{content:"";position:absolute;right:1px;top:50%;width:6px;height:6px;margin-top:-3px;border-top:2px solid var(--teal);border-right:2px solid var(--teal);transform:rotate(45deg)}
+.eng3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.eng{border:1px solid #CBE9E5;background:var(--paper);border-radius:10px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.eng b{font-family:var(--f-en);font-size:14.5px;color:var(--teal-dk)}
+.eng ul{margin:0;padding-left:16px;display:grid;gap:2px;font-size:13px;line-height:1.5;color:var(--ink)}
+.al-dn{height:18px;display:grid;place-items:center}
+.al-dn i{width:2px;height:14px;background:#9FB9BD;position:relative}
+.al-dn i::after{content:"";position:absolute;left:50%;bottom:0;width:7px;height:7px;margin-left:-4px;border-right:2px solid #9FB9BD;border-bottom:2px solid #9FB9BD;transform:rotate(45deg)}
+.arch-g{border-radius:12px;background:var(--navy);padding:18px 16px;display:grid;gap:10px;align-content:start}
+.arch-g small{font-family:var(--f-en);font-size:11.5px;letter-spacing:.16em;font-weight:600;color:var(--teal-hi)}
+.arch-g b{color:var(--on-dark);font-size:16px}
+.arch-g ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+.arch-g li{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:8px;padding:9px 12px;color:var(--on-dark);font-size:13.5px;font-weight:600;line-height:1.45}
+.loop{margin-top:12px;border-radius:12px;border:1.5px dashed var(--teal);background:var(--paper);padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;color:var(--ink)}
+.loop b{color:var(--teal-dk);font-size:14px}
+
+/* 4계층: 에이전트 계층 + 거버넌스 띠 */
+.ly.l-ag{background:#FFFFFF;border:2px solid var(--teal)}
+.ly.l-ag .ly-h small{color:var(--teal-dk)}
+.gov{margin-top:14px;border-radius:14px;background:var(--navy);padding:18px 22px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center}
+.gov > div:first-child{display:grid;gap:2px}
+.gov small{font-family:var(--f-en);font-size:11.5px;letter-spacing:.16em;font-weight:600;color:var(--teal-hi)}
+.gov b{color:var(--on-dark);font-size:16px}
+.gov .chips .chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:var(--on-dark)}
+
+/* 비용 카드 */
+.cost{border-radius:16px;background:var(--navy);padding:clamp(22px,3vw,30px);display:grid;gap:16px;align-content:start;position:relative;overflow:hidden}
+.cost h3{color:var(--on-dark);font-size:18px}
+.cost-i{display:grid;gap:2px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+.cost-i .v{font-family:var(--f-en);font-size:clamp(26px,1.4vw + 16px,34px);font-weight:600;color:var(--teal-hi);line-height:1.15;letter-spacing:-0.01em}
+.cost-i .v span{font-family:var(--f-kr);font-size:.6em;font-weight:700;margin-left:2px}
+.cost-i b{color:var(--on-dark);font-size:15px}
+.cost-i small{color:var(--on-dark-2);font-size:12.5px}
+.cost .tail{color:var(--on-dark);font-weight:700;font-size:15px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+
+/* 세 가지 질문 */
+.q3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.qq{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);display:grid;grid-template-rows:auto auto 1fr}
+.qq-h{background:var(--mist);padding:16px 20px;display:grid;gap:4px}
+.qq-h small{font-family:var(--f-en);font-size:11.5px;letter-spacing:.16em;font-weight:600;color:var(--warn)}
+.qq-h b{font-size:17px;color:var(--ink)}
+.qq-q{padding:18px 20px 6px;font-size:17px;font-weight:700;color:var(--ink);line-height:1.5;letter-spacing:-0.02em}
+.qq-b{padding:6px 20px 20px;display:grid;gap:12px;align-content:start}
+.qq-b > span{font-size:14px;color:var(--body)}
+.qq-if{border-radius:10px;background:var(--teal-soft);border:1px solid #CBE9E5;padding:12px 14px;display:grid;gap:2px}
+.qq-if small{font-size:12px;font-weight:700;color:var(--teal-dk)}
+.qq-if p{font-size:15px;font-weight:700;color:var(--ink);line-height:1.5}
+
+/* 요청 · 기능 */
+.req{display:grid;gap:10px}
+.req q{display:block;quotes:none;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:14px 16px;font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.55}
+.req q::before{content:"요청";display:inline-block;margin-right:10px;font-size:12px;font-weight:700;color:var(--teal-dk);background:var(--teal-soft);border-radius:6px;padding:2px 8px;vertical-align:2px}
+.cap4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.cap4 div{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 18px;display:grid;gap:4px}
+.cap4 b{font-size:16px;color:var(--ink)}
+.cap4 span{font-size:14px;line-height:1.6}
+.cap4 div:nth-child(3){border-color:#BFE4DF;background:var(--teal-soft)}
+.cap4 div:nth-child(4){border-color:#F2CDB8;background:#FDF5F0}
+.shot{margin:0;display:grid;gap:10px;justify-items:center}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 26px 50px -34px rgba(11,43,58,.55);background:var(--paper)}
+.shot.phone img{max-width:380px}
+.shot figcaption{font-size:12.5px;color:var(--muted);text-align:center}
+
+/* 내비게이션: 입력 -> 에이전트 -> 출력 */
+.nav3{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,.9fr) 40px minmax(0,1.2fr);gap:8px;align-items:center}
+.nav3 > .arw{justify-self:center}
+.n-in{display:grid;gap:8px}
+.n-in div{border:1px solid var(--line);border-radius:10px;background:var(--mist);padding:10px 14px;display:grid;gap:1px}
+.n-in b{font-family:var(--f-en);font-size:14px;color:var(--ink)}
+.n-in span{font-size:13px;color:var(--body)}
+.n-ag{border-radius:14px;background:var(--navy);padding:18px 16px;display:grid;gap:8px}
+.n-ag > small{font-family:var(--f-en);font-size:11.5px;letter-spacing:.16em;font-weight:600;color:var(--teal-hi);text-align:center}
+.n-ag > b{color:var(--on-dark);text-align:center;font-size:16px;margin-bottom:4px}
+.n-ag span{border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--on-dark);font-size:14px;font-weight:600;padding:9px 12px;text-align:center}
+.n-ag span:last-child{background:var(--teal);border-color:var(--teal)}
+.n-out{display:grid;gap:12px}
+.n-out figure{margin:0;display:grid;gap:6px}
+.n-out figure b{font-size:14px;color:var(--ink)}
+.n-out img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+
+/* 7단계 흐름 */
+.f7{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;counter-reset:f}
+.f7 li{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 12px;display:grid;gap:6px;align-content:start;text-align:center;justify-items:center;counter-increment:f;position:relative}
+.f7 li::before{content:counter(f);width:32px;height:32px;border-radius:50%;background:var(--teal-dk);color:var(--on-dark);font-family:var(--f-en);font-size:13px;font-weight:600;display:grid;place-items:center}
+.f7 li.on{border-color:var(--teal);background:var(--teal-soft)}
+.f7 li.end::before{background:var(--navy)}
+.f7 b{font-size:15px;color:var(--ink)}
+.f7 span{font-size:12.5px;line-height:1.55}
+.f7-note{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;border-radius:10px;background:var(--mist);padding:12px 16px;font-size:14px;color:var(--ink)}
+.f7-note b{color:var(--teal-dk)}
+
+/* 위험 제어 */
+.rsteps{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rsteps li{border-radius:12px;background:var(--paper);border:1px solid var(--line);padding:14px 14px;display:grid;gap:4px;align-content:start}
+.rsteps li b{font-size:15px;color:var(--ink)}
+.rsteps li b span{font-family:var(--f-en);color:var(--teal);margin-right:6px}
+.rsteps li small{font-size:13px;line-height:1.55;color:var(--body)}
+.risk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rk{border-radius:14px;border:1px solid var(--line);background:var(--paper);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.rk-h{padding:16px 20px;display:grid;gap:2px}
+.rk-h small{font-family:var(--f-en);font-size:11.5px;letter-spacing:.16em;font-weight:600}
+.rk-h b{font-size:17px}
+.rk.low .rk-h{background:var(--teal-soft)}.rk.low small{color:var(--teal-dk)}.rk.low .rk-h b{color:var(--teal-dk)}
+.rk.mid .rk-h{background:#FFF6E5}.rk.mid small{color:#B7791F}.rk.mid .rk-h b{color:#8A5A12}
+.rk.high .rk-h{background:#FBEDE5}.rk.high small{color:var(--warn)}.rk.high .rk-h b{color:#A44515}
+.rk dl{margin:0;padding:16px 20px 20px;display:grid;gap:4px}
+.rk dt{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:6px}
+.rk dt:first-child{margin-top:0}
+.rk dd{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink)}
+
+/* 사용 사례 */
+.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ucc{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:22px 22px;display:grid;gap:10px;align-content:start}
+.ucc h3{font-size:18px}
+.ucc q{display:block;quotes:none;background:var(--mist);border-radius:8px;padding:9px 12px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.ucc p{font-size:14px;line-height:1.65}
+.ucc .out{border-top:1px dashed #C9D7DE;padding-top:10px;font-size:13.5px;font-weight:600;color:var(--teal-dk);line-height:1.6}
+.ucc .out small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+
+/* 라인업 */
+.ag4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+.ag4 div{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px 16px;display:grid;gap:4px;align-content:start}
+.ag4 div:first-child{border:2px solid var(--teal);background:var(--teal-soft)}
+.ag4 small{font-size:12px;font-weight:700;color:var(--teal-dk)}
+.ag4 b{font-size:15.5px;color:var(--ink)}
+.ag4 span{font-size:13px;line-height:1.55}
+.ag-base{margin-top:10px;border-radius:12px;background:var(--navy);color:var(--on-dark);padding:12px 16px;text-align:center;font-weight:700;font-size:14.5px}
+.ag-base span{color:var(--teal-hi);font-family:var(--f-en);margin-right:8px}
+
+/* 검증 */
+.vrf{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:18px;align-items:start}
+.vrf-r{display:grid;gap:12px}
+.prio{display:grid;gap:8px}
+.prio div{border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.prio span{font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px}
+.prio .ok{background:var(--teal-soft);color:var(--teal-dk)}
+.prio .mid{background:#FFF6E5;color:#8A5A12}
+.prio .hold{background:#EEF2F4;color:#56676F}
+.kv{border-radius:12px;background:var(--mist);padding:14px 16px;display:grid;gap:4px;font-size:14px;line-height:1.65}
+.kv b{color:var(--ink)}
+
+/* 가치 · 이익 */
+.val{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vc{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:22px;display:grid;gap:8px;align-content:start}
+.vc h3{font-size:17.5px}
+.vc p{font-size:14.5px;line-height:1.7}
+.vc .eff{border-top:1px dashed #C9D7DE;padding-top:10px;font-size:13.5px;font-weight:600;color:var(--teal-dk)}
+.vc .eff small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.pf-l{display:grid;gap:8px}
+.pf-l div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;background:var(--paper)}
+.pf-l b{font-size:15px;color:var(--ink)}
+.pf-l span{font-size:14px}
+.calc{border-radius:14px;background:var(--navy);padding:22px 24px;display:grid;gap:14px;align-content:center}
+.calc-r{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.calc-r div{display:grid;justify-items:center;gap:2px}
+.calc-r b{font-family:var(--f-en);font-size:clamp(24px,1.2vw + 16px,32px);font-weight:600;color:var(--on-dark);line-height:1.1}
+.calc-r div:last-child b{color:var(--teal-hi)}
+.calc-r small{color:var(--on-dark-2);font-size:12.5px}
+.calc-r i{font-style:normal;color:var(--on-dark-2);font-size:22px}
+.calc q{display:block;quotes:none;color:var(--on-dark);font-size:16px;font-weight:700;text-align:center;line-height:1.55}
+.calc small.c{color:var(--on-dark-2);font-size:12px;text-align:center}
+.chain{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.chain span{border-radius:999px;border:1px solid var(--line);background:var(--paper);padding:8px 14px;font-size:14px;font-weight:700;color:var(--ink)}
+.chain span:last-child{background:var(--teal);border-color:var(--teal);color:var(--on-dark)}
+.chain i{width:16px;height:10px;position:relative;display:inline-block}
+.chain i::before{content:"";position:absolute;left:0;right:2px;top:50%;height:2px;margin-top:-1px;background:#9FB9BD}
+.chain i::after{content:"";position:absolute;right:1px;top:50%;width:6px;height:6px;margin-top:-3px;border-top:2px solid #9FB9BD;border-right:2px solid #9FB9BD;transform:rotate(45deg)}
+
+/* 실증 */
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rf{border-radius:14px;background:var(--navy);padding:24px 22px;display:grid;gap:4px;align-content:start}
+.rf .v{font-family:var(--f-en);font-size:clamp(32px,1.8vw + 18px,44px);font-weight:600;color:var(--teal-hi);line-height:1.1}
+.rf b{color:var(--on-dark);font-size:16px}
+.rf small{color:var(--on-dark-2);font-size:13px;line-height:1.55}
+.cases{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.case{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:22px;display:grid;gap:12px;align-content:start}
+.case-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.case-h small{font-family:var(--f-en);font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--teal)}
+.case-h b{font-size:17px;color:var(--ink)}
+.case-h .v{font-family:var(--f-en);font-size:24px;font-weight:600;color:var(--teal-dk)}
+.case dl{margin:0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px 12px}
+.case dt{font-size:13px;font-weight:700;color:var(--muted)}
+.case dd{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink)}
+
+/* 도입 */
+.sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.sp dl{margin:0;display:grid;grid-template-columns:84px minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.sp dt,.sp dd{margin:0;padding:12px 14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55}
+.sp dt:first-of-type,.sp dd:first-of-type{border-top:0}
+.sp dt{background:var(--mist);font-weight:700;color:var(--muted)}
+.sp dd{color:var(--ink);font-weight:600}
+.sp .why3{margin-top:16px}
+.stage4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stage4 > li{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:18px 18px 20px;display:grid;gap:8px;align-content:start}
+.stage4 > li:last-child{background:var(--navy);border-color:var(--navy)}
+.stage4 > li > small{font-family:var(--f-en);font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.08em}
+.stage4 > li > b{font-size:16.5px;color:var(--ink)}
+.stage4 > li > em{font-style:normal;font-size:13px;font-weight:700;color:var(--teal-dk)}
+.stage4 ul{margin:0;padding-left:16px;display:grid;gap:2px;font-size:13.5px;line-height:1.6}
+.stage4 > li:last-child > small,.stage4 > li:last-child > em{color:var(--teal-hi)}
+.stage4 > li:last-child > b{color:var(--on-dark)}
+.stage4 > li:last-child ul{color:var(--on-dark-2)}
+.bn3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bn{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);display:grid;grid-template-rows:auto 1fr}
+.bn img{display:block;width:100%;height:120px;object-fit:cover}
+.bn div{padding:18px 20px 20px;display:grid;gap:8px;align-content:start}
+.bn small{font-family:var(--f-en);font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--teal)}
+.bn b{font-size:17px;color:var(--ink)}
+.bn p{font-size:14px;line-height:1.65}
+
+/* 권한 구분 · 활용 사례 (Document) */
+.auth2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.au{border-radius:14px;border:1px solid var(--line);padding:20px 22px;display:grid;gap:10px;align-content:start;background:var(--paper)}
+.au.auto{background:var(--teal-soft);border-color:#CBE9E5}
+.au.appr{background:#FDF5F0;border-color:#F2CDB8}
+.au small{font-family:var(--f-en);font-size:11.5px;letter-spacing:.16em;font-weight:600}
+.au.auto small{color:var(--teal-dk)}.au.appr small{color:var(--warn)}
+.au b{font-size:18px;color:var(--ink)}
+.au p{font-size:14.5px;line-height:1.65}
+.esg{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1.2fr) 32px minmax(0,1fr);gap:10px;align-items:stretch}
+.esg > .arw{align-self:center;justify-self:center}
+.esg div{border-radius:12px;border:1px solid var(--line);background:var(--paper);padding:14px 16px;display:grid;gap:4px;align-content:center;text-align:center}
+.esg div:nth-child(3){background:var(--navy);border-color:var(--navy)}
+.esg div:nth-child(3) b{color:var(--on-dark)}
+.esg div:nth-child(3) small{color:var(--teal-hi)}
+.esg small{font-size:12px;font-weight:700;color:var(--muted)}
+.esg b{font-size:15px;color:var(--ink);line-height:1.5}
+.ct2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+/* 반응형 */
+@media (max-width:1100px){
+  .tech4,.ag4,.stage4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f7{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rsteps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .uc,.val{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav3{grid-template-columns:minmax(0,1fr)}
+  .nav3 > .arw{transform:rotate(90deg)}
+  .arch{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:960px){
+  .two,.two.wide-l,.two.wide-r,.vrf,.pf,.sp,.cases,.ct2{grid-template-columns:minmax(0,1fr)}
+  .q3,.risk,.refs,.bn3{grid-template-columns:minmax(0,1fr)}
+  .stk-row{grid-template-columns:minmax(0,1fr)}
+  .eng3{grid-template-columns:minmax(0,1fr)}
+  .gov{grid-template-columns:minmax(0,1fr)}
+  .esg{grid-template-columns:minmax(0,1fr)}
+  .esg > .arw{transform:rotate(90deg)}
+}
+@media (max-width:640px){
+  .tech4,.ag4,.stage4,.uc,.val,.auth2,.cap4,.al .apps{grid-template-columns:minmax(0,1fr)}
+  .f7,.rsteps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf-l div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cmp{font-size:14px}
+  .cmp th,.cmp td{padding:12px 6px}
+  .cmp tbody th{width:76px;font-size:13px}
+  .cmp thead th{font-size:12.5px}
+  .cmp td b{font-size:14px}
+  .cmp td small{font-size:13px}
+  .sp dl{grid-template-columns:72px minmax(0,1fr)}
+}
+/* 영문판 보정 */
+html[lang="en"] .req q::before{content:"Request"}
+html[lang="en"] .cost-i .v span{font-family:var(--f-en)}
+</style>
 <meta name="theme-color" content="#0B2B3A">
 <style>
 /* ===== 모바일 웹 버전(768px 이하): 앱 형태 화면 ===== */
@@ -537,7 +864,7 @@ button.btn-ghost{background:transparent}
     <nav class="nav" id="nav" aria-label="주 메뉴">
       <ul class="gnb">
         <li class="is-on"><a class="m" href="#product" aria-current="page">Product</a>
-          <ul class="sub"><li><a href="#ai-engine-document">AI Engine Document</a></li><li><a href="#ai-engine-factory">AI Engine Factory</a></li></ul></li>
+          <ul class="sub"><li><a href="#ai-document-agent">AI Document Agent</a></li><li><a href="#ai-factory-agent">AI Factory Agent</a></li></ul></li>
         <li><a class="m" href="industry.html#industry">Industry</a>
           <ul class="sub"><li><a href="industry.html#manufacturing">Manufacturing</a></li><li><a href="industry.html#finance">Finance</a></li></ul></li>
         <li><a class="m" href="rnd.html#rnd">Resource</a>
@@ -552,12 +879,12 @@ button.btn-ghost{background:transparent}
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
   </div>
 </header>
-<nav class="m-sub" aria-label="하위 메뉴"><a href="#product" data-h="product">AI Engine</a><a href="#ai-engine-document" data-h="ai-engine-document">Document</a><a href="#ai-engine-factory" data-h="ai-engine-factory">Factory</a></nav>
+<nav class="m-sub" aria-label="하위 메뉴"><a href="#product" data-h="product">AI Agent</a><a href="#ai-document-agent" data-h="ai-document-agent">Document</a><a href="#ai-factory-agent" data-h="ai-factory-agent">Factory</a></nav>
 
 <main id="product-page">
 
 <!-- =====================================================================
-     VIEW 1. AI Engine (개요) - 슬라이드 1~4
+     VIEW 1. AI Agent (개요)
      ===================================================================== -->
 <div class="pview" id="v-product">
   <section class="phero on-dark hub hub-blue" aria-labelledby="t1">
@@ -566,10 +893,10 @@ button.btn-ghost{background:transparent}
       <div class="phero-grid hub-grid">
         <div class="phero-l">
           <p class="eyebrow">Product</p>
-          <h1 id="t1">AI Engine</h1>
-          <p class="tag">데이터를 이해하는 AI에서, 결과를 바꾸는 AI로</p>
-          <p class="body">기업의 문서, 공정, 설비, 품질, 공급망 데이터를 하나의 지식 구조로 연결합니다. AI Engine은 단순히 정보를 찾아주거나 예측하는 데 그치지 않고, 결과에 영향을 준 원인과 앞으로 바꿔야 할 조치까지 제안합니다.</p>
-          <div class="hl"><b>데이터는 많은데, 결정은 여전히 어렵다면</b><span>AI Engine은 기업의 데이터를 이해하고, 설명하고, 실행으로 연결하는 의사결정 AI입니다.</span></div>
+          <h1 id="t1">AI Agent</h1>
+          <p class="tag">데이터를 이해하는 AI에서, 결과를 바꾸고 위험을 제어하는 AI로</p>
+          <p class="body">기업의 문서, 공정, 설비, 품질, 공급망 데이터를 하나의 지식 구조로 연결합니다. AI Agent는 단순히 정보를 찾아주거나 예측하는 데 그치지 않고, 결과에 영향을 준 원인과 앞으로 바꿔야 할 조치까지 제안하며, 정해진 한도 안의 위험은 알아서 제어합니다.</p>
+          <div class="hl"><b>데이터는 많은데, 결정은 여전히 어렵다면</b><span>AI Agent는 목표를 받아 원인과 조치 효과를 근거로 제시하고, 사전 합의한 한도 안의 위험은 즉시 제어합니다.</span></div>
           <div class="hero-cta" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-teal" href="contact.html?type=adoption">도입 문의하기</a></div>
         </div>
         <div class="hv" aria-hidden="true"><canvas id="waferViz"></canvas></div>
@@ -580,21 +907,32 @@ button.btn-ghost{background:transparent}
   <section class="sec" aria-labelledby="t1a">
     <div class="wrap">
       <div class="left-head">
-        <p class="eyebrow dot">What is AI Engine?</p>
-        <h2 class="h2" id="t1a">왜 결과가 나왔는지, <span class="acc">무엇을 바꿔야 하는지까지</span></h2>
-        <p class="lead">기업에는 이미 많은 데이터와 AI 도구가 있습니다. 하지만 현장에서는 여전히 다음과 같은 질문에 답하기 어렵습니다.</p>
+        <p class="eyebrow dot">What is AI Agent?</p>
+        <h2 class="h2" id="t1a">질문 대신 목표를 말하면, <span class="acc">Agent가 원인부터 조치까지 이어갑니다</span></h2>
+        <p class="lead">기업에는 이미 많은 데이터와 AI 도구가 있습니다. AI Agent는 현장의 요청을 받아 필요한 데이터를 찾고, 원인과 조치 효과를 근거로 제시하며, 정해진 한도 안에서는 실행까지 이어갑니다.</p>
       </div>
       <div class="qcards">
-        <div class="qc"><span class="n">Q1</span><p>문서 속 규정과 판단 근거는 어디에 있을까?</p></div>
-        <div class="qc"><span class="n">Q2</span><p>불량과 수율 저하는 왜 반복될까?</p></div>
-        <div class="qc"><span class="n">Q3</span><p>공정 조건을 바꾸면 품질과 생산성은 얼마나 달라질까?</p></div>
-        <div class="qc"><span class="n">Q4</span><p>수많은 데이터 중 지금 어떤 조치가 가장 효과적일까?</p></div>
+        <div class="qc"><span class="n">Document</span><p>&ldquo;공급계약서의 대금 지급 조건과 근거 조항을 찾아줘&rdquo;</p></div>
+        <div class="qc"><span class="n">Factory</span><p>&ldquo;3라인 불량률을 이번 주 2% 이하로 낮춰줘&rdquo;</p></div>
+        <div class="qc"><span class="n">Factory</span><p>&ldquo;다음 주 A고객 납기 지연 위험을 점검하고, 필요하면 대체 조달안까지 준비해줘&rdquo;</p></div>
+        <div class="qc"><span class="n">Factory</span><p>&ldquo;설비 이상 징후가 보이면 허용 범위 안에서 먼저 조치하고 결과를 알려줘&rdquo;</p></div>
       </div>
-      <p class="note">AI Engine은 흩어진 데이터를 기업의 현실 구조로 연결하고, 원인과 결과의 관계를 분석해 실행 가능한 의사결정을 제공합니다.</p>
       <div class="vs">
         <div class="vs-a"><small>일반적인 검색·요약 AI가</small><p>&ldquo;무엇이 있는지&rdquo;를 알려준다면,</p></div>
         <span class="arw" aria-hidden="true"></span>
-        <div class="vs-b"><small>AI Engine은 다음을 함께 답합니다.</small><p>&ldquo;왜 이런 결과가 발생했고, 어떤 조치를 하면 어떤 효과가 기대되는가?&rdquo;</p></div>
+        <div class="vs-b"><small>AI Agent는 다음 질문에 답하고, 한도 안에서 실행까지 이어갑니다.</small><p>&ldquo;왜 이런 결과가 발생했고, 어떤 조치를 하면 어떤 효과가 기대되는가?&rdquo;</p></div>
+      </div>
+      <div class="fig" role="figure" aria-label="일반 AI 챗봇·대시보드와 AI Agent 비교">
+        <div class="fig-h"><span class="en">DIFFERENTIATION</span><b>일반 AI는 &lsquo;무엇이 비정상인가&rsquo;에서 멈춥니다</b></div>
+        <div class="cmp-wrap"><table class="cmp">
+          <thead><tr><th scope="col">구분</th><th scope="col">일반 AI 챗봇 · 검색 · 대시보드</th><th scope="col" class="us">EVA AI Agent</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">답의 범위</th><td><b>조회 · 경보에서 멈춤</b><small>데이터를 보여주고 이상을 알려줄 뿐, 원인 판단과 다음 행동은 사람이 다시 정리합니다.</small></td><td class="us"><b>원인과 조치 제시</b><small>원인 후보 Top 3와 근거, 과거 유사 사례를 제시하고 조치별 예상 효과 · 비용 · 리스크를 비교합니다.</small></td></tr>
+            <tr><th scope="row">근거</th><td><b>상관관계의 한계</b><small>&lsquo;함께 움직인 것&rsquo;만 보고 답하므로 &ldquo;데이터가 그렇다&rdquo; 외에 근거 설명이 어렵습니다.</small></td><td class="us"><b>인과 효과 추정</b><small>개입했을 때의 기대 효과를 추정하고, 어떤 인과 경로로 결론에 도달했는지 설명합니다.</small></td></tr>
+            <tr><th scope="row">실행</th><td><b>실행 단절</b><small>위험을 봐도 알림 · 작업지시는 별도 수작업이고, 조치 후 효과를 다시 확인하지 않습니다.</small></td><td class="us"><b>한도 내 자율 제어 · 추적</b><small>위험 감지 시 한도 안에서 즉시 제어하고 고위험은 승인 후 실행하며, 조치 후 KPI를 추적하고 결과를 학습합니다.</small></td></tr>
+          </tbody>
+        </table></div>
+        <p class="fnote">표의 예시는 AI Factory Agent 기준입니다.</p>
       </div>
     </div>
   </section>
@@ -602,18 +940,42 @@ button.btn-ghost{background:transparent}
   <section class="sec mist" aria-labelledby="t1b">
     <div class="wrap">
       <div class="left-head">
-        <p class="eyebrow dot">The Principles of the AI Engine</p>
-        <h2 class="h2" id="t1b">AI Engine의 원칙</h2>
+        <p class="eyebrow dot">Agent Core</p>
+        <h2 class="h2" id="t1b">두 Agent는 <span class="acc">하나의 Agent Core 위에서 작동합니다</span></h2>
+        <p class="lead">Agent Core는 데이터를 업무의 언어로 연결하고, 상관관계를 넘어 원인을 이해하며, 분석을 실행 가능한 결정으로 바꾸는 인과추론 엔진입니다.</p>
       </div>
       <div class="pcards">
-        <article class="pc"><span class="mk">01</span><h3>데이터를 업무의 언어로 연결합니다</h3><p>문서, 센서, 설비 로그, 품질 데이터, 작업 이력은 각각 다른 형태로 흩어져 있습니다. AI Engine은 이를 제품·공정·설비·자재·품질·이벤트처럼 실제 업무의 객체와 관계로 구조화합니다.</p></article>
-        <article class="pc"><span class="mk">02</span><h3>상관관계를 넘어 원인을 이해합니다</h3><p>&ldquo;온도가 높을 때 불량이 많다&rdquo;는 상관관계만으로는 충분하지 않습니다. AI Engine은 온도 변화가 <span class="nw">점도·두께·불량률로</span> 이어지는 원인 경로를 분석해, 개선해야 할 지점을 찾아냅니다.</p></article>
+        <article class="pc"><span class="mk">01</span><h3>데이터를 업무의 언어로 연결합니다</h3><p>문서, 센서, 설비 로그, 품질 데이터, 작업 이력은 각각 다른 형태로 흩어져 있습니다. Agent Core는 이를 제품·공정·설비·자재·품질·이벤트처럼 실제 업무의 객체와 관계로 구조화합니다.</p></article>
+        <article class="pc"><span class="mk">02</span><h3>상관관계를 넘어 원인을 이해합니다</h3><p>&ldquo;온도가 높을 때 불량이 많다&rdquo;는 상관관계만으로는 충분하지 않습니다. Agent Core는 온도 변화가 <span class="nw">점도·두께·불량률로</span> 이어지는 원인 경로를 분석해, 개선해야 할 지점을 찾아냅니다.</p></article>
         <article class="pc"><span class="mk">03</span><h3>분석을 실행 가능한 결정으로 바꿉니다</h3><p>분석 결과는 대시보드에 머물지 않습니다. 어떤 조건을 조정해야 하고, 예상 효과는 얼마인지, 어떤 순서로 대응해야 하는지까지 제안합니다.</p></article>
       </div>
 
-      <div class="fig figimg" role="figure" aria-label="AI Engine 플랫폼 스택: 데이터에서 의사결정까지의 플랫폼 구성">
+      <div class="fig" role="figure" aria-label="Agent Core의 네 가지 핵심 기술">
+        <div class="fig-h"><span class="en">CORE TECHNOLOGY</span><b>네 가지 핵심 기술이 설명 가능한 추천을 만듭니다</b></div>
+        <div class="tech4">
+          <article class="tc"><span class="mk">01</span><h3>제조 온톨로지</h3><p>설비 · 공정 · 작업자 · 자재 Lot · 제품 · 불량 · 고객 · 공급업체 · 주문을 하나의 관계 모델로 연결합니다.</p><p class="eff">흩어진 데이터를 질문 하나로 조회 · 교차 분석</p><span class="ipb">특허 출원</span></article>
+          <article class="tc"><span class="mk">02</span><h3>인과그래프</h3><p>온도 · 압력 · 사이클타임 · 원자재 특성이 품질 · 수율 · 불량률에 미치는 경로를 구조화합니다.</p><p class="eff">원인 후보를 경로와 함께 설명</p></article>
+          <article class="tc"><span class="mk">03</span><h3>Causal AI</h3><p>상관관계가 아닌, 개입했을 때의 기대 효과를 추정합니다.</p><p class="eff">효과가 큰 조치부터 실행하고 낭비를 줄임</p></article>
+          <article class="tc"><span class="mk">04</span><h3>GraphRAG · 문서 구조화</h3><p>동일 Lot · 동일 설비 · 동일 불량 유형의 과거 사례와 보고서를 검색해 근거로 제시합니다.</p><p class="eff">과거 대응과 결과를 재사용, 노하우를 조직 자산으로</p><span class="ipb">특허 출원</span></article>
+        </div>
+      </div>
+
+      <div class="fig" role="figure" aria-label="Agent Core 플랫폼 스택: 데이터에서 의사결정까지의 6개 층">
         <div class="fig-h"><span class="en">PLATFORM STACK</span><b>데이터에서 의사결정까지의 플랫폼 구성</b></div>
-        <div class="imgwrap"><img src="../assets/img/309c3e6f23c3.jpg" alt="AI Engine 플랫폼 스택. 00 Foundry Core부터 01 Data Connection & Integration, 02 Model / AI Creation & Integration, 03 Semantic Layer & Self-Serve, 04 Applications, Workflows, Visualization, 05 Decisions & Learning까지 6개 층과 층별 화면 구성" width="1600" height="884"></div>
+        <div class="stk">
+          <div class="stk-row"><div class="stk-l"><span class="n">05</span><b>Decisions &amp; Learning</b></div><div class="stk-i">
+            <div><b>Decision Capture</b><span>KPI 모니터링·이상 알림</span></div><div><b>Decision Simulation</b><span>What-If 시나리오 시뮬레이션</span></div><div><b>Root-Cause Analysis</b><span>설비·공정 불량 원인 분석</span></div><div><b>Writeback</b><span>의사결정 이력 기록·감사</span></div><div><b>Edge Sync</b><span>추천 액션+인과근거 제시</span></div></div></div>
+          <div class="stk-row"><div class="stk-l"><span class="n">04</span><b>Applications, Workflows, Visualization</b></div><div class="stk-i">
+            <div><b>Data Exploration</b><span>NL 자연어 질의 처리</span></div><div><b>Real-Time Analytics</b><span>실시간 이상 탐지·공정 분석</span></div><div><b>Application Building</b><span>근본원인 분석 앱 개발</span></div><div><b>Low / No-Code</b><span>Multi-hop Reasoning 설명</span></div><div><b>Visualization</b><span>인과경로 시각화 대시보드</span></div></div></div>
+          <div class="stk-row"><div class="stk-l"><span class="n">03</span><b>Semantic Layer &amp; Self-Serve</b></div><div class="stk-i">
+            <div><b>Data &amp; Model Catalog</b><span>제조 온톨로지 카탈로그</span></div><div><b>Semantic Data Layer</b><span>Product·Process·Resource 정의</span></div><div><b>Semantic Action Layer</b><span>causes/leadsTo/occursAt 관계</span></div><div><b>Process Modeling</b><span>공장·공정별 서브온톨로지</span></div></div></div>
+          <div class="stk-row"><div class="stk-l"><span class="n">02</span><b>Model / AI Creation &amp; Integration</b></div><div class="stk-i">
+            <div><b>Model Building</b><span>인과그래프 설계·Causal Discovery</span></div><div><b>Model Monitoring</b><span>인과모델 성능 모니터링</span></div><div><b>Model Evaluation</b><span>Placebo Test·Robustness Check</span></div><div><b>Model Deployment</b><span>모델 배포·운영</span></div><div><b>Live Feedback</b><span>현장 실시간 피드백</span></div></div></div>
+          <div class="stk-row"><div class="stk-l"><span class="n">01</span><b>Data Connection &amp; Integration</b></div><div class="stk-i">
+            <div><b>200+ Connectors</b><span>MES · ERP · QMS 연동</span></div><div><b>Data Preparation</b><span>멀티모달 데이터 정제</span></div><div><b>Versioning</b><span>데이터 버전 관리</span></div><div><b>Lineage</b><span>데이터 계보 추적</span></div><div><b>Data Quality</b><span>공정 데이터 품질 검증</span></div><div><b>Metadata</b><span>제조 메타데이터 관리</span></div></div></div>
+          <div class="stk-row core"><div class="stk-l"><span class="n">00</span><b>Agent Core</b></div><div class="stk-i">
+            <div><b>Multimodal Security</b><span>다중 인증·보안 레이어</span></div><div><b>Cloud/Infra-Agnostic</b><span>온프렘·클라우드 독립</span></div><div><b>Fully API-Driven Service Mesh</b><span>API 기반 서비스 메시</span></div></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -621,19 +983,35 @@ button.btn-ghost{background:transparent}
   <section class="sec" aria-labelledby="t1c">
     <div class="wrap">
       <div class="left-head">
-        <p class="eyebrow dot">Why AI Engine?</p>
-        <h2 class="h2" id="t1c">AI Engine을 선택하는 이유</h2>
+        <p class="eyebrow dot">Architecture</p>
+        <h2 class="h2" id="t1c">기존 시스템 위에서, <span class="acc">목표부터 제어까지 하나로 연결합니다</span></h2>
+        <p class="lead">에이전트 · 지식 · 데이터 · 거버넌스가 계층으로 나뉘어, 기존 시스템 위에 얹힙니다.</p>
       </div>
-      <div class="why4">
-        <article class="pc"><span class="mk">01</span><h3>설명 가능한 AI</h3><p>AI가 왜 그런 결론을 냈는지 근거와 경로를 함께 보여줍니다.</p></article>
-        <article class="pc"><span class="mk">02</span><h3>현장에 맞는 지식 구조</h3><p>회사의 제품, 공정, 설비, 규정 체계를 그대로 반영합니다.</p></article>
-        <article class="pc"><span class="mk">03</span><h3>반복 가능한 의사결정</h3><p>개인의 경험에 의존하던 판단을 조직의 지식으로 축적합니다.</p></article>
-        <article class="pc"><span class="mk">04</span><h3>확장 가능한 구조</h3><p>문서부터 제조, 공급망, R&amp;D까지 같은 엔진 위에서 업무 영역을 확장할 수 있습니다.</p></article>
-      </div>
-
-      <div class="fig figimg" role="figure" aria-label="AI Engine 아키텍처">
-        <div class="fig-h"><span class="en">ARCHITECTURE</span><b>AI Engine 아키텍처</b></div>
-        <div class="imgwrap"><img src="../assets/img/9c6658d0bf5e.jpg" alt="AI Engine 아키텍처. Multi-modal Input, Protocol Bridge, Core Service Layer(Ontology Engine, Causal Inference Engine, GraphRAG + LLM Agent, Governance), Decision Dashboard, Storage Layer, Infra & Runtime과 Feedback Loop" width="1600" height="877"></div>
+      <div class="fig" style="margin-top:0" role="figure" aria-label="AI Agent 아키텍처: 화면, 에이전트 오케스트레이션, Agent Core, 데이터·실행 계층과 거버넌스, 학습 루프">
+        <div class="fig-h"><span class="en">ARCHITECTURE</span><b>AI Agent 아키텍처</b></div>
+        <div class="arch">
+          <div class="arch-m">
+            <div class="al l-ui"><small>AGENT</small><b>Agent 화면</b>
+              <div class="apps"><div><b>AI Document Agent</b><span>AI 질의 · 근거 뷰어 · 관계 뷰 · 문서 등록 · 업무 연동</span></div><div><b>AI Factory Agent</b><span>대화형 질의 · 리스크 대시보드 · 승인 요청함</span></div></div></div>
+            <div class="al-dn" aria-hidden="true"><i></i></div>
+            <div class="al l-orc"><small>ORCHESTRATION</small><b>에이전트 오케스트레이션</b>
+              <div class="seq"><span>목표 해석</span><i></i><span>위험 감지</span><i></i><span>영향 추정</span><i></i><span>권한 판정</span><i></i><span>제어</span><i></i><span>추적</span></div></div>
+            <div class="al-dn" aria-hidden="true"><i></i></div>
+            <div class="al l-core"><small>AGENT CORE</small><b>지식 · 추론 계층</b>
+              <div class="eng3">
+                <div class="eng"><b>Ontology Engine</b><ul><li>Product · Process · Resource 핵심 객체 정의</li><li>WorkOrder · Defect · Event 사건 객체</li><li>causes / leadsTo / occursAt 인과 관계 매핑</li><li>공장 · 공정별 서브 온톨로지</li><li>Neo4j 지식그래프 구축</li></ul></div>
+                <div class="eng"><b>Causal Inference Engine</b><ul><li>온톨로지 기반 인과그래프 설계 · Causal Discovery</li><li>교란 요인 식별 · Do-calculus</li><li>Propensity Score · Causal Forest 효과 추정</li><li>Placebo Test 등 반증 검증</li><li>What-if 개입 시뮬레이션 · 반사실 추론</li></ul></div>
+                <div class="eng"><b>GraphRAG + LLM Agent</b><ul><li>자연어 질의 처리</li><li>그래프 + 벡터 검색</li><li>온톨로지 관계 기반 Multi-hop 추론</li><li>추천 액션 + 인과 근거 제시</li><li>도메인 사실 기반 답변 검증</li></ul></div>
+              </div></div>
+            <div class="al-dn" aria-hidden="true"><i></i></div>
+            <div class="al l-data"><small>DATA &amp; EXECUTION</small><b>데이터 · 실행 계층</b>
+              <div class="chips"><span class="chip">MES</span><span class="chip">ERP</span><span class="chip">SCADA</span><span class="chip">IoT</span><span class="chip">QMS</span><span class="chip">WMS</span><span class="chip">CRM</span><span class="chip">문서 (HWP · PDF · DOCX)</span></div></div>
+          </div>
+          <div class="arch-g"><small>GOVERNANCE</small><b>거버넌스 · 전 계층</b>
+            <ul><li>권한 · 역할 분리</li><li>실행 한도 · 고위험 승인</li><li>감사 로그</li><li>데이터 보안 · 온프레미스</li><li>모델 근거 설명</li></ul></div>
+        </div>
+        <div class="loop"><b>학습 루프</b><span>조치 결과가 지식 계층에 기록되어 다음 원인 추론 · 추천 정확도를 높입니다.</span></div>
+        <p class="fnote">온프레미스 · 클라우드 지원 · 기존 시스템 교체 없이 연동</p>
       </div>
     </div>
   </section>
@@ -641,17 +1019,43 @@ button.btn-ghost{background:transparent}
   <section class="sec mist" aria-labelledby="t1d">
     <div class="wrap">
       <div class="left-head">
+        <p class="eyebrow dot">Why AI Agent?</p>
+        <h2 class="h2" id="t1d">AI Agent를 선택하는 이유</h2>
+      </div>
+      <div class="why4">
+        <article class="pc"><span class="mk">01</span><h3>설명 가능한 AI</h3><p>AI가 왜 그런 결론을 냈는지 근거와 경로를 함께 보여줍니다.</p></article>
+        <article class="pc"><span class="mk">02</span><h3>현장에 맞는 지식 구조</h3><p>회사의 제품, 공정, 설비, 규정 체계를 그대로 반영합니다.</p></article>
+        <article class="pc"><span class="mk">03</span><h3>반복 가능한 의사결정</h3><p>개인의 경험에 의존하던 판단을 조직의 지식으로 축적합니다.</p></article>
+        <article class="pc"><span class="mk">04</span><h3>확장 가능한 구조</h3><p>문서부터 제조, 공급망, R&amp;D까지 같은 엔진 위에서 업무 영역을 확장할 수 있습니다.</p></article>
+      </div>
+      <div class="fig" role="figure" aria-label="여섯 가지 안전장치">
+        <div class="fig-h"><span class="en">SAFEGUARDS</span><b>알아서 제어하되, 한도와 승인으로 통제합니다</b></div>
+        <div class="kf">
+          <article class="kfc"><span class="mk">01</span><h3>읽기 전용 우선</h3><p>초기에는 데이터 조회 · 분석 · 보고서 생성만 허용합니다.</p></article>
+          <article class="kfc"><span class="mk">02</span><h3>역할 기반 권한</h3><p>작업자 · 품질 · 설비 · 관리자별로 데이터와 실행 권한을 분리합니다.</p></article>
+          <article class="kfc"><span class="mk">03</span><h3>고위험 사람 승인</h3><p>설비 정지 · 구매 발주 · 고객 통보 · 계획 변경은 반드시 승인을 받습니다.</p></article>
+          <article class="kfc"><span class="mk">04</span><h3>감사 로그</h3><p>AI가 어떤 데이터를 보고 어떤 근거로 권고했는지 기록합니다.</p></article>
+          <article class="kfc"><span class="mk">05</span><h3>실행 한도</h3><p>예산 · 수량 · 시간 · 설비별로 자동 실행 범위를 제한합니다.</p></article>
+          <article class="kfc"><span class="mk">06</span><h3>롤백 계획</h3><p>잘못된 작업지시나 계획 변경을 되돌리는 복구 절차를 마련합니다.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t1e">
+    <div class="wrap">
+      <div class="left-head">
         <p class="eyebrow dot">Products</p>
-        <h2 class="h2" id="t1d">AI Engine 제품</h2>
+        <h2 class="h2" id="t1e">AI Agent 제품</h2>
       </div>
       <div class="lineup">
-        <button class="lu" type="button" data-go="ai-engine-document">
-          <span class="lu-top"><span class="en">PRODUCT 01</span><b>AI Engine Document</b><span class="t">문서를 넘어, 판단의 근거까지</span></span>
-          <span class="lu-body"><p>기업의 규정, 계약서, 보고서, 정책자료, 연구자료, 고객 문의 이력을 하나의 지식 구조로 연결합니다.</p><span class="lu-go">자세히 보기 <span class="arw" aria-hidden="true"></span></span></span>
+        <button class="lu" type="button" data-go="ai-document-agent">
+          <span class="lu-top"><span class="en">PRODUCT 01</span><b>AI Document Agent</b><span class="t">문서를 넘어, 판단의 근거까지</span></span>
+          <span class="lu-body"><p>기업의 규정, 계약서, 보고서, 정책자료, 연구자료, 고객 문의 이력을 하나의 지식 구조로 연결하고, 문서 속 지식을 근거와 함께 업무 판단으로 연결합니다.</p><span class="lu-go">자세히 보기 <span class="arw" aria-hidden="true"></span></span></span>
         </button>
-        <button class="lu" type="button" data-go="ai-engine-factory">
-          <span class="lu-top"><span class="en">PRODUCT 02</span><b>AI Engine Factory</b><span class="t">원인을 찾고, 효과를 예측하는 제조 AI</span></span>
-          <span class="lu-body"><p>생산, 품질, 설비, 공정, 자재, 공급망 데이터를 연결해 불량과 수율 저하의 원인을 분석하고, 가장 효과적인 개선 조치를 제안합니다.</p><span class="lu-go">자세히 보기 <span class="arw" aria-hidden="true"></span></span></span>
+        <button class="lu" type="button" data-go="ai-factory-agent">
+          <span class="lu-top"><span class="en">PRODUCT 02</span><b>AI Factory Agent</b><span class="t">결정은 근거로 돕고, 위험은 알아서 제어하는 AI</span></span>
+          <span class="lu-body"><p>인과추론 기반 제조 특화 AI Agent입니다. 원인과 조치 효과를 근거로 의사 결정을 돕고, 정해진 한도 안의 위험은 알아서 제어합니다.</p><span class="lu-go">자세히 보기 <span class="arw" aria-hidden="true"></span></span></span>
         </button>
       </div>
     </div>
@@ -659,24 +1063,24 @@ button.btn-ghost{background:transparent}
 </div>
 
 <!-- =====================================================================
-     VIEW 2. AI Engine Document - 슬라이드 5~12
+     VIEW 2. AI Document Agent
      ===================================================================== -->
-<div class="pview" id="v-ai-engine-document" hidden>
+<div class="pview" id="v-ai-document-agent" hidden>
   <section class="phero on-dark" aria-labelledby="t2">
     <div class="wrap">
-      <nav class="crumb" aria-label="현재 위치"><a href="index.html">Home</a><i></i><a href="#product" data-go="product">Product</a><i></i><span aria-current="page">AI Engine Document</span></nav>
+      <nav class="crumb" aria-label="현재 위치"><a href="index.html">Home</a><i></i><a href="#product" data-go="product">Product</a><i></i><span aria-current="page">AI Document Agent</span></nav>
       <div class="phero-grid">
         <div class="phero-l">
           <p class="eyebrow">Product 01</p>
-          <h1 id="t2">AI Engine Document</h1>
+          <h1 id="t2">AI Document Agent</h1>
           <p class="tag">문서를 넘어, 판단의 근거까지</p>
-          <p class="body">AI Engine Document는 기업의 규정, 계약서, 보고서, 정책자료, 연구자료, 고객 문의 이력을 하나의 지식 구조로 연결합니다. 필요한 정보를 찾고, 출처를 확인하고, 업무 판단에 바로 활용할 수 있도록 돕는 문서 지능화 AI입니다.</p>
-          <div class="hl"><b>문서는 많지만, 필요한 지식은 찾기 어렵다면</b><span>AI Engine Document로 문서를 찾는 시간에서 판단하는 시간으로 바꾸세요.</span></div>
+          <p class="body">AI Document Agent는 기업의 규정, 계약서, 보고서, 정책자료, 연구자료, 고객 문의 이력을 하나의 지식 구조로 연결합니다. 질문하면 문서를 찾아 원문 위치와 함께 답하고, 상충 조항과 개정 이력을 짚어 업무 흐름으로 연결합니다. 분류 · 태깅 · 구버전 경고는 알아서 처리하고, 외부 발송 · 규정 개정은 승인을 받아 실행합니다.</p>
+          <div class="hl"><b>문서는 많지만, 필요한 지식은 찾기 어렵다면</b><span>AI Document Agent로 문서를 찾는 시간에서 판단하는 시간으로 바꾸세요.</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-teal" href="contact.html?type=adoption">도입 문의하기</a></div>
         </div>
         <div class="phero-r">
           <div class="flowv" aria-label="문서에서 업무 판단까지">
-            <span class="cap">AI ENGINE DOCUMENT</span>
+            <span class="cap">AI DOCUMENT AGENT</span>
             <div class="st"><span class="n">01</span><b>문서</b></div><span class="dn"></span>
             <div class="st"><span class="n">02</span><b>지식</b></div><span class="dn"></span>
             <div class="st"><span class="n">03</span><b>업무 판단</b></div>
@@ -690,14 +1094,14 @@ button.btn-ghost{background:transparent}
     <div class="wrap">
       <div class="left-head">
         <p class="eyebrow dot">What problem does it solve?</p>
-        <h2 class="h2" id="t2a">문서를 저장하는 시스템이 아니라, <span class="acc">문서 속 지식을 <span class="nw">업무 판단으로</span> 연결하는 AI</span></h2>
-        <p class="lead">기업에는 PDF, Word, Excel, 이미지, 스캔 문서, 계약서, 정책자료, 회의록, 보고서 등 다양한 문서가 축적되어 있습니다. 하지만 필요한 순간에는 다음과 같은 어려움이 반복됩니다.</p>
+        <h2 class="h2" id="t2a">문서를 저장하는 시스템이 아니라, <span class="acc">문서 속 지식을 <span class="nw">업무 판단으로</span> 연결하는 AI Agent</span></h2>
+        <p class="lead">기업에는 PDF, HWP, Word, Excel, 이미지, 스캔 문서, 계약서, 정책자료, 회의록, 보고서 등 다양한 문서가 축적되어 있습니다. 하지만 필요한 순간에는 다음과 같은 어려움이 반복됩니다.</p>
       </div>
       <div class="p3" role="figure" aria-label="축적된 문서, 반복되는 어려움, 해결 방향">
         <div>
           <div class="p3-h"><span class="en">STEP 1</span><b>축적된 문서</b><span>기업에 다양한 문서가 쌓여 있습니다</span></div>
           <div class="docs">
-            <div class="g"><span>PDF</span><span>Word</span><span>Excel</span><span>이미지</span><span>스캔 문서</span><span>계약서</span><span>정책자료</span><span>회의록</span><span>보고서</span></div>
+            <div class="g"><span>PDF</span><span>HWP</span><span>Word</span><span>Excel</span><span>이미지 · 스캔</span><span>계약서</span><span>정책자료</span><span>회의록</span><span>보고서</span></div>
             <p>문서는 계속 쌓이지만, <b>필요한 순간</b>에는 같은 어려움이 반복됩니다.</p>
           </div>
         </div>
@@ -716,27 +1120,61 @@ button.btn-ghost{background:transparent}
         <div>
           <div class="p3-h"><span class="en">STEP 3</span><b>해결 방향</b><span>저장이 아니라, 판단으로 연결합니다</span></div>
           <div class="sol">
-            <span class="t">AI Engine Document</span>
+            <span class="t">AI Document Agent</span>
             <p>문서를 저장하는 시스템이 아니라,</p>
-            <p class="big">문서 속 <em>지식</em>을<br><em>업무 판단</em>으로 연결하는 AI</p>
+            <p class="big">문서 속 <em>지식</em>을<br><em>업무 판단</em>으로 연결하는 AI Agent</p>
             <div class="fl"><span>문서</span><i></i><span>지식</span><i></i><span>업무 판단</span></div>
           </div>
         </div>
       </div>
-      <p class="note" style="font-weight:700;color:var(--ink)">AI Engine Document는 문서를 저장하는 시스템이 아니라, 문서 속 지식을 업무 판단으로 연결하는 AI입니다.</p>
+      <p class="note" style="font-weight:700;color:var(--ink)">AI Document Agent는 문서를 저장하는 시스템이 아니라, 문서 속 지식을 업무 판단으로 연결하는 AI Agent입니다.</p>
     </div>
   </section>
 
-  <section class="sec mist" aria-labelledby="t2b">
+  <section class="sec mist" aria-labelledby="t2e">
+    <div class="wrap">
+      <div class="left-head"><p class="eyebrow dot">What does the Agent do?</p><h2 class="h2" id="t2e">AI Document Agent가 하는 일</h2></div>
+      <div class="kf">
+        <article class="kfc"><span class="mk">01</span><h3>지능형 문서 검색</h3><p>키워드 검색이 아니라 업무 질문으로 필요한 문서와 내용을 찾습니다.</p><q>&ldquo;이 고객과 체결한 계약 중 납기 지연 시 위약금 조건이 있는 계약은 무엇인가요?&rdquo;</q><q>&ldquo;최신 내부 승인 기준에서 경영진 보고가 필요한 금액 기준은 얼마인가요?&rdquo;</q></article>
+        <article class="kfc"><span class="mk">02</span><h3>근거 추적 답변</h3><p>모든 답변에 원문 위치, 문서 버전, 페이지·조항·표 위치를 제공합니다. AI가 만든 답변인지, 문서에 실제로 근거가 있는지 명확히 구분할 수 있습니다.</p></article>
+        <article class="kfc"><span class="mk">03</span><h3>문서 간 관계 분석</h3><p>유사 규정, 상충 조항, 참조 문서, 선행·후행 절차, 개정 이력을 연결해 보여줍니다. 여러 문서에 흩어진 기준을 하나의 관점에서 확인할 수 있습니다.</p></article>
+        <article class="kfc"><span class="mk">04</span><h3>지식 자동 분류</h3><p>문서 유형, 적용 대상, 버전, 담당 부서, 유효 기간, 중요도 등을 자동으로 정리합니다. 문서 관리자는 문서를 단순 보관하는 대신, 업무에서 실제로 쓰이는 지식으로 운영할 수 있습니다.</p></article>
+        <article class="kfc"><span class="mk">05</span><h3>업무별 질의 에이전트</h3><p>법무·계약, 재무·회계, 인사·노무, 정책·규정, 연구·기술, 고객지원 등 목적별 질의 환경을 제공합니다. 동일한 문서라도 담당자의 역할에 맞게 필요한 정보와 근거를 중심으로 제시합니다.</p></article>
+        <article class="kfc"><span class="mk">06</span><h3>지식 축적</h3><p>현장 질문, 답변, 검토 이력, 사용자 피드백을 축적합니다. 시간이 지날수록 조직의 문서 지식이 더 정확하고 재사용 가능한 형태로 발전합니다.</p></article>
+      </div>
+
+      <div class="fig" role="figure" aria-label="자동 처리와 사람 승인의 구분">
+        <div class="fig-h"><span class="en">AUTONOMY</span><b>알아서 처리할 일과 승인받을 일을 나눕니다</b></div>
+        <div class="auth2">
+          <div class="au auto"><small>AUTO</small><b>자동 처리</b><p>Agent가 즉시 처리하고 결과를 기록합니다.</p><div class="chips"><span class="chip">문서 분류</span><span class="chip">태깅</span><span class="chip">구버전 경고</span></div></div>
+          <div class="au appr"><small>APPROVAL</small><b>사람 승인</b><p>근거를 정리해 승인을 요청하고, 승인 후 실행합니다.</p><div class="chips"><span class="chip">외부 발송</span><span class="chip">규정 개정</span></div></div>
+        </div>
+        <p class="fnote">자동 처리 범위는 고객사 권한 체계에 맞춰 도입 시 정의합니다.</p>
+      </div>
+
+      <div class="fig" role="figure" aria-label="활용 사례: ESG·탄소·에너지 문서">
+        <div class="fig-h"><span class="en">USE CASE</span><b>ESG · 탄소 · 에너지 문서</b></div>
+        <div class="esg">
+          <div><small>대상</small><b>비정형 에너지 문서</b></div>
+          <span class="arw" aria-hidden="true"></span>
+          <div><small>Agent 행동</small><b>문서를 정규화 · 구조화해<br>탄소 배출량 자동 집계</b></div>
+          <span class="arw" aria-hidden="true"></span>
+          <div><small>기술</small><b>Document AST · 온디바이스 AI</b><span class="ipb" style="justify-self:center">특허 출원</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t2b">
     <div class="wrap">
       <div class="left-head">
         <p class="eyebrow dot">How does it work?</p>
-        <h2 class="h2" id="t2b"><span class="nw">AI Engine Document</span>의 작동 방식</h2>
+        <h2 class="h2" id="t2b"><span class="nw">AI Document Agent</span>의 작동 방식</h2>
       </div>
       <div class="how">
         <div>
           <ol class="olist">
-            <li><p>AI Engine Document는 PDF, Word, Excel, 이미지, 스캔 문서, 표, 첨부자료를 입력받아 문서의 구조와 의미를 해석합니다.</p></li>
+            <li><p>AI Document Agent는 PDF, HWP, Word, Excel, 이미지, 스캔 문서, 표, 첨부자료를 입력받아 문서의 구조와 의미를 해석합니다.</p></li>
             <li><p>문서 속 조항, 계약 조건, 승인 절차, 정책 기준, 개정 이력, 이미지 속 정보를 구분해 단순 텍스트가 아닌 업무 정보로 전환합니다.</p></li>
           </ol>
           <p class="note" style="margin-top:20px">예를 들어 계약서의 &ldquo;대금 지급일은 세금계산서 수령일로부터 30일 이내이다&rdquo;라는 문장은 다음처럼 정리됩니다.</p>
@@ -748,13 +1186,13 @@ button.btn-ghost{background:transparent}
           <ol class="olist" style="counter-reset:s 2;margin-top:22px">
             <li><p>정리된 정보는 조직·부서·고객·프로젝트·정책·절차와 연결되어, 특정 상황에 적용되는 기준과 절차를 빠르게 찾도록 돕습니다.</p></li>
             <li><p>사용자가 질문하면 관련 문서를 검색해 답변하고, 원문 위치와 출처를 함께 제공합니다.</p></li>
-            <li><p>AI Engine Document는 계약 검토, 보고서 작성, 규정 문의 대응, <span class="nw">감사·컴플라이언스</span> 대응, 온보딩, 고객 응대, 기술 자료 검토 등 실제 업무 흐름으로 연결됩니다.</p></li>
+            <li><p>AI Document Agent는 계약 검토, 보고서 작성, 규정 문의 대응, <span class="nw">감사·컴플라이언스</span> 대응, 온보딩, 고객 응대, 기술 자료 검토 등 실제 업무 흐름으로 연결됩니다.</p></li>
           </ol>
         </div>
         <div class="fig" style="margin-top:0" role="figure" aria-label="문서 처리 5단계">
           <div class="fig-h"><span class="en">PROCESS</span><b>입력 문서에서 업무 흐름까지</b></div>
           <div class="vflow">
-            <div class="in"><b>입력 문서</b><div class="chips"><span class="chip">PDF</span><span class="chip">Word</span><span class="chip">Excel</span><span class="chip">이미지</span><span class="chip">스캔 문서</span><span class="chip">표</span><span class="chip">첨부자료</span></div></div>
+            <div class="in"><b>입력 문서</b><div class="chips"><span class="chip">PDF</span><span class="chip">HWP</span><span class="chip">Word</span><span class="chip">Excel</span><span class="chip">이미지</span><span class="chip">스캔 문서</span><span class="chip">표</span><span class="chip">첨부자료</span></div></div>
             <div class="vdn"><i></i></div>
             <div class="vstep"><div class="s"><b>1. 문서 구조 이해</b><small>장·절·조항·표·서명 구분</small></div><div class="d">제목·조항·목록·표<br>버전·개정일·참조 문서</div></div>
             <div class="vdn"><i></i></div>
@@ -771,51 +1209,51 @@ button.btn-ghost{background:transparent}
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="t2c">
+  <section class="sec mist" aria-labelledby="t2c">
     <div class="wrap">
       <div class="left-head">
-        <p class="eyebrow dot">Structure</p>
-        <h2 class="h2" id="t2c"><span class="nw">AI Engine Document</span>의 4개 층</h2>
-        <p class="lead">AI Engine Document는 4개 층으로 구성됩니다. 문서와 데이터를 읽어 들이는 층에서 시작해, 업무 판단을 돕는 애플리케이션까지 하나의 흐름으로 이어집니다.</p>
+        <p class="eyebrow dot">Agent Core</p>
+        <h2 class="h2" id="t2c"><span class="nw">AI Document Agent</span>의 구조</h2>
+        <p class="lead">AI Document Agent는 문서를 지식그래프로 바꾸는 Agent Core 위에서 작동합니다. 문서와 데이터를 읽어 들이는 층에서 시작해, 에이전트 오케스트레이션을 거쳐 업무 판단을 돕는 애플리케이션까지 하나의 흐름으로 이어지고, 거버넌스가 모든 층을 감쌉니다.</p>
       </div>
-      <div class="lyr" role="figure" aria-label="AI Engine Document 4계층 구조">
+      <div class="lyr" role="figure" aria-label="AI Document Agent 계층 구조">
         <div class="ly l4c"><div class="ly-h"><small>LAYER 4</small><b class="kr">문서 기반 업무 판단 애플리케이션</b><em>현장의 판단으로 연결합니다</em><div class="chips"><span class="chip">문서 검색·질의응답</span><span class="chip">규정·기준 비교</span><span class="chip">개정 이력·적용 대상 확인</span><span class="chip">답변 근거 검증</span><span class="chip">노하우 지식화</span></div></div>
-          <div class="ly-d">추론 결과를 다음 다섯 가지 업무에 제공합니다.</div></div>
+          <div class="ly-d">추론 결과를 다음 다섯 가지 업무에 제공합니다. 화면은 AI 질의 · 근거 뷰어, 관계 뷰, 문서 등록, 업무 연동으로 구성됩니다.</div></div>
         <div class="up" aria-hidden="true"><i></i></div>
-        <div class="ly l3c"><div class="ly-h"><small>LAYER 3</small><b>AI Engine Document Reasoning Platform</b><em>질문에 답을 추론합니다</em><div class="chips"><span class="chip">문서 검색</span><span class="chip">데이터 조회</span><span class="chip">관계 탐색</span><span class="chip">인과추론</span><span class="chip">시뮬레이션</span><span class="chip">근거 추적·감사 로그</span></div></div>
+        <div class="ly l-ag"><div class="ly-h"><small>AGENT</small><b class="kr">에이전트 오케스트레이션</b><em>목표를 해석하고, 권한에 따라 처리합니다</em><div class="chips"><span class="chip">질문 · 목표 해석</span><span class="chip">문서 검색 · 근거 추적</span><span class="chip">권한 판정</span><span class="chip">자동 처리 또는 승인 요청</span><span class="chip">업무 흐름 연결 · 추적</span></div></div>
+          <div class="ly-d">분류 · 태깅 · 구버전 경고는 자동으로 처리하고, 외부 발송 · 규정 개정은 근거를 정리해 승인을 요청합니다.</div></div>
+        <div class="up" aria-hidden="true"><i></i></div>
+        <div class="ly l3c"><div class="ly-h"><small>LAYER 3 · AGENT CORE</small><b>Agent Core Reasoning &mdash; Document</b><em>질문에 답을 추론합니다</em><div class="chips"><span class="chip">문서 검색</span><span class="chip">데이터 조회</span><span class="chip">관계 탐색</span><span class="chip">인과추론</span><span class="chip">시뮬레이션</span><span class="chip">근거 추적·감사 로그</span></div></div>
           <div class="ly-d">문서 검색, 데이터 조회, 관계 탐색, 인과추론, 시뮬레이션을 조합해 복잡한 업무 질문에 답합니다. 답이 만들어진 과정은 근거 추적·감사 로그로 모두 기록합니다.</div></div>
         <div class="up" aria-hidden="true"><i></i></div>
-        <div class="ly l2c"><div class="ly-h"><small>LAYER 2</small><b>Ontology &amp; Evidence Layer</b><em>의미를 정의하고 근거를 남깁니다</em><div class="chips"><span class="chip en">Domain Ontology</span><span class="chip en">Enterprise Ontology</span><span class="chip en">Entity Resolution</span><span class="chip en">Observation</span><span class="chip en">M-AST</span><span class="chip en">Provenance</span></div></div>
+        <div class="ly l2c"><div class="ly-h"><small>LAYER 2 · AGENT CORE</small><b>Ontology &amp; Evidence Layer</b><em>의미를 정의하고 근거를 남깁니다</em><div class="chips"><span class="chip en">Domain Ontology</span><span class="chip en">Enterprise Ontology</span><span class="chip en">Entity Resolution</span><span class="chip en">Observation</span><span class="chip en">M-AST</span><span class="chip en">Provenance</span></div></div>
           <div class="ly-d"><ul><li>Domain Ontology와 Enterprise Ontology로 업무 객체와 속성, 관계를 정의합니다.</li><li>Entity Resolution으로 이름이 다르게 기록된 같은 대상을 하나로 연결합니다.</li><li>Observation으로 관측된 사실을 기록합니다.</li><li>M-AST로 문서 구조를 정리합니다.</li><li>Provenance로 모든 정보의 출처를 관리합니다.</li></ul></div></div>
         <div class="up" aria-hidden="true"><i></i></div>
-        <div class="ly l1c"><div class="ly-h"><small>LAYER 1</small><b>Document &amp; Data Adapters</b><em>문서와 데이터를 읽어 들입니다</em><div class="chips"><span class="chip">PDF</span><span class="chip">Word</span><span class="chip">Excel</span><span class="chip">이미지·스캔 문서</span><span class="chip">도면</span><span class="chip">데이터베이스·업무 시스템</span><span class="chip">센서·로그</span></div></div>
-          <div class="ly-d">PDF, Word, Excel, 이미지·스캔 문서, 도면, 데이터베이스·업무 시스템, 센서·로그처럼 형식이 서로 다른 자료를 받아들여 분석할 수 있는 형태로 바꿉니다.</div></div>
+        <div class="ly l1c"><div class="ly-h"><small>LAYER 1</small><b>Document &amp; Data Adapters</b><em>문서와 데이터를 읽어 들입니다</em><div class="chips"><span class="chip">PDF</span><span class="chip">HWP</span><span class="chip">Word</span><span class="chip">Excel</span><span class="chip">이미지·스캔 문서</span><span class="chip">도면</span><span class="chip">데이터베이스·업무 시스템</span><span class="chip">센서·로그</span></div></div>
+          <div class="ly-d">PDF, HWP, Word, Excel, 이미지·스캔 문서, 도면, 데이터베이스·업무 시스템, 센서·로그처럼 형식이 서로 다른 자료를 받아들여 분석할 수 있는 형태로 바꿉니다.</div></div>
+      </div>
+      <div class="gov"><div><small>GOVERNANCE</small><b>거버넌스 · 전 계층</b></div><div class="chips"><span class="chip">권한 · 역할 분리</span><span class="chip">자동 처리 범위 · 승인</span><span class="chip">감사 로그</span><span class="chip">데이터 보안 · 온프레미스</span><span class="chip">근거 설명</span></div></div>
+      <div class="loop"><b>학습 루프</b><span>질문 · 답변 · 검토 이력 · 사용자 피드백이 지식으로 축적되어, 시간이 지날수록 답이 정확해집니다.</span></div>
+
+      <div class="fig" role="figure" aria-label="AI Document Agent의 핵심 기술">
+        <div class="fig-h"><span class="en">CORE TECHNOLOGY</span><b>문서를 지식그래프로 바꾸는 두 가지 기술</b></div>
+        <div class="ct2">
+          <article class="tc"><span class="mk">01</span><h3>문서 구조화 (Document AST)</h3><p>HWP · PDF · DOCX 문서를 6단계로 구조화해 지식그래프를 생성합니다. 소형 언어모델 기반으로 다중 포맷 문서 구조(AST)를 자동 구조화하고 정규 JSON으로 저장합니다.</p><span class="ipb">특허 출원</span></article>
+          <article class="tc"><span class="mk">02</span><h3>온톨로지 기반 GraphRAG 검색</h3><p>지식그래프를 기반으로 다단계 추론 검색과 질의응답을 수행합니다. 답변마다 어떤 문서와 관계를 거쳐 도출했는지 근거를 함께 제시합니다.</p><span class="ipb">특허 출원</span></article>
+        </div>
+        <p class="fnote">작업표준 · 품질 · 정비 보고서 같은 현장 문서는 AI Factory Agent의 원인 추론 입력과 과거 사례 근거로도 쓰입니다.</p>
       </div>
     </div>
   </section>
 
-  <section class="sec mist" aria-labelledby="t2d">
+  <section class="sec" aria-labelledby="t2d">
     <div class="wrap">
-      <div class="left-head"><p class="eyebrow dot">Core Value</p><h2 class="h2" id="t2d"><span class="nw">AI Engine Document</span>의 핵심 가치</h2></div>
+      <div class="left-head"><p class="eyebrow dot">Core Value</p><h2 class="h2" id="t2d"><span class="nw">AI Document Agent</span>의 핵심 가치</h2></div>
       <div class="cv">
         <article class="cvc"><span class="en">CONNECT</span><h3>흩어진 데이터를 하나의 의미 체계로 연결</h3><p>데이터베이스와 문서, 센서와 로그, 이미지와 도면, 실험 결과와 업무 시스템을 연결합니다. 서로 다른 형식과 용어로 관리되던 데이터를 업무 객체와 속성, 관계를 기준으로 통합하고, 데이터가 무엇을 의미하는지와 서로 어떻게 연결되는지를 정의합니다.</p></article>
-        <article class="cvc"><span class="en">UNDERSTAND</span><h3>데이터의 의미와 관계를 이해</h3><p>AI Engine Document는 데이터의 표면적인 값만 확인하지 않습니다. 업무 객체와 이벤트, 조건과 결과 사이의 관계를 분석해 특정 현상이 어떤 맥락에서 발생했는지 파악합니다.</p></article>
+        <article class="cvc"><span class="en">UNDERSTAND</span><h3>데이터의 의미와 관계를 이해</h3><p>AI Document Agent는 데이터의 표면적인 값만 확인하지 않습니다. 업무 객체와 이벤트, 조건과 결과 사이의 관계를 분석해 특정 현상이 어떤 맥락에서 발생했는지 파악합니다.</p></article>
         <article class="cvc"><span class="en">EXPLAIN</span><h3>답변의 근거와 도출 과정을 확인</h3><p>AI가 제시한 결과를 그대로 받아들이는 것이 아니라, 답변에 사용된 데이터와 문서, 변수와 관계, 계산식과 분석 과정을 확인할 수 있습니다.</p></article>
-        <article class="cvc"><span class="en">REASON</span><h3>원인과 영향을 따라 실행 가능한 답을 도출</h3><p>AI Engine Document는 문서 검색, 데이터 조회, 관계 탐색, 인과추론, 시뮬레이션을 조합해 복잡한 업무 질문에 답합니다. 단순히 &ldquo;무슨 일이 있었는가&rdquo;를 설명하는 데서 멈추지 않고 실행 가능한 답까지 연결합니다.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="t2e">
-    <div class="wrap">
-      <div class="left-head"><p class="eyebrow dot">Key Features</p><h2 class="h2" id="t2e">주요 기능</h2></div>
-      <div class="kf">
-        <article class="kfc"><span class="mk">01</span><h3>지능형 문서 검색</h3><p>키워드 검색이 아니라 업무 질문으로 필요한 문서와 내용을 찾습니다.</p><q>&ldquo;이 고객과 체결한 계약 중 납기 지연 시 위약금 조건이 있는 계약은 무엇인가요?&rdquo;</q><q>&ldquo;최신 내부 승인 기준에서 경영진 보고가 필요한 금액 기준은 얼마인가요?&rdquo;</q></article>
-        <article class="kfc"><span class="mk">02</span><h3>근거 추적 답변</h3><p>모든 답변에 원문 위치, 문서 버전, 페이지·조항·표 위치를 제공합니다. AI가 만든 답변인지, 문서에 실제로 근거가 있는지 명확히 구분할 수 있습니다.</p></article>
-        <article class="kfc"><span class="mk">03</span><h3>문서 간 관계 분석</h3><p>유사 규정, 상충 조항, 참조 문서, 선행·후행 절차, 개정 이력을 연결해 보여줍니다. 여러 문서에 흩어진 기준을 하나의 관점에서 확인할 수 있습니다.</p></article>
-        <article class="kfc"><span class="mk">04</span><h3>지식 자동 분류</h3><p>문서 유형, 적용 대상, 버전, 담당 부서, 유효 기간, 중요도 등을 자동으로 정리합니다. 문서 관리자는 문서를 단순 보관하는 대신, 업무에서 실제로 쓰이는 지식으로 운영할 수 있습니다.</p></article>
-        <article class="kfc"><span class="mk">05</span><h3>업무별 질의 에이전트</h3><p>법무·계약, 재무·회계, 인사·노무, 정책·규정, 연구·기술, 고객지원 등 목적별 질의 환경을 제공합니다. 동일한 문서라도 담당자의 역할에 맞게 필요한 정보와 근거를 중심으로 제시합니다.</p></article>
-        <article class="kfc"><span class="mk">06</span><h3>지식 축적</h3><p>현장 질문, 답변, 검토 이력, 사용자 피드백을 축적합니다. 시간이 지날수록 조직의 문서 지식이 더 정확하고 재사용 가능한 형태로 발전합니다.</p></article>
+        <article class="cvc"><span class="en">REASON</span><h3>원인과 영향을 따라 실행 가능한 답을 도출</h3><p>AI Document Agent는 문서 검색, 데이터 조회, 관계 탐색, 인과추론, 시뮬레이션을 조합해 복잡한 업무 질문에 답합니다. 단순히 &ldquo;무슨 일이 있었는가&rdquo;를 설명하는 데서 멈추지 않고 실행 가능한 답까지 연결합니다.</p></article>
       </div>
     </div>
   </section>
@@ -835,12 +1273,12 @@ button.btn-ghost{background:transparent}
       </div>
       <div class="screens" data-screens>
         <div class="stabs" role="tablist" aria-label="화면 예시">
-          <button class="stab" type="button" role="tab" aria-selected="true" data-src="../assets/img/f5eb38b84331.jpg" data-cap="문서 등록">문서 등록</button>
-          <button class="stab" type="button" role="tab" aria-selected="false" data-src="../assets/img/87a07bb74c3a.jpg" data-cap="문서 탐색 · AI 질의 · 근거 뷰어">AI 질의·근거 뷰어</button>
-          <button class="stab" type="button" role="tab" aria-selected="false" data-src="../assets/img/b0500fe7ff43.jpg" data-cap="관계 뷰">관계 뷰</button>
-          <button class="stab" type="button" role="tab" aria-selected="false" data-src="../assets/img/e3845a28864b.jpg" data-cap="업무 연동">업무 연동</button>
+          <button class="stab" type="button" role="tab" aria-selected="true" data-src="../assets/img/3a03d3f36bcb.jpg" data-cap="문서 등록">문서 등록</button>
+          <button class="stab" type="button" role="tab" aria-selected="false" data-src="../assets/img/d5e91000d60d.jpg" data-cap="문서 탐색 · AI 질의 · 근거 뷰어">AI 질의·근거 뷰어</button>
+          <button class="stab" type="button" role="tab" aria-selected="false" data-src="../assets/img/548c4cbef1fc.jpg" data-cap="관계 뷰">관계 뷰</button>
+          <button class="stab" type="button" role="tab" aria-selected="false" data-src="../assets/img/6d067848583a.jpg" data-cap="업무 연동">업무 연동</button>
         </div>
-        <div class="sframe"><div class="bar"><span>AI Engine Document Workspace</span></div><img src="../assets/img/f5eb38b84331.jpg" alt="AI Engine Document 화면 예시: 문서 등록" width="1200" height="817"></div>
+        <div class="sframe"><div class="bar"><span>AI Document Agent Workspace</span></div><img src="../assets/img/3a03d3f36bcb.jpg" alt="AI Document Agent 화면 예시: 문서 등록" width="1200" height="817"></div>
         <p class="scap">화면 예시입니다. 실제 화면은 도입 환경에 따라 달라질 수 있습니다.</p>
       </div>
     </div>
@@ -864,32 +1302,33 @@ button.btn-ghost{background:transparent}
   </section>
 
   <section class="sec" style="padding-top:0" aria-label="도입 문의">
-    <div class="wrap"><div class="ctab"><div><h2>문서는 많지만, 필요한 지식은 찾기 어렵다면</h2><p>AI Engine Document로 문서를 찾는 시간에서 판단하는 시간으로 바꾸세요.</p></div><div class="btns"><a class="btn btn-white" href="contact.html?type=adoption">도입 문의하기</a><button class="btn btn-ghost" type="button" data-go="ai-engine-factory">AI Engine Factory 보기</button></div></div></div>
+    <div class="wrap"><div class="ctab"><div><h2>문서는 많지만, 필요한 지식은 찾기 어렵다면</h2><p>AI Document Agent로 문서를 찾는 시간에서 판단하는 시간으로 바꾸세요.</p></div><div class="btns"><a class="btn btn-white" href="contact.html?type=adoption">도입 문의하기</a><button class="btn btn-ghost" type="button" data-go="ai-factory-agent">AI Factory Agent 보기</button></div></div></div>
   </section>
 </div>
 
 <!-- =====================================================================
-     VIEW 3. AI Engine Factory - 슬라이드 14~21
+     VIEW 3. AI Factory Agent
      ===================================================================== -->
-<div class="pview" id="v-ai-engine-factory" hidden>
+<div class="pview" id="v-ai-factory-agent" hidden>
   <section class="phero on-dark" aria-labelledby="t3">
     <div class="wrap">
-      <nav class="crumb" aria-label="현재 위치"><a href="index.html">Home</a><i></i><a href="#product" data-go="product">Product</a><i></i><span aria-current="page">AI Engine Factory</span></nav>
+      <nav class="crumb" aria-label="현재 위치"><a href="index.html">Home</a><i></i><a href="#product" data-go="product">Product</a><i></i><span aria-current="page">AI Factory Agent</span></nav>
       <div class="phero-grid">
         <div class="phero-l">
           <p class="eyebrow">Product 02</p>
-          <h1 id="t3">AI Engine Factory</h1>
-          <p class="tag">원인을 찾고, 효과를 예측하는 제조 AI</p>
-          <p class="body">생산, 품질, 설비, 공정, 자재, 공급망 데이터를 연결해 불량과 수율 저하의 원인을 분석하고, 가장 효과적인 개선 조치를 제안합니다.</p>
-          <div class="hl"><b>예측을 넘어, 개선으로</b><span>AI Engine Factory는 제조 현장의 데이터를 원인 분석, 효과 예측, 실행 조치로 연결합니다.</span></div>
+          <h1 id="t3">AI Factory Agent</h1>
+          <p class="tag">결정은 근거로 돕고, 위험은 알아서 제어하는 AI</p>
+          <p class="body">인과추론 기반 제조 특화 AI Agent입니다. 원인과 조치 효과를 근거로 의사 결정을 돕고, 정해진 한도 안의 위험은 알아서 제어합니다.</p>
+          <div class="hl"><b>의사결정 지원부터 리스크 제어까지</b><span>제조 현장을 지키는 AI Agent</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-teal" href="contact.html?type=adoption">도입 문의하기</a></div>
         </div>
         <div class="phero-r">
-          <div class="flowv" aria-label="원인 분석에서 실행 조치까지">
-            <span class="cap">AI ENGINE FACTORY</span>
-            <div class="st"><span class="n">01</span><b>원인 분석</b></div><span class="dn"></span>
-            <div class="st"><span class="n">02</span><b>효과 예측</b></div><span class="dn"></span>
-            <div class="st"><span class="n">03</span><b>실행 조치</b></div>
+          <div class="flowv" aria-label="목표 해석에서 제어·승인까지">
+            <span class="cap">AI FACTORY AGENT</span>
+            <div class="st"><span class="n">01</span><b>목표 해석 · 계획</b></div><span class="dn"></span>
+            <div class="st"><span class="n">02</span><b>원인 추론</b></div><span class="dn"></span>
+            <div class="st"><span class="n">03</span><b>시나리오 비교</b></div><span class="dn"></span>
+            <div class="st"><span class="n">04</span><b>제어 · 승인</b></div>
           </div>
         </div>
       </div>
@@ -900,35 +1339,35 @@ button.btn-ghost{background:transparent}
     <div class="wrap">
       <div class="left-head">
         <p class="eyebrow dot">What problem does it solve?</p>
-        <h2 class="h2" id="t3a">&ldquo;무엇이 문제인가&rdquo;를 넘어, <span class="acc">&ldquo;어디를 어떻게 바꿔야 개선되는가&rdquo;까지</span></h2>
-        <p class="lead">제조 현장에는 데이터가 충분합니다. 하지만 데이터가 많다고 해서 의사결정이 쉬워지는 것은 아닙니다.</p>
+        <h2 class="h2" id="t3a">데이터는 쌓이는데, <span class="acc">왜 공장의 문제 해결은 여전히 &lsquo;사람 손&rsquo;에 머물러 있을까요?</span></h2>
+        <p class="lead">원인을 찾기는 &lsquo;어렵고&rsquo;, 놓치면 &lsquo;비싸다&rsquo;.</p>
       </div>
-      <div class="probs nt">
-        <div class="prob"><span class="n">01</span><span>불량률이 올랐는데 원인이 설비인지, 원자재인지, 공정 조건인지 확인이 어렵습니다.</span></div>
-        <div class="prob"><span class="n">02</span><span>예측 모델은 위험을 알려주지만, &ldquo;그래서 무엇을 바꿔야 하는지&rdquo;는 알려주지 않습니다.</span></div>
-        <div class="prob"><span class="n">03</span><span>동일한 문제가 라인·공장·제품에 따라 반복됩니다.</span></div>
-        <div class="prob"><span class="n">04</span><span>숙련 엔지니어의 경험에 의존해 대응 속도와 품질이 사람마다 달라집니다.</span></div>
-        <div class="prob"><span class="n">05</span><span>공정 변경이 품질, 생산량, 원가에 미치는 영향을 사전에 검증하기 어렵습니다.</span></div>
-      </div>
-      <p class="note" style="font-weight:700;color:var(--ink)">AI Engine Factory는 &ldquo;무엇이 문제인가&rdquo;를 넘어, &ldquo;어디를 어떻게 바꿔야 개선되는가&rdquo;까지 답합니다.</p>
-
-      <div class="fig" role="figure" aria-label="데이터, 원인 분석, 실행 조치로 이어지는 흐름">
-        <div class="fig-h"><span class="en">DATA TO ACTION</span><b>현장 데이터에서 현장 적용까지</b></div>
-        <div class="gflow">
-          <div class="grp"><span class="gl">데이터</span><div class="gs">
-            <div class="srow"><span class="s first">현장 데이터 입력</span><span class="d">MES · ERP · QMS · SCADA<br>센서 · 검사 · 작업지시</span></div>
-            <div class="srow"><span class="s">데이터 구조화</span><span class="d">설비 · 공정 · 제품 · Lot<br>자재 · 작업자 · 품질 · 환경</span></div>
-            <div class="srow"><span class="s">지식 연결</span><span class="d">공정 온톨로지 · 품질 이력<br>설비 이력 · 운영 조건</span></div>
-          </div></div>
-          <div class="grp"><span class="gl">원인 분석</span><div class="gs">
-            <div class="srow"><span class="s">인과 분석</span><span class="d">Causal Claim · Causal Graph<br>Root Cause · Effect Estimate</span></div>
-            <div class="srow"><span class="s">검증</span><span class="d">신뢰 구간 · 데이터 지지도<br>민감도 · 반증 검증</span></div>
-          </div></div>
-          <div class="grp"><span class="gl">실행 조치</span><div class="gs">
-            <div class="srow"><span class="s">의사결정</span><span class="d">What-if · 반사실 분석<br>개선 우선순위 · 실행 조치</span></div>
-            <div class="srow"><span class="s last">현장 적용</span><span class="d">품질 대응 · 설비 정비 · 공정 조정<br>생산계획 · 보고</span></div>
-          </div></div>
+      <div class="two wide-l">
+        <div class="probs">
+          <div class="prob"><span class="n">01</span><b>데이터 단절</b><span>MES · ERP · SCADA · QMS가 따로 있어 연결이 어렵습니다.</span></div>
+          <div class="prob"><span class="n">02</span><b>복합 요인</b><span>설비 · 자재 · 공정 조건 · 작업이 동시에 움직입니다.</span></div>
+          <div class="prob"><span class="n">03</span><b>실행 단절</b><span>원인을 찾아도 작업지시 · 알림은 사람이 다시 전달합니다.</span></div>
+          <div class="prob"><span class="n">04</span><b>상관의 한계</b><span>대시보드는 &lsquo;보여줄 뿐&rsquo;, 조치 효과는 증명하지 못합니다.</span></div>
         </div>
+        <div class="cost">
+          <h3>멈추고, 버리고, 늦어지는 비용</h3>
+          <div class="cost-i"><span class="v">1.4<span>조 달러</span></span><b>세계 500대 기업 연간 계획 외 정지 손실</b><small>Siemens (2024)</small></div>
+          <div class="cost-i"><span class="v">230<span>만 달러</span></span><b>자동차 대형 공장 정지 1시간당 손실</b><small>Siemens (2024)</small></div>
+          <div class="cost-i"><span class="v">1.5<span>억 달러</span></span><b>첨단 로직 FAB 수율 1% 개선 시 연간 순이익</b><small>Entegris (2020)</small></div>
+          <p class="tail">원인을 늦게 찾을수록 손실 기간도 길어집니다</p>
+        </div>
+      </div>
+      <p class="fnote">출처: Siemens, The True Cost of Downtime 2024 (Fortune Global 500 기준, 매출의 11%) / Entegris, A World Class Advanced Materials Company (2020.8, IR 자료 9쪽, 10nm 로직 · 월 6만 장 가정)</p>
+
+      <div class="fig" role="figure" aria-label="현장에서 반복되는 세 가지 질문">
+        <div class="fig-h"><span class="en">WHERE IT STARTED</span><b>AI Factory Agent는 현장의 질문에서 시작되었습니다</b></div>
+        <p class="note" style="margin:0 0 20px">문제가 생길 때마다 반복되는 세 가지 질문에, 지금의 도구로는 답하고 실행까지 이어갈 수 없었습니다.</p>
+        <div class="q3">
+          <article class="qq"><div class="qq-h"><small>QUESTION 01</small><b>원인을 &lsquo;모르고&rsquo;</b></div><p class="qq-q">&ldquo;불량은 늘었는데, 진짜 원인이 뭐지?&rdquo;</p><div class="qq-b"><span>설비 · 자재 · 조건이 동시에 움직임</span><div class="qq-if"><small>만약</small><p>목표만 말하면 데이터를 찾아 원인을 추적한다면?</p></div></div></article>
+          <article class="qq"><div class="qq-h"><small>QUESTION 02</small><b>효과를 &lsquo;증명 못 하고&rsquo;</b></div><p class="qq-q">&ldquo;조치는 했는데, 정말 효과가 있었나?&rdquo;</p><div class="qq-b"><span>원래 좋은 조건이었는지 구분할 기준이 없음</span><div class="qq-if"><small>만약</small><p>조치하기 전에 효과를 미리 계산한다면?</p></div></div></article>
+          <article class="qq"><div class="qq-h"><small>QUESTION 03</small><b>대응이 &lsquo;늦는다&rsquo;</b></div><p class="qq-q">&ldquo;이상 징후는 봤는데, 누가 언제 막지?&rdquo;</p><div class="qq-b"><span>알림 · 작업지시 · 보고를 사람이 다시 전달</span><div class="qq-if"><small>만약</small><p>위험을 감지하면 한도 안에서 즉시 제어한다면?</p></div></div></article>
+        </div>
+        <p class="punch2">이 세 가지 &lsquo;만약&rsquo;에 대한 답이 <span class="acc">AI Factory Agent</span>입니다</p>
       </div>
     </div>
   </section>
@@ -936,13 +1375,174 @@ button.btn-ghost{background:transparent}
   <section class="sec mist" aria-labelledby="t3b">
     <div class="wrap">
       <div class="left-head">
-        <p class="eyebrow dot">How does it work?</p>
-        <h2 class="h2" id="t3b"><span class="nw">AI Engine Factory</span>의 작동 방식</h2>
+        <p class="eyebrow dot">Solution</p>
+        <h2 class="h2" id="t3b">결정은 근거로 돕고, <span class="acc">위험은 알아서 제어합니다</span></h2>
+        <p class="lead">목표를 말하면 원인과 조치 효과를 근거로 제시하고, 사전 합의한 한도 안의 위험은 즉시 제어합니다.</p>
       </div>
+      <div class="two wide-l">
+        <div>
+          <p class="eyebrow ko" style="margin-bottom:12px">현장의 요청 예시</p>
+          <div class="req">
+            <q>3라인 불량률을 이번 주 2% 이하로 낮춰줘</q>
+            <q>다음 주 A고객 납기 지연 위험을 점검하고, 필요하면 대체 조달안까지 준비해줘</q>
+            <q>설비 이상 징후가 보이면 허용 범위 안에서 먼저 조치하고 결과를 알려줘</q>
+          </div>
+          <div class="cap4">
+            <div><b>의사결정 지원</b><span>원인 · 조치 효과 · 리스크를 근거로 비교</span></div>
+            <div><b>리스크 상시 감시</b><span>품질 · 설비 · 납기 위험 징후를 상시 감지</span></div>
+            <div><b>한도 내 자율 제어</b><span>한도 안의 위험은 즉시 제어하고 보고</span></div>
+            <div><b>고위험 사람 승인</b><span>정지 · 발주 · 통보 · 계획 변경은 승인 필수</span></div>
+          </div>
+        </div>
+        <figure class="shot phone"><img src="../assets/img/6c0df0eff41e.jpg" alt="AI Factory Agent 대화 화면 예시: 3라인 불량률 목표에 대해 원인 후보 Top 3와 권고 조치를 제시" width="1000" height="1300" loading="lazy"><figcaption>화면은 서비스 컨셉 예시이며, 수치는 가정 데이터입니다</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3c">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">How does it work?</p>
+        <h2 class="h2" id="t3c">AI Factory Agent는 <span class="acc">공장 문제의 내비게이션입니다</span></h2>
+        <p class="lead">흩어진 공장 데이터를 인과추론 에이전트로 연결해, 원인 경로와 조치 시나리오를 안내하고 위험은 즉시 제어합니다.</p>
+      </div>
+      <div class="fig" style="margin-top:0" role="figure" aria-label="흩어진 공장 데이터에서 인과추론 에이전트를 거쳐 원인 경로와 조치 시나리오로">
+        <div class="fig-h"><span class="en">FACTORY NAVIGATION</span><b>흩어진 데이터 → 인과추론 에이전트 → 원인 경로 · 조치 시나리오</b></div>
+        <div class="nav3">
+          <div class="n-in">
+            <div><b>MES · QMS</b><span>생산 · 품질 검사 이력</span></div>
+            <div><b>SCADA · IoT</b><span>설비 센서 · 진동 · 온도</span></div>
+            <div><b>ERP · WMS</b><span>수주 · 자재 · 재고</span></div>
+            <div><b>공급망 데이터</b><span>공급업체 납기 · 단가</span></div>
+            <div><b>현장 문서</b><span>작업표준 · 품질 · 정비 보고서</span></div>
+          </div>
+          <span class="arw" aria-hidden="true"></span>
+          <div class="n-ag"><small>CAUSAL AGENT</small><b>인과추론 에이전트</b><span>1 목표 해석 · 계획</span><span>2 원인 추론</span><span>3 시나리오 비교</span><span>4 제어 · 승인</span></div>
+          <span class="arw" aria-hidden="true"></span>
+          <div class="n-out">
+            <figure><b>원인 경로 추적</b><img src="../assets/img/c3a85dd71841.jpg" alt="원인 경로 추적 예시: 사출기 3호기, 금형 온도 편차, 치수 불량 증가, 3라인 불량률 상승, 권고 조치 금형 온도 조정" width="1500" height="600" loading="lazy"></figure>
+            <figure><b>조치 시나리오 비교</b><img src="../assets/img/cd4071f51244.jpg" alt="조치 시나리오 비교 예시: 금형 온도 조정, 원자재 Lot 교체, 예지정비 실시의 예상 효과·비용·리스크·소요 비교" width="1500" height="600" loading="lazy"></figure>
+          </div>
+        </div>
+        <p class="punch2">&lsquo;경험에 기댄 추정&rsquo;이 <span class="acc">&lsquo;데이터로 검증한 결정&rsquo;</span>으로 바뀝니다. 한도 안의 위험은 AI가 즉시 제어하고, 중요한 결정은 사람이 내립니다</p>
+        <p class="fnote">화면과 수치는 가정 데이터 기반 예시입니다.</p>
+      </div>
+
+      <div class="fig" role="figure" aria-label="서비스 흐름 7단계">
+        <div class="fig-h"><span class="en">SERVICE FLOW</span><b>목표를 말하면, 진단부터 제어 · 추적까지 이어집니다</b></div>
+        <ol class="f7">
+          <li><b>목표 설정</b><span>KPI 목표 · 위험 한도 입력</span></li>
+          <li><b>상황 진단</b><span>생산 · 품질 · 설비 데이터로 이상 패턴과 위험 징후 감지</span></li>
+          <li><b>원인 탐색</b><span>온톨로지 · 인과그래프 · 과거 사례로 원인 후보 랭킹</span></li>
+          <li><b>시나리오 제안</b><span>조치별 예상 효과 · 비용 · 리스크 · 소요시간 비교</span></li>
+          <li class="on"><b>권한 판정</b><span>한도 안은 자동 실행, 정지 · 발주 · 통보 · 계획 변경은 승인</span></li>
+          <li><b>제어 · 추적</b><span>MES · ERP · 협업 도구에 작업 생성, 제어 결과와 KPI 추적</span></li>
+          <li class="end"><b>학습 루프</b><span>조치 결과를 기록해 다음 추론 · 추천 정확도 개선</span></li>
+        </ol>
+        <div class="f7-note"><span><b>순환</b> 조치 결과가 다시 원인 탐색의 근거가 됩니다 · 쓸수록 정확해집니다</span><span><b>예시 목표</b> &ldquo;2라인 불량률 3.5% → 2.5%&rdquo;</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t3d">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Risk Control</p>
+        <h2 class="h2" id="t3d">위험은 감지 즉시, <span class="acc">정해진 한도 안에서 알아서 제어합니다</span></h2>
+        <p class="lead">위험도에 따라 에이전트의 권한이 달라집니다. 낮은 위험은 즉시 제어하고, 높은 위험은 근거와 함께 승인을 요청합니다.</p>
+      </div>
+      <ol class="rsteps">
+        <li><b><span>1</span>위험 감지</b><small>품질 · 설비 · 납기 데이터에서 위험 징후를 상시 감지</small></li>
+        <li><b><span>2</span>영향 추정</b><small>인과그래프로 불량 · 정지 · 납기 영향 크기 추정</small></li>
+        <li><b><span>3</span>권한 판정</b><small>위험 등급과 사전 한도로 자동 실행 여부 결정</small></li>
+        <li><b><span>4</span>제어 실행</b><small>한도 안은 즉시 실행, 한도 밖은 승인 요청</small></li>
+        <li><b><span>5</span>검증 · 복구</b><small>효과 추적, 이상 시 롤백하고 감사 로그 기록</small></li>
+      </ol>
+      <div class="risk">
+        <article class="rk low"><div class="rk-h"><small>LOW RISK</small><b>낮은 위험 · 자동 실행 · 사후 보고</b></div><dl><dt>실행 방식</dt><dd>에이전트가 즉시 실행하고 결과를 담당자에게 보고</dd><dt>예시 조치</dt><dd>검사 샘플링 강화 · 의심 Lot 보류 표시 · 담당자 알림 · 점검 체크리스트 발행</dd></dl></article>
+        <article class="rk mid"><div class="rk-h"><small>MEDIUM RISK</small><b>중간 위험 · 한도 내 자동 실행 · 즉시 통보</b></div><dl><dt>실행 방식</dt><dd>합의한 한도(설비 · 수량 · 시간) 안에서 실행하고, 담당자에게 즉시 통보 · 취소 가능</dd><dt>예시 조치</dt><dd>허용 범위 안의 공정 조건 보정 · 정비 작업지시 생성 · 계획 범위 내 작업 순서 조정</dd></dl></article>
+        <article class="rk high"><div class="rk-h"><small>HIGH RISK</small><b>높은 위험 · 사람 승인 후 실행</b></div><dl><dt>실행 방식</dt><dd>근거 · 예상 효과 · 리스크를 정리해 승인을 요청하고, 승인 후 실행</dd><dt>예시 조치</dt><dd>설비 정지 · 구매 발주 · 고객 통보 · 생산계획 변경</dd></dl></article>
+      </div>
+      <p class="punch2"><span class="acc">한도는 고객과 함께 정합니다.</span> 설비 · 수량 · 시간 · 예산별 자동 실행 범위를 도입 시 합의하고, 모든 제어는 감사 로그로 남깁니다</p>
+      <p class="fnote">위험 등급 · 한도 · 예시 조치는 고객사 공정과 권한 체계에 맞춰 도입 시 정의합니다 (서비스 컨셉 예시).</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3e">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Same question, different answer</p>
+        <h2 class="h2" id="t3e">같은 질문, 다른 답: <span class="acc">원인부터 제어까지 근거로 답합니다</span></h2>
+        <p class="lead">기존 시스템은 그대로 두고, 그 위에서 원인 분석부터 한도 내 제어까지 이어갑니다. 아래는 사출 공정 예시입니다.</p>
+      </div>
+      <div class="cmp-wrap"><table class="cmp q">
+        <thead><tr><th scope="col">현장의 질문</th><th scope="col">지금 방식</th><th scope="col" class="us">AI Factory Agent</th></tr></thead>
+        <tbody>
+          <tr><td>&ldquo;오늘 3라인 불량이 왜 늘었지?&rdquo;</td><td>&ldquo;시스템마다 데이터를 뽑아보겠습니다&rdquo;</td><td class="us"><b>데이터 연결</b><small>MES · 설비 센서 · 원자재 Lot · 작업 로그를 자동 조회</small></td></tr>
+          <tr><td>&ldquo;그 설비 지난번 정비 이력은?&rdquo;</td><td>&ldquo;보고서를 찾아보겠습니다&rdquo;</td><td class="us"><b>원인 추론</b><small>사출기 3호기 → 금형 온도 편차 → 치수 불량 → 불량률 상승</small></td></tr>
+          <tr><td>&ldquo;금형 온도를 바꾸면 좋아질까?&rdquo;</td><td>&ldquo;해보기 전엔 알 수 없습니다&rdquo;</td><td class="us"><b>조치 시나리오</b><small>금형 온도 조정 시 불량률 −0.8%p 예상 (예시)</small></td></tr>
+          <tr><td>&ldquo;그럼 누가 조치하지?&rdquo;</td><td>&ldquo;담당자에게 따로 전달하겠습니다&rdquo;</td><td class="us"><b>제어 · 승인</b><small>허용 범위 안의 금형 온도 보정은 자동 실행, 범위를 넘으면 승인 요청</small></td></tr>
+        </tbody>
+      </table></div>
+      <div class="two" style="margin-top:14px">
+        <div class="kv"><b>지금 방식</b><span>데이터는 흩어져 있고, 판단과 실행은 여전히 사람의 몫입니다.</span></div>
+        <div class="kv" style="background:var(--teal-soft)"><b>바로 쓰는 결과</b><span>원인 경로 · 근거 · 유사 사례 / 제어 기록 · 승인 요청 · 점검 항목 &mdash; &ldquo;보정은 마쳤고, 추가 조치는 승인을 요청드립니다&rdquo;</span></div>
+      </div>
+      <p class="fnote">구축: 사내 서버(온프레미스) 또는 클라우드 · 기존 시스템 교체 없이 연동 | 화면과 수치는 가정 데이터 기반 예시</p>
+
+      <div class="fig" role="figure" aria-label="일반 제조 AI 챗봇·대시보드와 AI Factory Agent 비교">
+        <div class="fig-h"><span class="en">DIFFERENTIATION</span><b>AI Factory Agent는 원인과 조치, 제어까지 답합니다</b></div>
+        <p class="note" style="margin:0 0 18px">일반 제조 AI 챗봇과 대시보드는 &lsquo;무엇이 비정상인가&rsquo;에서 멈춥니다. AI Factory Agent는 &lsquo;무엇을 하면 결과가 바뀌는가&rsquo;에 답합니다.</p>
+        <div class="cmp-wrap"><table class="cmp">
+          <thead><tr><th scope="col">구분</th><th scope="col">일반 제조 AI 챗봇 · 대시보드</th><th scope="col" class="us">AI Factory Agent</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">답의 범위</th><td><b>조회 · 경보에서 멈춤</b><small>데이터를 보여주고 이상을 알려줄 뿐, 원인 판단과 다음 행동은 사람이 다시 정리합니다.</small></td><td class="us"><b>원인과 조치 &ldquo;제시&rdquo;</b><small>원인 후보 Top 3와 근거, 과거 유사 사례를 제시하고 조치별 예상 효과 · 비용 · 리스크를 비교합니다.</small></td></tr>
+            <tr><th scope="row">근거</th><td><b>상관관계의 한계</b><small>&lsquo;함께 움직인 것&rsquo;만 보고 답하므로 &ldquo;데이터가 그렇다&rdquo; 외에 근거 설명이 어렵습니다.</small></td><td class="us"><b>인과 효과 &ldquo;추정&rdquo;</b><small>개입했을 때의 기대 효과를 추정하고(예: 사출 온도 5도 ↓ → 불량률 약 0.8%p ↓), 어떤 인과 경로로 결론에 도달했는지 설명합니다.</small></td></tr>
+            <tr><th scope="row">실행</th><td><b>실행 단절</b><small>위험을 봐도 알림 · 작업지시는 별도 수작업이고, 조치 후 효과를 다시 확인하지 않습니다.</small></td><td class="us"><b>한도 내 &ldquo;자율 제어 · 추적&rdquo;</b><small>위험 감지 시 한도 안에서 즉시 제어하고 고위험은 승인 후 실행하며, 조치 후 KPI를 추적하고 결과를 학습합니다.</small></td></tr>
+          </tbody>
+        </table></div>
+        <p class="fnote">&lsquo;사출 온도&rsquo; 예시는 서비스 컨셉 설명용 가정 수치입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t3f">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Use Case</p>
+        <h2 class="h2" id="t3f">제조 업무 여섯 영역에서 <span class="acc">결정을 돕고 위험을 제어합니다</span></h2>
+        <p class="lead">같은 에이전트가 품질 · 설비 · 생산 · 공급망 · R&amp;D · 이상 대응의 목표와 위험을 함께 다룹니다.</p>
+      </div>
+      <div class="uc">
+        <article class="ucc"><span class="mk">01</span><h3>품질 관리</h3><q>&ldquo;이번 주 불량률 2% 이하로&rdquo;</q><p>불량 유형 · 공정 · 설비 · 원자재 Lot 교차 분석</p><p class="out"><small>산출물</small>원인 가설 · 의심 Lot 보류 · 담당자 알림</p></article>
+        <article class="ucc"><span class="mk">02</span><h3>설비 운영</h3><q>&ldquo;라인 정지 최소화&rdquo;</q><p>진동 · 온도 · 사이클타임 이상 감지, 예지정비 판단</p><p class="out"><small>산출물</small>정비 우선순위 · 부품 재고 확인 · 작업지시</p></article>
+        <article class="ucc"><span class="mk">03</span><h3>생산 계획</h3><q>&ldquo;A고객 납기 지연 방지&rdquo;</q><p>수주 · 재고 · 가동 · 자재 입고 · 물류로 지연 위험 산정</p><p class="out"><small>산출물</small>대체 생산계획 · 조달 옵션 · 고객 안내 초안</p></article>
+        <article class="ucc"><span class="mk">04</span><h3>공급망</h3><q>&ldquo;핵심 자재 부족 리스크 해결&rdquo;</q><p>공급업체 납기 · 재고 · 대체 소재 · 단가 시나리오 비교</p><p class="out"><small>산출물</small>조달 시나리오 · 승인 요청 · 구매 담당 연결</p></article>
+        <article class="ucc"><span class="mk">05</span><h3>R&amp;D · 공정개발</h3><q>&ldquo;수율 5% 개선 조건 찾기&rdquo;</q><p>실험 이력 · 공정변수 · 품질결과로 유망 조건 탐색</p><p class="out"><small>산출물</small>실험 후보 · 예상 효과 · 다음 실험 계획</p></article>
+        <article class="ucc"><span class="mk">06</span><h3>이상 대응</h3><q>&ldquo;지금 라인 이상 원인 찾아줘&rdquo;</q><p>실시간 설비 · 품질 · 작업 로그를 연결해 원인 후보 제시</p><p class="out"><small>산출물</small>한도 내 즉시 조치 · 체크리스트 · 에스컬레이션</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3g">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Agent Core</p>
+        <h2 class="h2" id="t3g">네 가지 핵심 기술이 <span class="acc">설명 가능한 추천을 만듭니다</span></h2>
+        <p class="lead">AI의 답이 &lsquo;데이터가 그렇다&rsquo;가 아니라, 어떤 근거와 인과 경로로 결론에 도달했는지 설명합니다. 서비스 흐름의 원인 탐색과 시나리오 제안은 이 Agent Core가 수행합니다.</p>
+      </div>
+      <div class="tech4">
+        <article class="tc"><span class="mk">01</span><h3>제조 온톨로지</h3><p>설비 · 공정 · 작업자 · 자재 Lot · 제품 · 불량 · 고객 · 공급업체 · 주문을 하나의 관계 모델로 연결합니다.</p><p class="eff">흩어진 데이터를 질문 하나로 조회 · 교차 분석</p><span class="ipb">특허 출원</span></article>
+        <article class="tc"><span class="mk">02</span><h3>인과그래프</h3><p>온도 · 압력 · 사이클타임 · 원자재 특성이 품질 · 수율 · 불량률에 미치는 경로를 구조화합니다.</p><p class="eff">원인 후보를 경로와 함께 설명</p></article>
+        <article class="tc"><span class="mk">03</span><h3>Causal AI</h3><p>상관관계가 아닌 개입 시 기대 효과를 추정합니다 (예: 사출 온도 5도 ↓ → 불량률 약 0.8%p ↓ 가능성, 가정 수치).</p><p class="eff">효과가 큰 조치부터 실행하고 낭비를 줄임</p></article>
+        <article class="tc"><span class="mk">04</span><h3>GraphRAG · 문서 구조화</h3><p>동일 Lot · 동일 설비 · 동일 불량 유형의 과거 사례와 보고서를 검색해 근거로 제시합니다.</p><p class="eff">과거 대응과 결과를 재사용, 노하우를 조직 자산으로</p><span class="ipb">특허 출원</span></article>
+      </div>
+
+      <h3 class="h3" style="margin:clamp(44px,5vw,60px) 0 20px">인과 분석 엔진의 작동 방식</h3>
       <div class="how">
         <div>
           <ol class="olist">
-            <li><p>AI Engine Factory는 MES, ERP, QMS, SCADA, 설비 로그, 센서 데이터, 작업지시, 검사 성적서를 설비·공정·제품·Lot·자재·작업자·불량·검사값·환경 조건으로 연결된 하나의 온톨로지로 통합합니다.</p></li>
+            <li><p>Agent Core는 MES, ERP, QMS, SCADA, 설비 로그, 센서 데이터, 작업지시, 검사 성적서를 설비·금형·공정·제품·Lot·자재·작업자·불량·검사값·환경 조건·고객·공급업체·주문으로 연결된 하나의 온톨로지로 통합합니다.</p></li>
             <li><p>이를 통해 특정 불량이나 수율 저하가 어떤 설비, 공정, 자재, 작업 조건과 연결되어 있는지 추적합니다.</p></li>
             <li><p>단순 상관관계가 아니라 인과 경로를 분석해, 불량률·수율·사이클타임 등 목표 KPI에 영향을 주는 핵심 요인을 우선 제시합니다.</p></li>
             <li><p>&ldquo;온도를 낮추면 불량률이 얼마나 줄어들까?&rdquo;처럼 조치 효과를 정량적으로 추정하고, 설비·교대조·제품군 등 조건별 효과도 분석합니다.</p></li>
@@ -956,7 +1556,7 @@ button.btn-ghost{background:transparent}
           <div class="vflow">
             <div class="in"><b>공장 데이터</b><div class="chips"><span class="chip">MES</span><span class="chip">ERP</span><span class="chip">QMS</span><span class="chip">SCADA</span><span class="chip">설비 로그</span><span class="chip">센서 데이터</span><span class="chip">작업지시</span><span class="chip">검사 성적서</span></div></div>
             <div class="vdn"><i></i></div>
-            <div class="vstep"><div class="s"><b>1. 데이터 온톨로지 연결</b><small>10개 기본 객체로 통합</small></div><div class="d">설비·공정·자재·조건<br>불량·수율 원인 추적</div></div>
+            <div class="vstep"><div class="s"><b>1. 데이터 온톨로지 연결</b><small>13개 기본 객체로 통합</small></div><div class="d">설비·공정·자재·조건<br>불량·수율 원인 추적</div></div>
             <div class="vdn"><i></i></div>
             <div class="vstep"><div class="s"><b>2. 원인 경로 분석</b><small>상관이 아닌 인과 경로</small></div><div class="d">변수 경로 그래프화<br>KPI 영향 요인 우선순위</div></div>
             <div class="vdn"><i></i></div>
@@ -971,7 +1571,7 @@ button.btn-ghost{background:transparent}
         </div>
       </div>
 
-      <div class="fig" role="figure" aria-label="공장 온톨로지 기본 객체">
+      <div class="fig" role="figure" aria-label="공장 온톨로지 기본 객체 13개">
         <div class="fig-h"><span class="en">FACTORY ONTOLOGY</span><b>공장 온톨로지 기본 객체</b></div>
         <div class="objs">
           <div class="obj"><b>Machine</b><span>설비·장치·모듈</span></div>
@@ -984,6 +1584,9 @@ button.btn-ghost{background:transparent}
           <div class="obj"><b>Measurement</b><span>검사값·센서 측정값</span></div>
           <div class="obj"><b>Material</b><span>원자재·부자재·소모품</span></div>
           <div class="obj"><b>Environment</b><span>온도·습도·먼지 등</span></div>
+          <div class="obj"><b>Customer</b><span>고객</span></div>
+          <div class="obj"><b>Supplier</b><span>공급업체</span></div>
+          <div class="obj"><b>Order</b><span>주문</span></div>
         </div>
         <div class="adn" aria-hidden="true"><i></i></div><div class="obj-out"><b>불량·수율 저하 추적</b><small>어떤 설비·공정·자재·작업 조건과 연결되는가</small></div>
       </div>
@@ -998,47 +1601,8 @@ button.btn-ghost{background:transparent}
         </div>
         <p class="cpath-note">불량률·수율·사이클타임 등 목표 KPI에 영향이 큰 요인을 우선 제시</p>
       </div>
-    </div>
-  </section>
 
-  <section class="sec" aria-labelledby="t3c">
-    <div class="wrap">
-      <div class="left-head">
-        <p class="eyebrow dot">Structure</p>
-        <h2 class="h2" id="t3c"><span class="nw">AI Engine Factory</span>의 4개 층</h2>
-        <p class="lead">AI Engine Factory는 4개 층으로 구성됩니다. 공장의 데이터를 읽어 들이는 층에서 시작해, 제조 현장의 의사결정을 돕는 애플리케이션까지 하나의 흐름으로 이어집니다.</p>
-      </div>
-      <div class="lyr" role="figure" aria-label="AI Engine Factory 4계층 구조">
-        <div class="ly l4c"><div class="ly-h"><small>LAYER 4</small><b class="kr">제조 의사결정 애플리케이션</b><em>현장의 판단으로 연결합니다</em><div class="chips"><span class="chip">불량·수율 원인 분석</span><span class="chip">최적 조건·재발 방지 대응</span><span class="chip">공급 리스크 조기 감지</span><span class="chip">재고·생산·납기 최적화</span></div></div>
-          <div class="ly-d">분석 결과를 두 영역의 의사결정에 제공합니다.<ul><li>공정·품질·수율: 불량·수율 원인 분석, 최적 조건·재발 방지 대응</li><li>자재·공급망·재고: 공급 리스크 조기 감지, 재고·생산·납기 최적화</li></ul></div></div>
-        <div class="up" aria-hidden="true"><i></i></div>
-        <div class="ly l3c"><div class="ly-h"><small>LAYER 3</small><b>AI Engine Factory Reasoning Platform</b><em>원인을 찾고 최적안을 도출합니다</em><div class="chips"><span class="chip">원인·영향 분석</span><span class="chip">조치별 효과 예측</span><span class="chip">비용·납기·품질 제약 최적화</span><span class="chip">결과 모니터링·효과 검증</span><span class="chip">근거 추적·감사 로그</span></div></div>
-          <div class="ly-d"><ul><li>공정 조건, 자재 Lot, 공급 요인이 KPI에 미치는 원인과 영향을 분석합니다.</li><li>조치별 효과를 미리 예측합니다.</li><li>비용·납기·품질 제약을 반영해 최적안을 도출합니다.</li><li>현장 조치 후에는 결과를 모니터링하고 개선 효과를 검증합니다.</li><li>이 모든 과정은 근거 추적·감사 로그로 기록합니다.</li></ul></div></div>
-        <div class="up" aria-hidden="true"><i></i></div>
-        <div class="ly l2c"><div class="ly-h"><small>LAYER 2</small><b>Ontology &amp; Evidence Layer</b><em>의미를 정의하고 근거를 남깁니다</em><div class="chips"><span class="chip en">Domain Ontology</span><span class="chip en">Enterprise Ontology</span><span class="chip en">Entity Resolution</span><span class="chip en">Observation</span><span class="chip en">M-AST</span><span class="chip en">Provenance</span></div></div>
-          <div class="ly-d"><ul><li>Domain Ontology와 Enterprise Ontology로 제품·공정·설비·자재 같은 업무 객체와 속성, 관계를 정의합니다.</li><li>Entity Resolution으로 시스템마다 다르게 기록된 같은 대상을 하나로 연결합니다.</li><li>Observation으로 관측된 사실을 기록합니다.</li><li>M-AST로 문서 구조를 정리합니다.</li><li>Provenance로 모든 정보의 출처를 관리합니다.</li></ul></div></div>
-        <div class="up" aria-hidden="true"><i></i></div>
-        <div class="ly l1c"><div class="ly-h"><small>LAYER 1</small><b>Factory Data Adapters</b><em>공장 데이터를 읽어 들입니다</em><div class="chips"><span class="chip">MES</span><span class="chip">ERP</span><span class="chip">QMS</span><span class="chip">SCADA</span><span class="chip">설비</span><span class="chip">자재</span><span class="chip">공급망</span></div></div>
-          <div class="ly-d">MES, ERP, QMS, SCADA, 설비, 자재, 공급망 데이터를 받아들여 분석할 수 있는 형태로 통합합니다.</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec mist" aria-labelledby="t3d">
-    <div class="wrap">
-      <div class="left-head"><p class="eyebrow dot">Core Value</p><h2 class="h2" id="t3d"><span class="nw">AI Engine Factory</span>의 핵심 가치</h2></div>
-      <div class="cv">
-        <article class="cvc"><span class="en">CONNECT</span><h3>흩어진 공장 데이터를 하나의 의미 체계로 연결</h3><p>MES, ERP, QMS, SCADA, 설비, 자재, 공급망 데이터를 하나로 연결합니다. 시스템마다 다른 형식과 용어로 관리되던 데이터를 온톨로지의 업무 객체와 속성, 관계를 기준으로 통합합니다. 그리고 각 데이터가 무엇을 의미하는지, 서로 어떻게 연결되는지를 정의합니다.</p></article>
-        <article class="cvc"><span class="en">UNDERSTAND</span><h3>공정과 결과 사이의 관계를 이해</h3><p>AI Engine Factory는 데이터의 표면적인 값만 확인하지 않습니다. 시스템마다 다르게 기록된 같은 대상을 하나로 묶고, 관측된 사실을 함께 읽습니다. 이를 바탕으로 공정 조건, 자재 Lot, 공급 요인과 KPI 사이의 관계를 분석해, 불량이나 수율 저하가 어떤 맥락에서 발생했는지 파악합니다.</p></article>
-        <article class="cvc"><span class="en">EXPLAIN</span><h3>분석 결과의 근거와 도출 과정을 확인</h3><p>AI가 제시한 결과를 그대로 받아들일 필요가 없습니다. 분석에 사용된 데이터와 변수, 관계와 계산식, 분석 과정을 출처와 함께 확인할 수 있습니다.</p></article>
-        <article class="cvc"><span class="en">REASON</span><h3>원인과 영향을 따라 실행 가능한 최적안을 도출</h3><p>AI Engine Factory는 원인·영향 분석과 조치별 효과 예측을 조합하고, 비용·납기·품질 제약을 반영해 최적안을 도출합니다. 단순히 &ldquo;무슨 일이 있었는가&rdquo;를 설명하는 데서 멈추지 않고, 현장 조치 후 결과를 모니터링하고 개선 효과를 검증하는 데까지 연결합니다. 그 결과는 불량·수율 원인 분석, 최적 조건·재발 방지 대응, 공급 리스크 조기 감지, 재고·생산·납기 최적화 같은 제조 의사결정으로 이어집니다.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="t3e">
-    <div class="wrap">
-      <div class="left-head"><p class="eyebrow dot">Key Features</p><h2 class="h2" id="t3e">주요 기능</h2></div>
+      <h3 class="h3" style="margin:clamp(44px,5vw,60px) 0 20px">주요 기능</h3>
       <div class="kf">
         <article class="kfc"><span class="mk">01</span><h3>공정 온톨로지</h3><p>제품–공정–설비–자재–Lot–작업자–품질–유지보수 데이터를 업무 구조로 연결합니다. 공장·라인·제품군이 달라져도 공통 개념을 재사용하고, 현장 특성은 하위 온톨로지로 확장할 수 있습니다</p></article>
         <article class="kfc"><span class="mk">02</span><h3>Root Cause 분석</h3><p>불량, 수율 저하, 사이클타임 증가, 설비 다운타임 등의 원인 경로를 자동 탐색합니다. 여러 요인이 얽힌 복합 문제에서도 결과에 영향을 준 주요 경로를 우선적으로 보여줍니다.</p></article>
@@ -1050,38 +1614,218 @@ button.btn-ghost{background:transparent}
     </div>
   </section>
 
-  <section class="sec mist" aria-labelledby="t3f">
-    <div class="wrap exp">
-      <div>
-        <div class="left-head" style="margin-bottom:24px"><p class="eyebrow dot">Expectation</p><h2 class="h2" id="t3f">기대 효과</h2></div>
-        <ul class="elist">
-          <li>불량 원인 파악과 대응에 걸리는 시간을 줄입니다.</li>
-          <li>경험 의존형 대응을 데이터·근거 기반 의사결정으로 전환합니다.</li>
-          <li>불필요한 공정 변경과 반복 실험을 줄입니다.</li>
-          <li>수율, 품질, 설비 가동률, 생산 안정성 개선에 집중할 수 있습니다.</li>
-          <li>현장·품질·생산·설비 조직이 같은 근거 위에서 빠르게 협업합니다.</li>
-          <li>현장의 대응 경험을 조직의 의사결정 지식으로 축적합니다.</li>
-        </ul>
+  <section class="sec mist" aria-labelledby="t3h">
+    <div class="wrap">
+      <div class="left-head"><p class="eyebrow dot">Core Value</p><h2 class="h2" id="t3h"><span class="nw">AI Factory Agent</span>의 핵심 가치</h2></div>
+      <div class="cv">
+        <article class="cvc"><span class="en">CONNECT</span><h3>흩어진 공장 데이터를 하나의 의미 체계로 연결</h3><p>MES, ERP, QMS, SCADA, 설비, 자재, 공급망 데이터를 하나로 연결합니다. 시스템마다 다른 형식과 용어로 관리되던 데이터를 온톨로지의 업무 객체와 속성, 관계를 기준으로 통합합니다. 그리고 각 데이터가 무엇을 의미하는지, 서로 어떻게 연결되는지를 정의합니다.</p></article>
+        <article class="cvc"><span class="en">UNDERSTAND</span><h3>공정과 결과 사이의 관계를 이해</h3><p>AI Factory Agent는 데이터의 표면적인 값만 확인하지 않습니다. 시스템마다 다르게 기록된 같은 대상을 하나로 묶고, 관측된 사실을 함께 읽습니다. 이를 바탕으로 공정 조건, 자재 Lot, 공급 요인과 KPI 사이의 관계를 분석해, 불량이나 수율 저하가 어떤 맥락에서 발생했는지 파악합니다.</p></article>
+        <article class="cvc"><span class="en">EXPLAIN</span><h3>분석 결과의 근거와 도출 과정을 확인</h3><p>AI가 제시한 결과를 그대로 받아들일 필요가 없습니다. 분석에 사용된 데이터와 변수, 관계와 계산식, 분석 과정을 출처와 함께 확인할 수 있습니다.</p></article>
+        <article class="cvc"><span class="en">REASON</span><h3>원인과 영향을 따라 실행 가능한 최적안을 도출</h3><p>AI Factory Agent는 원인·영향 분석과 조치별 효과 예측을 조합하고, 비용·납기·품질 제약을 반영해 최적안을 도출합니다. 단순히 &ldquo;무슨 일이 있었는가&rdquo;를 설명하는 데서 멈추지 않고, 현장 조치 후 결과를 모니터링하고 개선 효과를 검증하는 데까지 연결합니다. 그 결과는 불량·수율 원인 분석, 최적 조건·재발 방지 대응, 공급 리스크 조기 감지, 재고·생산·납기 최적화 같은 제조 의사결정으로 이어집니다.</p></article>
       </div>
-      <div class="screens" data-screens>
-        <div class="stabs" role="tablist" aria-label="화면 예시">
-          <button class="stab" type="button" role="tab" aria-selected="true" data-src="../assets/img/a437bcd44808.jpg" data-cap="현황 대시보드 · 이상 탐지">현황 대시보드</button>
-          <button class="stab" type="button" role="tab" aria-selected="false" data-src="../assets/img/97f217d59e4e.jpg" data-cap="원인 분석">원인 분석</button>
-          <button class="stab" type="button" role="tab" aria-selected="false" data-src="../assets/img/429742385651.jpg" data-cap="What-if 시뮬레이션 · 조치 추천">What-if 시뮬레이션</button>
-          <button class="stab" type="button" role="tab" aria-selected="false" data-src="../assets/img/2b890044920e.jpg" data-cap="실행 이력 · 보고·협업">실행 이력</button>
+      <div class="fig" role="figure" aria-label="Agent Core 위에 업무별 Agent를 차례로 얹는 라인업">
+        <div class="fig-h"><span class="en">AGENT LINEUP</span><b>하나의 엔진으로 에이전트 라인업을 넓혀 갑니다</b></div>
+        <div class="ag4">
+          <div><small>시작 단계</small><b>품질 이상 원인 분석 Agent</b><span>반복 불량 · 수율 저하 원인 분석, 읽기 전용</span></div>
+          <div><small>순차 확장</small><b>설비 운영 Agent</b><span>이상 징후 감지 · 예지정비 · 정비 작업지시</span></div>
+          <div><small>순차 확장</small><b>생산 · 납기 Agent</b><span>납기 지연 위험 · 대체 생산계획 · 고객 안내 초안</span></div>
+          <div><small>순차 확장</small><b>공급망 · 자율 제어 Agent</b><span>조달 시나리오 · 한도 내 상시 리스크 제어</span></div>
         </div>
-        <div class="sframe"><div class="bar"><span>AI Engine Factory Workspace</span></div><img src="../assets/img/a437bcd44808.jpg" alt="AI Engine Factory 화면 예시: 현황 대시보드 · 이상 탐지" width="1200" height="861"></div>
+        <div class="ag-base"><span>AGENT CORE</span>제조 온톨로지 · 인과그래프 · GraphRAG · Causal AI</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3i">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Architecture</p>
+        <h2 class="h2" id="t3i">공장의 기존 시스템 위에서, <span class="acc">목표부터 제어까지 하나로 연결합니다</span></h2>
+        <p class="lead">에이전트 · 지식 · 데이터 · 거버넌스가 계층으로 나뉘어, 공장의 기존 시스템 위에 얹힙니다.</p>
+      </div>
+      <div class="lyr" role="figure" aria-label="AI Factory Agent 계층 구조">
+        <div class="ly l4c"><div class="ly-h"><small>LAYER 4</small><b class="kr">AI Factory Agent 화면 · 제조 의사결정 애플리케이션</b><em>현장의 판단으로 연결합니다</em><div class="chips"><span class="chip">대화형 질의</span><span class="chip">리스크 대시보드</span><span class="chip">승인 요청함</span><span class="chip">불량·수율 원인 분석</span><span class="chip">최적 조건·재발 방지 대응</span><span class="chip">공급 리스크 조기 감지</span><span class="chip">재고·생산·납기 최적화</span></div></div>
+          <div class="ly-d">분석 결과를 두 영역의 의사결정에 제공합니다.<ul><li>공정·품질·수율: 불량·수율 원인 분석, 최적 조건·재발 방지 대응</li><li>자재·공급망·재고: 공급 리스크 조기 감지, 재고·생산·납기 최적화</li></ul></div></div>
+        <div class="up" aria-hidden="true"><i></i></div>
+        <div class="ly l-ag"><div class="ly-h"><small>AGENT</small><b class="kr">에이전트 오케스트레이션</b><em>목표에서 제어까지 이어갑니다</em><div class="chips"><span class="chip">목표 해석</span><span class="chip">위험 감지</span><span class="chip">영향 추정</span><span class="chip">권한 판정</span><span class="chip">제어</span><span class="chip">추적</span></div></div>
+          <div class="ly-d">목표를 해석하고 위험을 감지해 영향을 추정한 뒤, 권한을 판정해 한도 안의 조치는 제어하고 그 밖의 조치는 승인을 받아 실행 · 추적합니다.</div></div>
+        <div class="up" aria-hidden="true"><i></i></div>
+        <div class="ly l3c"><div class="ly-h"><small>LAYER 3 · AGENT CORE</small><b>Agent Core Reasoning &mdash; Factory</b><em>원인을 찾고 최적안을 도출합니다</em><div class="chips"><span class="chip">원인·영향 분석</span><span class="chip">조치별 효과 예측</span><span class="chip">비용·납기·품질 제약 최적화</span><span class="chip">결과 모니터링·효과 검증</span><span class="chip">근거 추적·감사 로그</span></div></div>
+          <div class="ly-d"><ul><li>공정 조건, 자재 Lot, 공급 요인이 KPI에 미치는 원인과 영향을 분석합니다.</li><li>조치별 효과를 미리 예측합니다.</li><li>비용·납기·품질 제약을 반영해 최적안을 도출합니다.</li><li>현장 조치 후에는 결과를 모니터링하고 개선 효과를 검증합니다.</li><li>이 모든 과정은 근거 추적·감사 로그로 기록합니다.</li></ul></div></div>
+        <div class="up" aria-hidden="true"><i></i></div>
+        <div class="ly l2c"><div class="ly-h"><small>LAYER 2 · AGENT CORE</small><b>Ontology &amp; Evidence Layer</b><em>의미를 정의하고 근거를 남깁니다</em><div class="chips"><span class="chip en">Domain Ontology</span><span class="chip en">Enterprise Ontology</span><span class="chip en">Entity Resolution</span><span class="chip en">Observation</span><span class="chip en">M-AST</span><span class="chip en">Provenance</span></div></div>
+          <div class="ly-d"><ul><li>Domain Ontology와 Enterprise Ontology로 제품·공정·설비·자재 같은 업무 객체와 속성, 관계를 정의합니다.</li><li>Entity Resolution으로 시스템마다 다르게 기록된 같은 대상을 하나로 연결합니다.</li><li>Observation으로 관측된 사실을 기록합니다.</li><li>M-AST로 문서 구조를 정리합니다.</li><li>Provenance로 모든 정보의 출처를 관리합니다.</li></ul></div></div>
+        <div class="up" aria-hidden="true"><i></i></div>
+        <div class="ly l1c"><div class="ly-h"><small>LAYER 1</small><b>Factory Data Adapters</b><em>공장 데이터를 읽어 들입니다</em><div class="chips"><span class="chip">MES</span><span class="chip">ERP</span><span class="chip">QMS</span><span class="chip">SCADA</span><span class="chip">IoT · 설비</span><span class="chip">WMS · 자재</span><span class="chip">공급망</span><span class="chip">CRM</span><span class="chip">현장 문서</span></div></div>
+          <div class="ly-d">MES, ERP, QMS, SCADA, IoT · 설비, WMS · 자재, 공급망, CRM, 현장 문서를 받아들여 분석할 수 있는 형태로 통합합니다.</div></div>
+      </div>
+      <div class="gov"><div><small>GOVERNANCE</small><b>거버넌스 · 전 계층</b></div><div class="chips"><span class="chip">권한 · 역할 분리</span><span class="chip">실행 한도 · 고위험 승인</span><span class="chip">감사 로그</span><span class="chip">데이터 보안 · 온프레미스</span><span class="chip">모델 근거 설명</span></div></div>
+      <div class="loop"><b>학습 루프</b><span>조치 결과가 지식 계층에 기록되어 다음 원인 추론 · 추천 정확도를 높입니다.</span></div>
+      <p class="fnote">온프레미스 · 클라우드 지원</p>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t3j">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Trust</p>
+        <h2 class="h2" id="t3j">알아서 제어하되, <span class="acc">한도와 승인으로 통제합니다</span></h2>
+        <p class="lead">에이전트의 권한이 커질수록 통제가 중요합니다. 여섯 가지 안전장치로 현장의 통제권을 지킵니다.</p>
+      </div>
+      <div class="kf">
+        <article class="kfc"><span class="mk">01</span><h3>읽기 전용 우선</h3><p>초기에는 데이터 조회 · 분석 · 보고서 생성만 허용합니다.</p></article>
+        <article class="kfc"><span class="mk">02</span><h3>역할 기반 권한</h3><p>작업자 · 품질 · 설비 · 관리자별로 데이터와 실행 권한을 분리합니다.</p></article>
+        <article class="kfc"><span class="mk">03</span><h3>고위험 사람 승인</h3><p>설비 정지 · 구매 발주 · 고객 통보 · 계획 변경은 반드시 승인을 받습니다.</p></article>
+        <article class="kfc"><span class="mk">04</span><h3>감사 로그</h3><p>AI가 어떤 데이터를 보고 어떤 근거로 권고했는지 기록합니다.</p></article>
+        <article class="kfc"><span class="mk">05</span><h3>실행 한도</h3><p>예산 · 수량 · 시간 · 설비별로 자동 실행 범위를 제한합니다.</p></article>
+        <article class="kfc"><span class="mk">06</span><h3>롤백 계획</h3><p>잘못된 작업지시나 계획 변경을 되돌리는 복구 절차를 마련합니다.</p></article>
+      </div>
+      <p class="punch2"><span class="acc">도입 원칙</span> 읽기 전용으로 신뢰를 쌓고 → 알림 · 추천 → 승인 기반 실행 → 한도 내 자율 제어 순으로 권한을 넓힙니다</p>
+
+      <div class="fig" role="figure" aria-label="조치 효과 검증과 대상별 우선순위">
+        <div class="fig-h"><span class="en">VERIFICATION</span><b>추천하기 전에, 효과를 검증하고 우선순위를 정합니다</b></div>
+        <p class="note" style="margin:0 0 18px">결과를 먼저 의심해 신뢰 범위로 검증하고, 효과가 크고 믿을 수 있는 대상부터 조치 순서를 정합니다. 아래는 반도체 공정 분석 예시입니다.</p>
+        <div class="vrf">
+          <figure class="shot"><img src="../assets/img/4c84497e3ddf.jpg" alt="조치 효과 검증 분석 화면 예시: 식각 설비 RF 재교정의 4개 지표 효과, 95% 신뢰 범위, 5가지 시험 결과" width="1600" height="900" loading="lazy"><figcaption>조치 효과 검증 (분석 화면)</figcaption></figure>
+          <div class="vrf-r">
+            <div class="prio" aria-label="대상별 우선순위">
+              <div>1 &nbsp;Etch<span class="ok">채택</span></div>
+              <div>2 &nbsp;Clean<span class="mid">보강</span></div>
+              <div>3 &nbsp;Litho<span class="hold">보류</span></div>
+            </div>
+            <div class="kv"><b>예시 조치</b><span>식각 설비 RF 재교정 → 4개 지표 효과, 95% 신뢰 범위, 5가지 시험 결과를 한 화면에서 확인</span></div>
+            <div class="kv"><b>원칙</b><span>효과의 크기 × 결과의 신뢰도. 표본이 부족하면 &lsquo;참고용&rsquo;으로 분리합니다</span></div>
+          </div>
+        </div>
+        <p class="fnote">반도체 공정 분석 예시이며, 화면과 수치는 가정 데이터 기반입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3k">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Customer Value</p>
+        <h2 class="h2" id="t3k">문제 파악부터 업무 표준화까지, <span class="acc">공장의 숫자가 달라집니다</span></h2>
+        <p class="lead">여섯 가지 고객 효과가 품질 · 설비 · 납기 · 조직의 숫자로 이어집니다.</p>
+      </div>
+      <div class="val">
+        <article class="vc"><span class="mk">01</span><h3>문제 파악 시간 단축</h3><p>대화형 질문 하나로 원인 후보 · 관련 Lot · 유사 사례를 확인합니다.</p><p class="eff"><small>기대 효과</small>원인 분석 리드타임 단축 · 야간 대응 속도 향상</p></article>
+        <article class="vc"><span class="mk">02</span><h3>불량 · 수율 손실 감소</h3><p>품질에 영향을 준 핵심 요인과 개선 조건을 제시합니다.</p><p class="eff"><small>기대 효과</small>불량률 · 재작업 감소 · 클레임 리스크 감소</p></article>
+        <article class="vc"><span class="mk">03</span><h3>설비 다운타임 최소화</h3><p>이상 징후를 조기에 포착하고 정비 우선순위 · 작업지시를 제안합니다.</p><p class="eff"><small>기대 효과</small>계획 외 정지 감소 · 가동률 개선</p></article>
+        <article class="vc"><span class="mk">04</span><h3>납기와 재고의 균형</h3><p>자재 · 생산 · 설비 · 주문을 함께 고려한 최적안을 제시합니다.</p><p class="eff"><small>기대 효과</small>납기 지연 · 긴급 발주 · 과잉재고 감소</p></article>
+        <article class="vc"><span class="mk">05</span><h3>설명 가능한 의사결정</h3><p>본 데이터, 영향 요인, 추천 이유를 근거와 함께 제공합니다.</p><p class="eff"><small>기대 효과</small>현장 신뢰 향상 · 감사 대응 용이</p></article>
+        <article class="vc"><span class="mk">06</span><h3>현장 업무의 표준화</h3><p>목표 → 원인 → 조치 · 제어 → 결과 확인의 반복 흐름을 만듭니다.</p><p class="eff"><small>기대 효과</small>온보딩 단축 · 교대조 간 편차 감소</p></article>
+      </div>
+
+      <div class="fig" role="figure" aria-label="현장 개선이 고객의 이익이 되는 경로">
+        <div class="fig-h"><span class="en">FROM IMPROVEMENT TO PROFIT</span><b>AI Factory Agent는 현장 개선을 고객의 이익으로 바꿉니다</b></div>
+        <p class="note" style="margin:0 0 18px">고객 가치가 불량 · 정지 · 납기 · 업무 시간으로 측정되어, 구매 근거가 분명합니다.</p>
+        <div class="pf">
+          <div class="pf-l">
+            <div><b>불량 감소</b><span>같은 생산량에서 양품이 늘어 → 원가 하락 · 출하 물량 증가</span></div>
+            <div><b>계획 외 정지 감소</b><span>멈춘 시간이 줄어 → 생산 능력 확보 · 손실 축소</span></div>
+            <div><b>납기 지연 감소</b><span>긴급 발주와 운송이 줄어 → 고객 신뢰 · 물류비 절감</span></div>
+            <div><b>분석 · 보고 시간 단축</b><span>담당자 업무가 줄어 → 개선 업무에 집중</span></div>
+          </div>
+          <div class="calc">
+            <div class="calc-r"><div><b>100만 개</b><small>월 생산량</small></div><i>×</i><div><b>1%p</b><small>불량률 개선</small></div><i>=</i><div><b>1만 개</b><small>월 추가 양품</small></div></div>
+            <q>불량률 1%p 개선을 매달 1만 개의 양품으로 돌려주는 현장의 디지털 책임자.</q>
+            <small class="c">임의 가정값 계산 예 · 추가 양품 = 생산량 × 불량률 개선폭</small>
+          </div>
+        </div>
+        <div class="chain" aria-label="현장 개선이 이익이 되는 경로"><span>불량 · 정지 감소</span><i></i><span>양품 · 가동 증가</span><i></i><span>단위 원가 하락</span><i></i><span>납기 준수</span><i></i><span>고객 신뢰</span><i></i><span>이익 증가</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="t3l">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Reference</p>
+        <h2 class="h2" id="t3l">현장 실증으로 <span class="acc">효과를 확인했습니다</span></h2>
+        <p class="lead">원인 규명부터 수율 개선, 투자 대비 효과까지 숫자로 검증했습니다.</p>
+      </div>
+      <div class="refs">
+        <div class="rf"><span class="v">719%</span><b>실증 투자수익률 (도입 6개월)</b><small>구미 전자업체 부품실장(SMT) 3라인</small></div>
+        <div class="rf"><span class="v">80%+</span><b>인과추론 AI PoC 성공률</b></div>
+        <div class="rf"><span class="v">99.2%</span><b>설비 고장 예측 학습 정확도</b><small>NEXIO 제조 AX 플랫폼 · SMT 라인</small></div>
+      </div>
+      <div class="cases">
+        <article class="case"><div class="case-h"><div><small>CASE 1</small><br><b>반도체 공정 수율 개선</b></div><span class="v">+1.8 ~ 2.4%p</span></div>
+          <dl><dt>원인</dt><dd>설비 압력 편차와 특정 소재 Lot의 결합 영향</dd><dt>조치</dt><dd>공정 조건 조정, 해당 소재 Lot 투입 우선순위 변경</dd><dt>결과</dt><dd>수율 개선, 후공정 미세 결함 재발 방지</dd></dl></article>
+        <article class="case"><div class="case-h"><div><small>CASE 2</small><br><b>라인 수율 하락 대응</b></div><span class="v">3.4%p</span></div>
+          <dl><dt>범위</dt><dd>7일간 수율 하락폭 원인 규명</dd><dt>원인</dt><dd>세정 공정 장비 압력 편차와 특정 소재 Lot 영향</dd><dt>조치</dt><dd>장비 점검 · 압력 기준 재설정, 해당 소재 Lot 격리</dd><dt>결과</dt><dd>후속 3개 Lot 품질 검증으로 원인 해소 확인</dd></dl></article>
+      </div>
+      <p class="fnote">ROI · 정확도 · CASE 수치: EVA 실증 자료</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3m">
+    <div class="wrap">
+      <div class="left-head"><p class="eyebrow dot">Workspace</p><h2 class="h2" id="t3m">AI Factory Agent 화면 예시</h2></div>
+      <div class="screens" data-screens style="max-width:960px">
+        <div class="stabs" role="tablist" aria-label="화면 예시">
+          <button class="stab" type="button" role="tab" aria-selected="true" data-src="../assets/img/92cff3e4057d.jpg" data-cap="현황 대시보드 · 이상 탐지">현황 대시보드</button>
+          <button class="stab" type="button" role="tab" aria-selected="false" data-src="../assets/img/db93ddb0605d.jpg" data-cap="원인 분석">원인 분석</button>
+          <button class="stab" type="button" role="tab" aria-selected="false" data-src="../assets/img/a629cd486ed7.jpg" data-cap="What-if 시뮬레이션 · 조치 추천">What-if 시뮬레이션</button>
+          <button class="stab" type="button" role="tab" aria-selected="false" data-src="../assets/img/d6f823985b9a.jpg" data-cap="실행 이력 · 보고·협업">실행 이력</button>
+        </div>
+        <div class="sframe"><div class="bar"><span>AI Factory Agent Workspace</span></div><img src="../assets/img/92cff3e4057d.jpg" alt="AI Factory Agent 화면 예시: 현황 대시보드 · 이상 탐지" width="1200" height="861"></div>
         <p class="scap">화면 예시입니다. 실제 화면은 도입 환경에 따라 달라질 수 있습니다.</p>
       </div>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="t3g">
+  <section class="sec mist" aria-labelledby="t3n">
+    <div class="wrap">
+      <div class="left-head">
+        <p class="eyebrow dot">Start Point</p>
+        <h2 class="h2" id="t3n">도입은 <span class="acc">품질 이상 원인 분석 Agent로 시작합니다</span></h2>
+        <p class="lead">한 라인 · 한 불량 유형 · 하나의 반복 업무로 시작해, 설비 제어 없이 가치를 먼저 확인합니다.</p>
+      </div>
+      <div class="sp">
+        <div>
+          <dl><dt>대상</dt><dd>특정 생산라인의 반복 불량</dd><dt>입력</dt><dd>MES 품질검사 · 설비 센서 · 작업 로그 · 원자재 Lot</dd><dt>질문 예시</dt><dd>&ldquo;오늘 3라인 불량이 왜 증가했어?&rdquo;</dd><dt>권한</dt><dd>읽기 전용 · 분석 · 보고서 생성 (설비 제어 없음)</dd></dl>
+          <div class="why3">
+            <p class="eyebrow ko" style="margin-bottom:6px">왜 여기서 시작하나</p>
+            <ul class="elist">
+              <li>반복 불량은 모든 공장에 있어 효과를 빠르게 측정할 수 있습니다.</li>
+              <li>설비 제어 없이 분석만으로 현장 신뢰를 얻기 쉽습니다.</li>
+              <li>신뢰가 쌓이면 승인 기반 실행 → 한도 내 자율 제어로 넓힙니다.</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="shot"><img src="../assets/img/f5293abd605e.jpg" alt="품질 이상 원인 분석 Agent 화면 예시: 이상 발생 시점, 원인 후보 Top 3, 과거 유사 사례, 담당자 조치 요청 초안, 개선 실험 항목" width="1300" height="1100" loading="lazy"><figcaption>품질 이상 원인 분석 Agent 화면 예시 · 가정 데이터</figcaption></figure>
+      </div>
+
+      <div class="fig" role="figure" aria-label="진단에서 자율 제어까지 네 단계">
+        <div class="fig-h"><span class="en">ADOPTION PATH</span><b>진단에서 자율 제어까지, 네 단계로 에이전트의 권한을 넓힙니다</b></div>
+        <ol class="stage4">
+          <li><small>STEP 1</small><b>진단형 Agent</b><em>목표 · 신뢰 확보</em><ul><li>대화형 품질 · 수율 이상 질의</li><li>원인 후보 · 유사 사례 검색</li></ul></li>
+          <li><small>STEP 2</small><b>대응형 Agent</b><em>목표 · 업무 연결</em><ul><li>설비 · 자재 · 생산계획 연동</li><li>조치 추천 · 담당자 알림</li></ul></li>
+          <li><small>STEP 3</small><b>실행형 Agent</b><em>목표 · 휴먼인더루프 자동화</em><ul><li>승인 기반 작업지시 · 정비 요청</li><li>보고서 생성 · 결과 추적</li></ul></li>
+          <li><small>STEP 4</small><b>자율 제어형 Agent</b><em>목표 · 한도 내 자율 제어</em><ul><li>위험 상시 감시 · 한도 내 즉시 제어</li><li>고위험 승인 · 결과 학습</li></ul></li>
+        </ol>
+      </div>
+
+      <div class="fig" role="figure" aria-label="도입 방식">
+        <div class="fig-h"><span class="en">HOW WE START</span><b>작게 진단하고, 라인 단위로 들어가, 공장 전체로 넓힙니다</b></div>
+        <div class="bn3">
+          <article class="bn"><img src="../assets/img/53c3f0bbc931.jpg" alt="" width="1200" height="360" loading="lazy"><div><small>STEP 1</small><b>진단형 Agent</b><p>진단(3~4주) · PoC(2개월)로 반복 불량 1건의 효과를 숫자로 확인합니다.</p></div></article>
+          <article class="bn"><img src="../assets/img/c306467ecbbb.jpg" alt="" width="1200" height="360" loading="lazy"><div><small>STEP 2</small><b>라인 단위 구축</b><p>PoC 효과를 확인한 뒤 라인 단위로 구축하며, 사내 서버(온프레미스) 설치로 보안 요구에 대응합니다.</p></div></article>
+          <article class="bn"><img src="../assets/img/f2ed37e2889d.jpg" alt="" width="1200" height="360" loading="lazy"><div><small>STEP 3</small><b>에이전트 확장</b><p>같은 엔진 위에 설비 · 생산 · 공급망 Agent를 추가해, 라인 → 공장 → 다공장으로 넓힙니다.</p></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t3o">
     <div class="wrap reco">
       <div class="reco-img"><img src="../assets/img/b49ff17952e8.jpg" alt="데이터로 연결된 스마트 공장 이미지" width="1200" height="581"></div>
       <div>
         <p class="eyebrow dot">Recommended for companies like this</p>
-        <h2 class="h2" id="t3g" style="margin-top:12px">이런 기업에 권합니다</h2>
+        <h2 class="h2" id="t3o" style="margin-top:12px">이런 기업에 권합니다</h2>
         <ul class="rlist">
           <li><span>01</span>다단계 공정과 다양한 설비를 운영하는 제조기업</li>
           <li><span>02</span>불량·수율·품질 편차 문제가 반복되는 현장</li>
@@ -1094,7 +1838,7 @@ button.btn-ghost{background:transparent}
   </section>
 
   <section class="sec" style="padding-top:0" aria-label="도입 문의">
-    <div class="wrap"><div class="ctab"><div><h2>예측을 넘어, 개선으로</h2><p>AI Engine Factory는 제조 현장의 데이터를 원인 분석, 효과 예측, 실행 조치로 연결합니다.</p></div><div class="btns"><a class="btn btn-white" href="contact.html?type=adoption">도입 문의하기</a><button class="btn btn-ghost" type="button" data-go="ai-engine-document">AI Engine Document 보기</button></div></div></div>
+    <div class="wrap"><div class="ctab"><div><h2>결정은 근거로 돕고, 위험은 알아서 제어합니다</h2><p>인과추론으로 원인과 조치 효과를 계산하고, 사전 합의한 한도 안의 위험은 즉시 제어합니다.</p></div><div class="btns"><a class="btn btn-white" href="contact.html?type=adoption">도입 문의하기</a><button class="btn btn-ghost" type="button" data-go="ai-document-agent">AI Document Agent 보기</button></div></div></div>
   </section>
 </div>
 </main>
@@ -1108,7 +1852,7 @@ button.btn-ghost{background:transparent}
       </div>
       <div class="foot-right">
         <nav class="foot-menus" aria-label="하단 메뉴">
-          <div><h4>Product</h4><ul><li><a href="#ai-engine-document">AI Engine Document</a></li><li><a href="#ai-engine-factory">AI Engine Factory</a></li></ul></div>
+          <div><h4>Product</h4><ul><li><a href="#ai-document-agent">AI Document Agent</a></li><li><a href="#ai-factory-agent">AI Factory Agent</a></li></ul></div>
           <div><h4>Industry</h4><ul><li><a href="industry.html#manufacturing">Manufacturing</a></li><li><a href="industry.html#finance">Finance</a></li></ul></div>
           <div><h4>Resource</h4><ul><li><a href="rnd.html#rnd">R&amp;D</a></li></ul></div>
           <div><h4>Company</h4><ul><li><a href="company.html#about">About</a></li><li><a href="company.html#news">News</a></li></ul></div>
@@ -1128,11 +1872,13 @@ button.btn-ghost{background:transparent}
 
 <script>
 (function(){
-  /* 보기 전환: #product / #ai-engine-document / #ai-engine-factory */
-  var VIEWS = ["product", "ai-engine-document", "ai-engine-factory"];
-  var TITLES = { "product": "EVA Product | AI Engine", "ai-engine-document": "EVA Product | AI Engine Document", "ai-engine-factory": "EVA Product | AI Engine Factory" };
+  /* 보기 전환: #product / #ai-document-agent / #ai-factory-agent (이전 주소 #ai-engine-* 도 연결) */
+  var VIEWS = ["product", "ai-document-agent", "ai-factory-agent"];
+  var ALIAS = { "ai-engine-document": "ai-document-agent", "ai-engine-factory": "ai-factory-agent" };
+  var TITLES = { "product": "EVA Product | AI Agent", "ai-document-agent": "EVA Product | AI Document Agent", "ai-factory-agent": "EVA Product | AI Factory Agent" };
   function route(){
     var h = (location.hash || "").replace("#", "");
+    if (ALIAS[h]){ h = ALIAS[h]; if (history.replaceState) history.replaceState(null, "", "#" + h); }
     var v = VIEWS.indexOf(h) > -1 ? h : "product";
     VIEWS.forEach(function(id){ document.getElementById("v-" + id).hidden = id !== v; });
     document.title = TITLES[v];

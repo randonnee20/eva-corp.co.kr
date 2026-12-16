@@ -195,7 +195,7 @@ button{font:inherit}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(-52px,-4vw,-36px);position:relative;z-index:2}
 .stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;display:grid;gap:8px;align-content:start;box-shadow:0 22px 50px -36px rgba(11,43,58,.6)}
 .stat b{font-family:var(--f-en);font-size:clamp(24px,1vw + 16px,32px);font-weight:600;color:var(--navy);letter-spacing:-0.02em;line-height:1.15;font-variant-numeric:tabular-nums}
-.stat:nth-child(4) b{color:var(--warn)}
+.stat.warn b{color:var(--warn)}
 .stat span{font-size:13.5px;line-height:1.6}
 .src{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:right}
 
@@ -362,7 +362,7 @@ button{font:inherit}
     <nav class="nav" id="nav" aria-label="주 메뉴">
       <ul class="gnb">
         <li><a class="m" href="product.html#product">Product</a>
-          <ul class="sub"><li><a href="product.html#ai-engine-document">AI Engine Document</a></li><li><a href="product.html#ai-engine-factory">AI Engine Factory</a></li></ul></li>
+          <ul class="sub"><li><a href="product.html#ai-document-agent">AI Document Agent</a></li><li><a href="product.html#ai-factory-agent">AI Factory Agent</a></li></ul></li>
         <li><a class="m" href="industry.html#industry">Industry</a>
           <ul class="sub"><li><a href="industry.html#manufacturing">Manufacturing</a></li><li><a href="industry.html#finance">Finance</a></li></ul></li>
         <li class="is-on"><a class="m" href="#rnd" aria-current="page">Resource</a>
@@ -406,7 +406,7 @@ button{font:inherit}
       </div>
       <div class="foot-right">
         <nav class="foot-menus" aria-label="하단 메뉴">
-          <div><h4>Product</h4><ul><li><a href="product.html#ai-engine-document">AI Engine Document</a></li><li><a href="product.html#ai-engine-factory">AI Engine Factory</a></li></ul></div>
+          <div><h4>Product</h4><ul><li><a href="product.html#ai-document-agent">AI Document Agent</a></li><li><a href="product.html#ai-factory-agent">AI Factory Agent</a></li></ul></div>
           <div><h4>Industry</h4><ul><li><a href="industry.html#manufacturing">Manufacturing</a></li><li><a href="industry.html#finance">Finance</a></li></ul></div>
           <div><h4>Resource</h4><ul><li><a href="#rnd">R&amp;D</a></li></ul></div>
           <div><h4>Company</h4><ul><li><a href="company.html#about">About</a></li><li><a href="company.html#news">News</a></li></ul></div>
@@ -433,6 +433,90 @@ button{font:inherit}
    ===================================================================== */
 var WHITEPAPERS = [
   {
+    id: "causal-ontology",
+    path: "causal-ontology/ko",
+    date: "2026-11",
+    category: "온톨로지 & 인과 그래프",
+    title: "지식그래프만으로는 무엇을 해야 할지 알 수 없는 이유",
+    subtitle: "연결된 데이터에서 “인과 온톨로지”로",
+    lead: "지식그래프는 무엇이 연결되어 있는지 알려 주지만, 무엇을 바꿔야 하는지는 알려 주지 않습니다. EVA의 KOSI PoC를 바탕으로, 관계를 서술과 인과로 구분하고 모든 인과 엣지를 근거와 승인 이력을 가진 주장으로 다루는 ‘인과 온톨로지’ 접근법을 소개합니다.",
+    card: "지식그래프에 인과 주장, 증거등급, 전문가 검토를 더해, 연결된 데이터를 의사결정에 쓸 수 있는 근거로 바꾸는 EVA의 인과 온톨로지 백서입니다",
+    tags: ["인과 온톨로지", "지식그래프", "인과 주장", "교란변수", "GraphRAG"],
+    doc: { title: "Causal Ontology 백서", lang: "국문", pages: 15, format: "PDF · A4", size: "2.2MB",
+           file: "EVA_WhitePaper_CausalOntology_KO.pdf" },
+    evidence: "중소벤처기업연구원(KOSI) AI+ OpenData 챌린지 과제 4를 위해 구축한 개념검증(PoC)의 지식그래프와 인과 단계 L3–L4, 2026",
+    stats: [
+      { v: "2,035,733", t: "PoC 지식그래프의 기업 노드. 380만 개 엣지와 함께 적재" },
+      { v: "9", t: "인과 그래프의 교란변수. 2026년 8월 8일 도메인 전문가가 확정" },
+      { v: "4/4", t: "2022·2023 코호트에서 통과한 DoWhy 반박 검증" },
+      { v: "3,593 / 24,293", t: "지식그래프에 연결되는 PoC 문서 그래프의 노드 / 엣지 수" }
+    ],
+    statsSource: "출처: 백서 3쪽 요약",
+    intro: {
+      heading: "연결된 데이터는 무엇을 바꿔야 하는지 알려 줄까요?",
+      paragraphs: [
+        "지식그래프는 조직이 아는 것을 연결하는 표준 방법이 되었습니다. 어느 기업이 어느 사업을 지원받았는지, 어느 설비가 어느 배치를 생산했는지, 어느 문서가 어느 규정을 언급하는지를 연결하고, 그래프 기반 검색(GraphRAG)은 언어모델이 텍스트에서 추측하는 대신 그 연결을 따라가게 합니다.",
+        "그러나 그래프가 답하는 질문은 ‘무엇이 무엇과 연결되어 있는가’입니다. 의사결정자가 묻는 질문은 다릅니다. ‘무엇을 바꿔야 하고, 바꾸면 무슨 일이 일어나는가’입니다. 이 백서는 이 간극을 메우는 <b>인과 온톨로지</b>를 소개합니다.",
+        "인과 온톨로지는 관계를 서술적 관계와 인과 관계로 구분하고, 설계상 상관이 원인으로 승격되지 않게 합니다. 모든 인과 엣지는 지식·통계·시간 순서·실험·전문가 검토의 근거와 증거등급, 승인 이력을 가진 ‘인과 주장’으로 관리되며, 전문가는 근거끼리 충돌하는 엣지만 검토합니다. 그래프로 식별할 수 없는 질문에는 그렇다고 답하고, 어떤 데이터가 있으면 답할 수 있는지 밝힙니다.",
+        "백서는 EVA가 특허 출원한 이 방법이 중소벤처기업연구원(KOSI) PoC에서 어디에 적용되었는지 보여 주고, 지식그래프의 기여도, 검토 부담 감소, 엣지 방향 정확도처럼 아직 측정하지 않은 항목도 함께 밝힙니다."
+      ]
+    },
+    points: [
+      { title: "지식그래프가 답할 수 있는 것과 없는 것", pages: [4, 5],
+        body: "지식그래프는 관측한 연결 P(Y | T)를 저장하지만, 의사결정에는 개입했을 때의 결과 P(Y | do(T))가 필요합니다. KOSI PoC에서 지원기업의 성장률이 더 낮게 나타난 사례로, 정확한 연결만으로는 선정 규칙과 효과를 구분할 수 없는 이유를 보여 줍니다." },
+      { title: "온톨로지에서 인과 변수로", pages: [6, 7],
+        body: "EVA 엔진 설계의 상위·도메인·엔터프라이즈·인스턴스 네 계층과 불변식으로, 새 산업에서는 도메인 계층만 바꾸고 엔진은 그대로 쓰는 구조를 설명합니다. 속성을 변수로 만들려면 분석 단위, 시간 해상도, 집계 방식, 시차를 정해야 하며, 결과 이후에 관측된 값은 누수로 제외합니다." },
+      { title: "인과 주장과 선별적 전문가 검토", pages: [8, 9],
+        body: "EVA의 엔진 설계는 인과 진술을 엣지의 속성이 아닌 독립 객체로 다뤄 근거, 상태, 증거등급, 버전을 기록하고, 통계적 연관이 원인으로 자동 승격되지 않게 합니다. 관측 데이터는 동등류까지만 복원하므로 여러 근거를 결합하고, 근거가 충돌하는 엣지만 전문가 검토 큐에 올립니다." },
+      { title: "KOSI PoC에서 교란변수를 확정하다", pages: [10, 11],
+        body: "2,035,733개 기업 노드의 지식그래프가 교란변수 후보를 제공했고, 도메인 전문가가 확정한 교란변수 9개의 인과 그래프는 두 코호트 모두에서 반박 검증 4종을 통과했습니다. 그래프로 판단할 수 없는 질문에 숫자 대신 이유와 필요한 추가 데이터를 돌려주는 방식도 다룹니다." },
+      { title: "경로로 답하고, 측정하지 않은 것을 밝히다", pages: [12],
+        body: "인과 경로, 반사실, 매개의 세 가지 질의 유형에서 경로는 그래프가, 숫자는 인과 커널이 내고, 언어모델은 질문을 형식화하고 답을 문장으로 옮기는 일만 맡습니다. 지식그래프의 기여도, 검토 부담 감소, 엣지 방향 정확도는 아직 측정하지 않았으며, 측정 방법을 함께 제시합니다." }
+    ]
+  },
+  {
+    id: "document-ast",
+    path: "document-ast/ko",
+    date: "2026-11",
+    category: "구조화 문서 AI",
+    title: "기업 AI는 왜 아직도 문서를 제대로 읽지 못하는가",
+    subtitle: "텍스트 청크에서 “Document AST”로",
+    lead: "언어모델 덕분에 문서에 질문하기는 쉬워졌지만, 답이 맞는지 알기는 쉬워지지 않았습니다. EVA의 KOSI PoC 문서 계층을 바탕으로, 문서를 텍스트 조각이 아니라 위치와 출처가 기록된 트리로 읽는 ‘Document AST’ 접근법을 소개합니다.",
+    card: "공고문·규정·매뉴얼을 위치와 출처가 기록된 트리로 읽고, 검증을 통과한 값만 검색과 지식그래프, 인과 분석으로 넘기는 EVA의 구조화 문서 AI 백서입니다",
+    tags: ["Document AST", "구조화 문서 AI", "RAG", "증거등급", "HWP · HWPX"],
+    doc: { title: "Document AST 백서", lang: "국문", pages: 15, format: "PDF · A4", size: "2.2MB",
+           file: "EVA_WhitePaper_DocumentAST_KO.pdf" },
+    evidence: "중소벤처기업연구원(KOSI) AI+ OpenData 챌린지 과제 4 “정책 효과 예측 분석”을 위해 구축한 개념검증(PoC)의 문서 계층(L1), 2026",
+    stats: [
+      { v: "1,977", t: "사업 조건을 원문에서 읽기 위해 KOSI PoC에 추가한 공고 원문(1.1 GB)" },
+      { v: "3,593 / 24,293", t: "PoC 문서 그래프(Neo4j)의 노드 / 엣지 수" },
+      { v: "0", t: "PoC 의사결정 보고서에서 언어모델이 생성한 숫자" },
+      { v: "0", t: "정상 운영 시 사용한 외부 LLM API. 모델은 자체 서버에서 운영" }
+    ],
+    statsSource: "출처: 백서 3쪽 요약",
+    intro: {
+      heading: "기업 AI는 왜 문서 속 표와 조건을 놓칠까요?",
+      paragraphs: [
+        "기관의 지식은 여전히 대부분 공고문, 규정, 계약서, 매뉴얼, 점검 보고서 같은 문서에 있습니다. 흔히 쓰는 검색 증강 생성(RAG)은 텍스트를 일정한 길이로 잘라 검색하는데, 이 과정에서 머리글과 함께 읽어야 하는 표의 셀, 한 절 안에서만 적용되는 조건, 바로 위 문단을 뒤집는 각주, 감사자가 확인해야 하는 쪽 번호가 흩어집니다.",
+        "조각을 받은 모델도 답은 유창하게 내놓습니다. 바로 그것이 위험합니다. 이 백서는 구조를 먼저 읽고 검색은 그다음에 하는 <b>Document AST</b>를 소개합니다.",
+        "Document AST는 컴파일러의 추상구문트리처럼 문서를 문서, 절, 문단, 표, 행, 셀로 이어지는 트리로 표현하고, 모든 노드에 어디에서 왔는지, 어떤 모델이 만들었는지, 그 모델이 얼마나 확신했는지를 기록합니다. EVA의 설계에서는 기능별로 분리된 소형 언어모델이 각자 한 가지 일만 하고, 검증 단계가 추출된 값을 원본과 대조한 뒤에야 다음 단계로 넘깁니다.",
+        "백서는 EVA가 특허 출원한 이 방법과 중소벤처기업연구원(KOSI) PoC에서 문서 계층이 낸 결과를 보고하고, 청크 기반 검색과의 직접 비교처럼 아직 측정하지 않은 항목과 그 측정 방법도 함께 밝힙니다."
+      ]
+    },
+    points: [
+      { title: "청크 기반 검색이 문서를 잃는 다섯 가지 방식", pages: [4, 5],
+        body: "고정 길이로 자른 텍스트는 맥락 단절, 표의 평탄화, 계층과 참조의 소실, 위치 정보 없음, 양식별 규칙의 유지보수라는 다섯 가지 실패를 낳습니다. 트랙이 두 개인 지원사업 공고 예시로, 금액은 찾았지만 어느 트랙의 금액인지 알 수 없는 답이 만들어지는 과정을 보여 줍니다." },
+      { title: "문서를 타입이 있는 트리로 읽는 Document AST", pages: [6, 7],
+        body: "문서, 절, 문단, 목록, 표, 행, 셀, 각주를 타입이 있는 노드로 표현합니다. 모든 노드는 하나의 규약을 따라 원본 파일 안의 위치(locator), 생성 주체(extractor), 신뢰도와 이상 표시를 기록하며, 같은 문서를 다시 파싱해도 같은 식별자가 나옵니다." },
+      { title: "여섯 개의 역할로 만드는 신뢰 파이프라인", pages: [8, 9],
+        body: "EVA의 설계는 하나의 대형 모델 대신 구조 분할, 전역 맥락 판정, 스키마 제약 추출, 개체·관계 추출, 산출 검증, 대체 경로의 여섯 역할을 소형 모델에 나눠 맡깁니다. 스키마로 형식을 보장한 뒤 원본 대조로 사실을 확인하고, 검증을 통과하지 못한 값은 하류에서 근거로 쓰지 않습니다. 역할 분리는 온프레미스 구축도 가능하게 합니다." },
+      { title: "가장 약한 고리가 결정하는 증거등급", pages: [10],
+        body: "EVA의 설계에서 문서 계층은 블록 커버리지, 미분류 비율, 표 정합률, OCR로 얻은 텍스트의 비율로 스스로의 손실을 측정해 A–D 등급으로 요약합니다. 값을 결합할 때는 평균이 아니라 가장 낮은 등급을 남겨, 약한 근거가 강한 근거 뒤에 가려지지 않게 합니다." },
+      { title: "KOSI PoC의 근거와 아직 측정하지 않은 것", pages: [11, 12],
+        body: "PoC는 챌린지 데이터의 공고 833건에 공고 원문 1,977건(1.1 GB)을 더해 Document AST로 파싱하고, 3,593개 노드와 24,293개 엣지의 문서 그래프를 구축했습니다. 청크 기반 검색과의 직접 비교는 아직 실행하지 않았으므로 정확도 향상 수치는 보고하지 않으며, 측정 방법을 함께 제시합니다." }
+    ]
+  },
+  {
     id: "causal-policy-analytics",
     date: "2026-10",
     category: "공공정책 AI",
@@ -448,7 +532,7 @@ var WHITEPAPERS = [
       { v: "2,035,733", t: "서비스 계층에서 유지한 기업 수. 지원사업 210개, 공고 833건을 누락 없이 반영" },
       { v: "4/4", t: "2022·2023 코호트 모두 DoWhy 반증 검증 통과 (목표 3/4)" },
       { v: "2.6–11.9%", t: "기업 단위 CATE 오차. 성과지표·코호트 8개 조합 모두 목표 15% 이내" },
-      { v: "−3.56%p", t: "매출성장 추정치(2022 코호트). 이 값을 ‘지원이 기업에 해롭다’는 뜻으로 읽으면 안 되는 이유를 함께 설명" }
+      { v: "−3.56%p", warn: true, t: "매출성장 추정치(2022 코호트). 이 값을 ‘지원이 기업에 해롭다’는 뜻으로 읽으면 안 되는 이유를 함께 설명" }
     ],
     statsSource: "출처: 백서 3쪽 Summary (영문 원문을 한국어로 옮김)",
     intro: {
@@ -483,7 +567,7 @@ var WHITEPAPERS = [
 
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
   function fmtDate(d){ return d.replace("-", "."); }
-  function dir(p){ return BASE + p.id + "/"; }
+  function dir(p){ return BASE + (p.path || p.id) + "/"; }
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   function pdfHref(p){ return dir(p) + p.doc.file; }
   function pagesLabel(arr){
@@ -574,7 +658,7 @@ var WHITEPAPERS = [
       '</div><div class="dhero-r"><button class="cover-img" type="button" data-view="1" aria-label="표지부터 백서 살펴보기"><img src="' + d + 'cover.jpg" alt="' + esc(p.doc.title) + ' 표지" width="520" height="736"></button></div></div>' +
       '</div></section>';
     if (p.stats && p.stats.length){
-      h += '<div class="wrap"><div class="stats">' + p.stats.map(function(s){ return '<div class="stat"><b>' + esc(s.v) + '</b><span>' + esc(s.t) + '</span></div>'; }).join("") + '</div>' +
+      h += '<div class="wrap"><div class="stats">' + p.stats.map(function(s){ return '<div class="stat' + (s.warn ? ' warn' : '') + '"><b>' + esc(s.v) + '</b><span>' + esc(s.t) + '</span></div>'; }).join("") + '</div>' +
         '<p class="src">' + esc(p.statsSource) + '</p></div>';
     }
     h += '<section class="dsec"><div class="wrap two"><div class="two-h"><p class="eyebrow ko dot">백서 소개</p><h2>' + esc(p.intro.heading) + '</h2></div><div class="prose">' +

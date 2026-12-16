@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<title>EVA | Causal AI</title>
+<title>EVA | AI Agent</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -448,6 +448,43 @@ details.qa .ans b{color:var(--teal)}
 .ind-link{position:absolute;inset:0;z-index:3;border-radius:14px}
 .ind-link:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 </style>
+<style>
+/* ===== 2026.12 AI Agent 개편: 메인 추가 컴포넌트 ===== */
+.band-note{margin-top:26px;text-align:center;color:var(--on-dark);font-size:clamp(15px,.4vw + 12px,17px);font-weight:600;line-height:1.65;letter-spacing:-0.02em}
+.band-note .acc{color:var(--teal-hi)}
+.band-in{text-align:center;color:var(--on-dark-2);font-size:13px;margin:-10px 0 22px}
+.band-in b{color:var(--on-dark);font-weight:600}
+.svc.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.svc.c4 .svc-card{grid-column:auto}
+.prod2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pd{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--paper);display:grid;grid-template-rows:auto 1fr;transition:transform .2s,box-shadow .2s}
+.pd:hover{transform:translateY(-3px);box-shadow:0 26px 50px -30px rgba(11,43,58,.5)}
+.pd-top{background:linear-gradient(150deg,var(--navy-3),var(--navy) 70%);padding:28px 30px 24px;display:grid;gap:6px;position:relative;overflow:hidden}
+.pd-top::after{content:"";position:absolute;right:-50px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(60,202,187,.3),transparent 70%)}
+.pd-top .k{position:relative;font-family:var(--f-en);font-size:12px;letter-spacing:.16em;color:var(--teal-hi);font-weight:600}
+.pd-top b{position:relative;font-family:var(--f-en);font-size:clamp(22px,1vw + 15px,28px);color:var(--on-dark);font-weight:600}
+.pd-top .t{position:relative;color:var(--on-dark-2);font-weight:600;font-size:15.5px}
+.pd-body{padding:22px 30px 26px;display:grid;gap:14px;align-content:start}
+.pd-body p{font-size:15px;line-height:1.8}
+.pd-go{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--teal-dk);font-size:15px}
+.pd-go .arw{width:20px}
+.proof{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pf-c{min-width:0;border-radius:14px;background:var(--navy);padding:26px 22px;display:grid;gap:6px;align-content:start;position:relative;overflow:hidden}
+.pf-c::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(60,202,187,.22),transparent 70%)}
+.pf-c .v small{font-size:.62em;color:inherit;margin-left:1px}
+.pf-c .v{position:relative;font-family:var(--f-en);font-size:clamp(26px,1vw + 16px,32px);white-space:nowrap;font-weight:600;color:var(--teal-hi);line-height:1.1}
+.pf-c b{position:relative;color:var(--on-dark);font-size:15.5px;line-height:1.45}
+.pf-c small{position:relative;color:var(--on-dark-2);font-size:13px;line-height:1.55}
+.proof-note{margin-top:14px;font-size:12.5px;color:var(--muted);text-align:center}
+@media (max-width:1100px){ .proof{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:960px){ .prod2{grid-template-columns:minmax(0,1fr)} .svc.c4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){
+  .proof{grid-template-columns:minmax(0,1fr)}
+  .svc.c4{grid-template-columns:minmax(0,1fr)}
+  .svc.c4 .svc-card{grid-template-columns:44px minmax(0,1fr);justify-items:start;text-align:left;column-gap:16px;row-gap:4px;padding:22px 20px}
+  .svc.c4 .svc-card .mk{grid-row:span 2}
+}
+</style>
 <meta name="theme-color" content="#0B2B3A">
 <style>
 /* ===== 모바일 웹 버전(768px 이하): 앱 형태 화면 ===== */
@@ -506,7 +543,7 @@ details.qa .ans b{color:var(--teal)}
     <nav class="nav" id="nav" aria-label="주 메뉴">
       <ul class="gnb">
         <li><a class="m" href="product.html#product">Product</a>
-          <ul class="sub"><li><a href="product.html#ai-engine-document">AI Engine Document</a></li><li><a href="product.html#ai-engine-factory">AI Engine Factory</a></li></ul></li>
+          <ul class="sub"><li><a href="product.html#ai-document-agent">AI Document Agent</a></li><li><a href="product.html#ai-factory-agent">AI Factory Agent</a></li></ul></li>
         <li><a class="m" href="industry.html#industry">Industry</a>
           <ul class="sub"><li><a href="industry.html#manufacturing">Manufacturing</a></li><li><a href="industry.html#finance">Finance</a></li></ul></li>
         <li><a class="m" href="rnd.html#rnd">Resource</a>
@@ -524,17 +561,17 @@ details.qa .ans b{color:var(--teal)}
 
 <main id="home">
 
-<!-- ============ 1. 히어로 (슬라이드 1) ============ -->
+<!-- ============ 1. 히어로 ============ -->
 <section class="hero" aria-labelledby="hero-title">
   <canvas id="graph" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="eyebrow" style="color:var(--teal-hi)">Empowering Value Through AI</p>
-      <h1 id="hero-title">결과를 예측하는 AI에서, <span class="acc">조치를 판단하는 AI로</span></h1>
-      <p class="hero-sub">상관관계를 넘어, 조치의 효과를 판단합니다.</p>
-      <p class="hero-p">무엇이 결과를 바꾸는지 찾고, 어떤 조치가 얼마나 영향을 미칠지 근거로 비교합니다. 데이터를 연결하고, 원인 후보를 검토하고, 조치별 효과를 비교합니다. <span class="nw">Causal AI는</span> 의사결정자가 더 나은 선택을 할 수 있도록 근거를 준비합니다.</p>
+      <h1 id="hero-title">결정은 근거로 돕고, <span class="acc">위험은 알아서 제어하는 AI Agent</span></h1>
+      <p class="hero-sub">인과추론(Causal AI)과 온톨로지로 원인을 찾고 조치 효과를 계산해, 결정과 리스크 대응을 돕습니다.</p>
+      <p class="hero-p en">We reveal what changes results. Decision intelligence, powered by causality.</p>
       <div class="hero-cta">
-        <a class="btn btn-teal" href="product.html#product">AI Engine 살펴보기</a>
+        <a class="btn btn-teal" href="product.html#product">AI Agent 살펴보기</a>
         <a class="btn btn-ghost" href="contact.html?type=diagnosis">데이터 진단 문의</a>
         <a class="hero-link" href="industry.html#industry"><span class="ring"><span class="arw"></span></span>산업별 적용 사례 보기</a>
       </div>
@@ -542,19 +579,119 @@ details.qa .ans b{color:var(--teal)}
   </div>
 </section>
 
+<!-- 4단 카드: Agent가 하는 일 -->
 <div class="feat">
   <div class="wrap">
     <div class="feat-card">
-      <div class="feat-item"><span class="mk">01</span><h3>데이터 연결</h3><p>대상, 조건, 행동, 결과를 공통 기준으로 연결합니다.</p></div>
-      <div class="feat-item"><span class="mk">02</span><h3>원인 후보 검토</h3><p>무엇이 결과를 바꾸는지 찾습니다.</p></div>
-      <div class="feat-item"><span class="mk">03</span><h3>조치별 효과 비교</h3><p>어떤 조치가 얼마나 영향을 미칠지 근거로 비교합니다.</p></div>
-      <div class="feat-item"><span class="mk">04</span><h3>의사결정 근거 준비</h3><p>의사결정자가 더 나은 선택을 할 수 있도록 근거를 준비합니다.</p></div>
+      <div class="feat-item"><span class="mk">01</span><h3>의사결정 지원</h3><p>원인 · 조치 효과 · 리스크를 근거로 비교합니다.</p></div>
+      <div class="feat-item"><span class="mk">02</span><h3>리스크 상시 감시</h3><p>품질 · 설비 · 납기 위험 징후를 상시 감지합니다.</p></div>
+      <div class="feat-item"><span class="mk">03</span><h3>한도 내 자율 제어</h3><p>한도 안의 위험은 즉시 제어하고 보고합니다.</p></div>
+      <div class="feat-item"><span class="mk">04</span><h3>고위험 사람 승인</h3><p>정지 · 발주 · 통보 · 계획 변경은 승인을 받습니다.</p></div>
     </div>
   </div>
 </div>
 
-<!-- ============ 2. About: 왜 인과추론인가 (슬라이드 2) ============ -->
-<section class="sec" id="engine" aria-labelledby="a-title">
+<!-- ============ 2. 현장의 세 가지 질문 ============ -->
+<section class="sec" aria-labelledby="p-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow ko">현장의 질문</p>
+      <h2 class="h2" id="p-title">데이터는 쌓이는데, <span class="acc">문제 해결은 여전히 &lsquo;사람 손&rsquo;에 머물러 있습니다.</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">문제가 생길 때마다 반복되는 세 가지 질문에, 지금의 도구로는 답하고 실행까지 이어갈 수 없었습니다.</p>
+    </div>
+    <div class="ind">
+      <article class="ind-card">
+        <div class="ind-img"><span class="k">QUESTION 01</span><span class="t">원인을 &lsquo;모르고&rsquo;</span></div>
+        <div class="ind-body">
+          <span class="ind-lb">현장의 질문</span>
+          <p class="ind-q">&ldquo;불량은 늘었는데, 진짜 원인이 뭐지?&rdquo;</p>
+          <span class="ind-sep" aria-hidden="true"></span>
+          <span class="ind-lb">만약</span>
+          <p class="ind-r">목표만 말하면 데이터를 찾아 <b class="nw">원인을 추적한다면?</b></p>
+        </div>
+      </article>
+      <article class="ind-card">
+        <div class="ind-img"><span class="k">QUESTION 02</span><span class="t">효과를 &lsquo;증명 못 하고&rsquo;</span></div>
+        <div class="ind-body">
+          <span class="ind-lb">현장의 질문</span>
+          <p class="ind-q">&ldquo;조치는 했는데, 정말 효과가 있었나?&rdquo;</p>
+          <span class="ind-sep" aria-hidden="true"></span>
+          <span class="ind-lb">만약</span>
+          <p class="ind-r">조치하기 전에 <b class="nw">효과를 미리 계산한다면?</b></p>
+        </div>
+      </article>
+      <article class="ind-card">
+        <div class="ind-img"><span class="k">QUESTION 03</span><span class="t">대응이 &lsquo;늦는다&rsquo;</span></div>
+        <div class="ind-body">
+          <span class="ind-lb">현장의 질문</span>
+          <p class="ind-q">&ldquo;이상 징후는 봤는데, 누가 언제 막지?&rdquo;</p>
+          <span class="ind-sep" aria-hidden="true"></span>
+          <span class="ind-lb">만약</span>
+          <p class="ind-r">위험을 감지하면 <b class="nw">한도 안에서 즉시 제어한다면?</b></p>
+        </div>
+      </article>
+    </div>
+    <p class="punch">이 세 가지 &lsquo;만약&rsquo;에 대한 답이 <span class="acc">EVA의 AI Agent입니다.</span></p>
+  </div>
+</section>
+
+<!-- ============ 3. 제품 ============ -->
+<section class="sec" style="background:var(--mist)" aria-labelledby="pd-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Products</p>
+      <h2 class="h2" id="pd-title">하나의 Agent Core, <span class="acc">두 개의 Agent</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+    <div class="prod2">
+      <a class="pd" href="product.html#ai-document-agent">
+        <span class="pd-top"><span class="k">PRODUCT 01</span><b>AI Document Agent</b><span class="t">문서를 넘어, 판단의 근거까지</span></span>
+        <span class="pd-body"><p>문서를 저장하는 시스템이 아니라, 문서 속 지식을 근거와 함께 업무 판단으로 연결하는 Agent입니다.</p><span class="pd-go">자세히 보기 <span class="arw" aria-hidden="true"></span></span></span>
+      </a>
+      <a class="pd" href="product.html#ai-factory-agent">
+        <span class="pd-top"><span class="k">PRODUCT 02</span><b>AI Factory Agent</b><span class="t">인과추론 기반 제조 특화 AI Agent</span></span>
+        <span class="pd-body"><p>원인과 조치 효과를 근거로 의사 결정을 돕고, 정해진 한도 안의 위험은 알아서 제어합니다.</p><span class="pd-go">자세히 보기 <span class="arw" aria-hidden="true"></span></span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. 다크 띠: 데이터에서 제어까지 ============ -->
+<section class="band" aria-labelledby="band-title">
+  <div class="wrap">
+    <p class="band-cap" id="band-title"><span class="en">FROM DATA TO ACTION</span><span>데이터에서 제어 · 승인까지</span></p>
+    <p class="band-in"><b>입력</b> 데이터 + 문서 + 조치 이력</p>
+    <ol class="stats">
+      <li><span class="v">목표 해석 · 계획</span><span class="s">STEP 01</span><span class="arw" aria-hidden="true"></span></li>
+      <li><span class="v">원인 추론</span><span class="s">STEP 02</span><span class="arw" aria-hidden="true"></span></li>
+      <li><span class="v">시나리오 비교</span><span class="s">STEP 03</span><span class="arw" aria-hidden="true"></span></li>
+      <li><span class="v">제어 · 승인</span><span class="s">STEP 04</span></li>
+    </ol>
+    <p class="band-note">&lsquo;경험에 기댄 추정&rsquo;이 <span class="acc">&lsquo;데이터로 검증한 결정&rsquo;</span>으로 바뀝니다. 한도 안의 위험은 AI가 즉시 제어하고, 중요한 결정은 사람이 내립니다.</p>
+  </div>
+</section>
+
+<!-- ============ 5. Agent Core: 핵심 기술 ============ -->
+<section class="sec" aria-labelledby="core-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Agent Core</p>
+      <h2 class="h2" id="core-title">Agent의 판단은 <span class="acc">인과추론 엔진에서 나옵니다.</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">AI의 답이 &lsquo;데이터가 그렇다&rsquo;가 아니라, 어떤 근거와 인과 경로로 결론에 도달했는지 설명합니다.</p>
+    </div>
+    <div class="svc c4">
+      <article class="svc-card"><span class="mk">01</span><h3>온톨로지</h3><p>흩어진 데이터를 하나의 관계 모델로 연결해, 질문 하나로 조회 · 교차 분석합니다.</p></article>
+      <article class="svc-card"><span class="mk">02</span><h3>인과그래프</h3><p>공정 변수가 품질 · 수율 · 불량률에 미치는 경로를 구조화해, 원인 후보를 경로와 함께 설명합니다.</p></article>
+      <article class="svc-card"><span class="mk">03</span><h3>Causal AI</h3><p>상관관계가 아닌, 개입했을 때의 기대 효과를 추정해 효과가 큰 조치부터 실행합니다.</p></article>
+      <article class="svc-card"><span class="mk">04</span><h3>GraphRAG · 문서 구조화</h3><p>같은 조건의 과거 사례와 보고서를 찾아 근거로 제시하고, 노하우를 조직 자산으로 만듭니다.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. Agent Core: 왜 인과추론인가 ============ -->
+<section class="sec" style="padding-top:0" id="engine" aria-labelledby="a-title">
   <div class="wrap about">
     <div class="about-l">
       <p class="eyebrow ko dot">왜 인과추론인가?</p>
@@ -596,27 +733,14 @@ details.qa .ans b{color:var(--teal)}
   </div>
 </section>
 
-<!-- ============ 3. 다크 띠: 데이터에서 의사결정까지 (슬라이드 4 도식) ============ -->
-<section class="band" aria-labelledby="band-title">
-  <div class="wrap">
-    <p class="band-cap" id="band-title"><span class="en">FROM DATA TO DECISION</span><span>데이터에서 의사결정까지</span></p>
-    <ol class="stats">
-      <li><span class="v">데이터<i>+</i>문서<i>+</i>조치이력</span><span class="s">STEP 01</span><span class="arw" aria-hidden="true"></span></li>
-      <li><span class="v">업무 객체·관계 연결</span><span class="s">STEP 02</span><span class="arw" aria-hidden="true"></span></li>
-      <li><span class="v">조치효과 분석</span><span class="s">STEP 03</span><span class="arw" aria-hidden="true"></span></li>
-      <li><span class="v">의사결정</span><span class="s">STEP 04</span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ 4. 서비스 카드: 데이터와 지식의 연결 (슬라이드 4) ============ -->
-<section class="sec" aria-labelledby="d-title">
+<!-- ============ 7. Agent Core: 데이터와 지식의 연결 ============ -->
+<section class="sec" style="background:var(--mist)" aria-labelledby="d-title">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow ko">데이터와 지식의 연결</p>
       <h2 class="h2" id="d-title">데이터가 연결될 때, <span class="acc">판단의 배경이 보입니다.</span></h2>
       <span class="rule" aria-hidden="true"></span>
-      <p class="lead">업무 데이터는 시스템·문서·센서·보고서에 흩어져 있습니다. Causal AI는 대상, 조건, 행동, 결과를 공통 기준으로 연결하고, 사람이 남긴 조치 기록과 판단 근거를 분석 가능한 구조로 정리합니다. 이를 통해 &ldquo;어떤 조치가 어떤 조건에서 적용되었고, 어떤 결과로 이어졌는지&rdquo;를 함께 확인할 수 있습니다.</p>
+      <p class="lead">업무 데이터는 시스템·문서·센서·보고서에 흩어져 있습니다. Agent Core는 대상, 조건, 행동, 결과를 공통 기준으로 연결하고, 사람이 남긴 조치 기록과 판단 근거를 분석 가능한 구조로 정리합니다. 이를 통해 &ldquo;어떤 조치가 어떤 조건에서 적용되었고, 어떤 결과로 이어졌는지&rdquo;를 함께 확인할 수 있습니다.</p>
     </div>
     <div class="svc">
       <article class="svc-card"><span class="mk">01</span><h3>업무 객체 연결</h3><p>고객, 제품, 설비, 프로세스, 프로젝트, 자산 등</p></article>
@@ -629,8 +753,38 @@ details.qa .ans b{color:var(--teal)}
   </div>
 </section>
 
-<!-- ============ 5. 2카드: 신뢰할 수 있는 분석 (슬라이드 5) ============ -->
-<section class="sec" style="padding-top:0" aria-labelledby="e-title">
+<!-- ============ 8. Agent Core: Agent가 답하는 질문 ============ -->
+<section class="sec" aria-labelledby="c-title">
+  <div class="wrap faq">
+    <aside class="help">
+      <div class="help-img"><span class="big">Q1 – Q5</span><span class="sm">Agent가 답하는 질문</span></div>
+      <div class="help-body">
+        <h3 id="c-title">AI에게 물어야 할 질문은 <span class="acc nw">&ldquo;무엇이 좋아질까?&rdquo;</span>에서 시작하지 않습니다.</h3>
+        <p>Agent Core의 Causal AI는 결과 예측을 보완해, 조치의 효과와 우선순위를 판단할 수 있는 질문에 답합니다.</p>
+        <a class="btn btn-dark btn-sm" href="contact.html?type=diagnosis">데이터 진단 문의</a>
+      </div>
+    </aside>
+    <div class="qa-list">
+      <p class="eyebrow ko">질문과 Causal AI가 제공하는 답</p>
+      <details class="qa" open><summary><span class="qn">Q1</span><span>조치하면 결과가 얼마나 달라질까?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>Causal AI가 제공하는 답</small><p>조치 전후의 <b>예상 효과와 불확실성</b></p></div></details>
+      <details class="qa"><summary><span class="qn">Q2</span><span>조치하지 않았다면 어떻게 되었을까?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>Causal AI가 제공하는 답</small><p>비교 가능한 조건을 기준으로 한 <b>반사실 결과</b></p></div></details>
+      <details class="qa"><summary><span class="qn">Q3</span><span>어떤 대상부터 조치해야 할까?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>Causal AI가 제공하는 답</small><p>대상별 효과 차이와 <b>우선 검토 후보</b></p></div></details>
+      <details class="qa"><summary><span class="qn">Q4</span><span>여러 조치 중 무엇을 먼저 할까?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>Causal AI가 제공하는 답</small><p><b>효과 크기와 근거 수준</b>을 함께 본 비교</p></div></details>
+      <details class="qa"><summary><span class="qn">Q5</span><span>조치 후 개선이 실제 효과였을까?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>Causal AI가 제공하는 답</small><p>조치 이력과 실측 결과를 연결한 <b>검증 근거</b></p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. Trust: 신뢰할 수 있는 분석 ============ -->
+<section class="sec" style="background:var(--mist)" aria-labelledby="tr-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Trust</p>
+      <h2 class="h2" id="tr-title">알아서 제어하되, <span class="acc">한도와 승인으로 통제합니다.</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">에이전트의 권한이 커질수록 통제가 중요합니다. 분석은 근거와 함께 검증하고, 실행은 한도와 승인으로 관리합니다.</p>
+    </div>
+  </div>
   <div class="wrap duo">
     <div class="plan on-dark">
       <div class="plan-l">
@@ -672,8 +826,54 @@ details.qa .ans b{color:var(--teal)}
   </div>
 </section>
 
-<!-- ============ 6. 산업 카드: 적용 가능한 의사결정 영역 (슬라이드 7) ============ -->
-<section class="sec mist-bg" id="industry" style="background:var(--mist)" aria-labelledby="g-title">
+<!-- ============ 10. Trust: AI의 역할 ============ -->
+<section class="sec" aria-labelledby="f-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow ko">AI의 역할</p>
+      <h2 class="h2" id="f-title">한도 안의 위험은 AI가 제어하고, <span class="acc">중요한 결정은 사람이 내립니다.</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">분석 수치와 비교 근거는 정해진 규칙과 분석 결과를 바탕으로 산출합니다. 생성형 AI는 그 결과를 바탕으로 맥락, 해석, 권고 문장을 정리합니다. 같은 데이터에는 같은 수치가 유지되도록 하고, AI가 숫자를 임의로 만들지 않도록 역할을 구분합니다.</p>
+    </div>
+    <div class="flow-cap"><span class="en">FROM RESULT TO ACTION</span><b>분석 결과에서 <span class="acc">제어 · 승인</span>까지</b></div>
+    <ol class="proc">
+      <li><span class="c">01</span><span class="n">STEP 01</span><h3>분석 결과</h3><p>정해진 규칙과 분석 결과를 바탕으로 산출</p></li>
+      <li><span class="c">02</span><span class="n">STEP 02</span><h3>수치·근거 확정</h3><p>같은 데이터에는 같은 수치가 유지되도록</p></li>
+      <li><span class="c">03</span><span class="n">STEP 03</span><h3>AI 해석</h3><p>생성형 AI가 맥락, 해석, 권고 문장을 정리</p></li>
+      <li><span class="c">04</span><span class="n">STEP 04</span><h3>권한 판정</h3><p>한도 안은 자동 실행, 고위험은 승인 요청</p></li>
+      <li><span class="c">05</span><span class="n">STEP 05</span><h3>제어 · 추적</h3><p>실행 결과와 KPI를 추적하고 감사 로그로 기록</p></li>
+    </ol>
+    <div class="who" aria-label="단계별 역할 구분">
+      <div><small>STEP 01 – 02</small>정해진 규칙과 분석 결과</div>
+      <div><small>STEP 03</small>생성형 AI</div>
+      <div><small>STEP 04 – 05</small>Agent 제어 · 사람 승인</div>
+    </div>
+    <p class="punch">읽기 전용으로 신뢰를 쌓고, 승인 기반 실행을 거쳐 <span class="acc">한도 내 자율 제어로 권한을 넓힙니다.</span></p>
+  </div>
+</section>
+
+<!-- ============ 11. Proof: 현장 실증 ============ -->
+<section class="sec" style="background:var(--mist)" aria-labelledby="pr-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow ko">현장 실증</p>
+      <h2 class="h2" id="pr-title">현장 실증으로 <span class="acc">효과를 확인했습니다.</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">원인 규명부터 수율 개선, 투자 대비 효과까지 숫자로 검증했습니다.</p>
+    </div>
+    <div class="proof">
+      <div class="pf-c"><span class="v">719%</span><b>실증 투자수익률</b><small>도입 6개월 · 구미 전자업체 부품실장(SMT) 3라인</small></div>
+      <div class="pf-c"><span class="v">+1.8~2.4<small>%p</small></span><b>반도체 공정 수율 개선</b><small>설비 압력 편차와 소재 Lot 결합 영향 규명</small></div>
+      <div class="pf-c"><span class="v">99.2%</span><b>설비 고장 예측 학습 정확도</b><small>NEXIO 제조 AX 플랫폼 · SMT 라인</small></div>
+      <div class="pf-c"><span class="v">80%+</span><b>인과추론 AI PoC 성공률</b></div>
+      <div class="pf-c"><span class="v">5건</span><b>특허 출원</b><small>문서 구조화 · 온톨로지 기반 인과 그래프 추론 등</small></div>
+    </div>
+    <p class="proof-note">ROI · 정확도 · CASE 수치: EVA 실증 자료</p>
+  </div>
+</section>
+
+<!-- ============ 12. 산업 카드: 적용 가능한 의사결정 영역 ============ -->
+<section class="sec" id="industry" aria-labelledby="g-title">
   <div class="wrap">
     <div class="row-head">
       <div class="row-head-l">
@@ -720,91 +920,17 @@ details.qa .ans b{color:var(--teal)}
   </div>
 </section>
 
-<!-- ============ 7. 프로세스: AI의 역할 (슬라이드 6) ============ -->
-<section class="sec" aria-labelledby="f-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow ko">AI의 역할</p>
-      <h2 class="h2" id="f-title">AI는 근거를 제공하고, <span class="acc">최종 판단은 사람이 합니다.</span></h2>
-      <span class="rule" aria-hidden="true"></span>
-      <p class="lead">분석 수치와 비교 근거는 정해진 규칙과 분석 결과를 바탕으로 산출합니다. 생성형 AI는 그 결과를 바탕으로 맥락, 해석, 권고 문장을 정리합니다. 같은 데이터에는 같은 수치가 유지되도록 하고, AI가 숫자를 임의로 만들지 않도록 역할을 구분합니다.</p>
-    </div>
-    <div class="flow-cap"><span class="en">FROM RESULT TO DECISION</span><b>분석 결과에서 <span class="acc">의사결정</span>까지</b></div>
-    <ol class="proc">
-      <li><span class="c">01</span><span class="n">STEP 01</span><h3>분석 결과</h3><p>정해진 규칙과 분석 결과를 바탕으로 산출</p></li>
-      <li><span class="c">02</span><span class="n">STEP 02</span><h3>수치·근거 확정</h3><p>같은 데이터에는 같은 수치가 유지되도록</p></li>
-      <li><span class="c">03</span><span class="n">STEP 03</span><h3>AI 해석</h3><p>생성형 AI가 맥락, 해석, 권고 문장을 정리</p></li>
-      <li><span class="c">04</span><span class="n">STEP 04</span><h3>담당자 검토</h3><p>결론을 내리기 위한 비교와 근거를 검토</p></li>
-      <li><span class="c">05</span><span class="n">STEP 05</span><h3>의사결정</h3><p>최종 판단은 사람이 합니다</p></li>
-    </ol>
-    <div class="who" aria-label="단계별 역할 구분">
-      <div><small>STEP 01 – 02</small>정해진 규칙과 분석 결과</div>
-      <div><small>STEP 03</small>생성형 AI</div>
-      <div><small>STEP 04 – 05</small>사람</div>
-    </div>
-    <p class="punch">AI는 결론을 대신 내리지 않습니다. <span class="acc">결론을 내리기 위한 비교와 근거를 준비합니다.</span></p>
-  </div>
-</section>
-
-<!-- ============ 8. 후기 카드: 예측 AI의 질문 vs Causal AI의 질문 (슬라이드 1 도식) ============ -->
-<section class="sec" style="padding-top:0" aria-labelledby="t-title">
-  <div class="wrap">
-    <div class="testi on-dark" id="testi">
-      <div class="tq-l" aria-live="polite">
-        <span class="pill grey">예측 AI의 질문</span>
-        <p class="tq-pred" id="tqPred">무엇이 일어날 것인가?</p>
-        <span class="tq-down" aria-hidden="true"></span>
-        <span class="pill dark"><em>Causal AI</em>의 질문</span>
-      </div>
-      <div class="tq-r">
-        <p class="eyebrow">Prediction AI vs Causal AI</p>
-        <h2 id="t-title">예측 AI의 질문에서 <span class="acc">Causal AI의 질문으로</span></h2>
-        <p class="lead">데이터가 많아질수록 함께 움직이는 지표도 늘어납니다. 하지만 함께 변했다는 사실만으로는, 그것이 원인인지 아니면 다른 조건이 만든 결과인지 알기 어렵습니다. Causal AI는 조치와 결과 사이의 관계를 구조화하고, 조건 차이를 고려한 효과 추정을 통해 의사결정에 필요한 근거를 제공합니다.</p>
-        <div class="tq-quote" aria-live="polite"><span class="qm" aria-hidden="true">&ldquo;</span><p id="tqCausal">무엇을 바꾸면 결과가 달라지는가?</p></div>
-        <p class="tq-who"><b>Causal AI의 질문</b><span id="tqIdx" class="en">01 / 03</span></p>
-        <div class="tq-dots" role="group" aria-label="질문 비교 선택">
-          <button type="button" aria-current="true" aria-label="1번째 비교"></button>
-          <button type="button" aria-current="false" aria-label="2번째 비교"></button>
-          <button type="button" aria-current="false" aria-label="3번째 비교"></button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 9. FAQ: Causal AI가 답하는 질문 (슬라이드 3) ============ -->
-<section class="sec" style="background:var(--mist)" aria-labelledby="c-title">
-  <div class="wrap faq">
-    <aside class="help">
-      <div class="help-img"><span class="big">Q1 – Q5</span><span class="sm">Causal AI가 답하는 질문</span></div>
-      <div class="help-body">
-        <h3 id="c-title">AI에게 물어야 할 질문은 <span class="acc nw">&ldquo;무엇이 좋아질까?&rdquo;</span>에서 시작하지 않습니다.</h3>
-        <p>Causal AI는 결과 예측을 보완해, 조치의 효과와 우선순위를 판단할 수 있는 질문에 답합니다.</p>
-        <a class="btn btn-dark btn-sm" href="contact.html?type=diagnosis">데이터 진단 문의</a>
-      </div>
-    </aside>
-    <div class="qa-list">
-      <p class="eyebrow ko">질문과 Causal AI가 제공하는 답</p>
-      <details class="qa" open><summary><span class="qn">Q1</span><span>조치하면 결과가 얼마나 달라질까?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>Causal AI가 제공하는 답</small><p>조치 전후의 <b>예상 효과와 불확실성</b></p></div></details>
-      <details class="qa"><summary><span class="qn">Q2</span><span>조치하지 않았다면 어떻게 되었을까?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>Causal AI가 제공하는 답</small><p>비교 가능한 조건을 기준으로 한 <b>반사실 결과</b></p></div></details>
-      <details class="qa"><summary><span class="qn">Q3</span><span>어떤 대상부터 조치해야 할까?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>Causal AI가 제공하는 답</small><p>대상별 효과 차이와 <b>우선 검토 후보</b></p></div></details>
-      <details class="qa"><summary><span class="qn">Q4</span><span>여러 조치 중 무엇을 먼저 할까?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>Causal AI가 제공하는 답</small><p><b>효과 크기와 근거 수준</b>을 함께 본 비교</p></div></details>
-      <details class="qa"><summary><span class="qn">Q5</span><span>조치 후 개선이 실제 효과였을까?</span><span class="pm" aria-hidden="true"></span></summary><div class="ans"><small>Causal AI가 제공하는 답</small><p>조치 이력과 실측 결과를 연결한 <b>검증 근거</b></p></div></details>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 10. CTA ============ -->
+<!-- ============ 13. CTA ============ -->
 <section class="cta" id="contact" style="background:var(--mist)" aria-labelledby="cta-title">
   <div class="wrap">
     <div class="cta-box">
       <div class="cta-l">
-        <h2 id="cta-title"><span class="nw">결과를 예측하는 AI에서,</span> <span class="nw">조치를 판단하는 AI로</span></h2>
-        <p>무엇이 결과를 바꾸는지 찾고, 어떤 조치가 얼마나 영향을 미칠지 근거로 비교합니다.</p>
+        <h2 id="cta-title"><span class="nw">결정은 근거로 돕고,</span> <span class="nw">위험은 알아서 제어합니다</span></h2>
+        <p>인과추론으로 원인과 조치 효과를 계산하고, 사전 합의한 한도 안의 위험은 즉시 제어합니다.</p>
       </div>
       <div class="cta-btns">
         <a class="btn btn-white" href="contact.html?type=diagnosis">데이터 진단 문의</a>
-        <a class="btn btn-ghost" href="product.html#product">AI Engine 살펴보기</a>
+        <a class="btn btn-ghost" href="product.html#product">AI Agent 살펴보기</a>
       </div>
     </div>
   </div>
@@ -821,7 +947,7 @@ details.qa .ans b{color:var(--teal)}
       </div>
       <div class="foot-right">
         <nav class="foot-menus" aria-label="하단 메뉴">
-          <div><h4>Product</h4><ul><li><a href="product.html#ai-engine-document">AI Engine Document</a></li><li><a href="product.html#ai-engine-factory">AI Engine Factory</a></li></ul></div>
+          <div><h4>Product</h4><ul><li><a href="product.html#ai-document-agent">AI Document Agent</a></li><li><a href="product.html#ai-factory-agent">AI Factory Agent</a></li></ul></div>
           <div><h4>Industry</h4><ul><li><a href="industry.html#manufacturing">Manufacturing</a></li><li><a href="industry.html#finance">Finance</a></li></ul></div>
           <div><h4>Resource</h4><ul><li><a href="rnd.html#rnd">R&amp;D</a></li></ul></div>
           <div><h4>Company</h4><ul><li><a href="company.html#about">About</a></li><li><a href="company.html#news">News</a></li></ul></div>
@@ -849,27 +975,6 @@ details.qa .ans b{color:var(--teal)}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);btn.focus();}});
 
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* 후기 카드: 예측 AI 질문 -> Causal AI 질문 3쌍 */
-  var pairs=[
-    ['무엇이 일어날 것인가?','무엇을 바꾸면 결과가 달라지는가?'],
-    ['위험도와 예상 결과는?','조치했을 때와 하지 않았을 때의 차이는?'],
-    ['이상 신호를 감지한다','조치 우선순위와 개선 방향을 비교한다']
-  ];
-  var pred=document.getElementById('tqPred'),cau=document.getElementById('tqCausal'),idx=document.getElementById('tqIdx');
-  var dots=[].slice.call(document.querySelectorAll('.tq-dots button')),cur=0,timer=0,testi=document.getElementById('testi');
-  function show(i){
-    cur=(i+pairs.length)%pairs.length;
-    pred.textContent=pairs[cur][0];cau.textContent=pairs[cur][1];idx.textContent='0'+(cur+1)+' / 03';
-    [pred,cau].forEach(function(el){el.classList.remove('tq-anim');void el.offsetWidth;el.classList.add('tq-anim');});
-    dots.forEach(function(d,k){d.setAttribute('aria-current',k===cur?'true':'false');});
-  }
-  dots.forEach(function(d,k){d.addEventListener('click',function(){show(k);restart();});});
-  function restart(){clearInterval(timer);if(!reduce)timer=setInterval(function(){show(cur+1);},5200);}
-  testi.addEventListener('mouseenter',function(){clearInterval(timer);});
-  testi.addEventListener('mouseleave',restart);
-  testi.addEventListener('focusin',function(){clearInterval(timer);});
-  restart();
 
   /* 히어로 캔버스: 상관관계 네트워크 속 하나의 인과 경로(조치 -> 결과) */
   var cv=document.getElementById('graph');if(!cv||!cv.getContext)return;
