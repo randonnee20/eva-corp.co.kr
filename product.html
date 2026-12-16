@@ -442,7 +442,8 @@ button.btn-ghost{background:transparent}
   .vs .arw{transform:rotate(90deg);justify-self:center}
       }
 @media (max-width:640px){
-  .qcards,.why4,.kf,    .prob{grid-template-columns:36px minmax(0,1fr)}
+  .qcards,.why4,.kf{grid-template-columns:minmax(0,1fr)}
+  .prob{grid-template-columns:36px minmax(0,1fr)}
   .prob .n{grid-row:span 2;align-self:start}
   .prob > span:last-child{grid-column:2}
   .srow,.vstep{grid-template-columns:minmax(0,1fr)}
@@ -864,6 +865,29 @@ html[lang="en"] .hero-copy{max-width:760px}
 .lang-sw.m-only{display:none}
 @media (max-width:960px){ .nav .lang-sw{display:none} .lang-sw.m-only{display:inline-flex;margin-left:auto} }
 @media (max-width:768px){ .lang-sw.m-only{margin-right:-16px;font-size:12px} .lang-sw.m-only a{padding:6px 4px} }
+/* ---------- 모바일 보정 (2026-12-16) ---------- */
+@media (max-width:960px){.m-cta{justify-content:center;text-align:center;line-height:1.2;white-space:nowrap;height:auto;min-height:36px;padding:3px 12px;font-size:12px}}
+@media (max-width:640px){
+  /* 글꼴이 넓거나 화면이 좁을 때만 줄을 바꾼다 */
+  .nw{display:inline-block;white-space:normal}
+  .btn{white-space:normal;text-align:center;justify-content:center}
+  .chero-grid,.chero-l,.ind-body{min-width:0}
+  .chero-grid{grid-template-columns:minmax(0,1fr)}
+  .chero .btns .btn,.ctab .btns .btn{min-width:0}
+  .ctab>div{min-width:0;grid-template-columns:minmax(0,1fr)}
+  .stk-i>div{min-width:0;overflow-wrap:anywhere}
+  .t-cc .d{font-size:10px;line-height:1.3}
+}
+@media (max-width:400px){
+  .tile{gap:.1em;padding:.2em .25em}
+  .cnode small{font-size:8.5px;letter-spacing:0}
+}
+@media (max-width:340px){
+  .m-cta{font-size:11px;padding:3px 8px}
+  .tile .d{font-size:10px;line-height:1.2}
+  .tile .t{line-height:1.12}
+  .tile .k{letter-spacing:.06em;line-height:1.2}
+}
 </style>
 <link rel="alternate" hreflang="en" href="product.html">
 <link rel="alternate" hreflang="ko" href="ko/product.html">
@@ -887,7 +911,7 @@ html[lang="en"] .hero-copy{max-width:760px}
 <a class="btn btn-teal btn-sm" href="contact.html?type=diagnosis">Request a Data Diagnosis</a>
 <div class="lang-sw" role="group" aria-label="Language"><a href="ko/product.html" hreflang="ko" lang="ko" aria-label="한국어">KOR</a><span aria-hidden="true">|</span><a href="product.html" hreflang="en" lang="en" aria-label="English" class="on" aria-current="true">ENG</a></div></nav>
 <div class="lang-sw m-only" role="group" aria-label="Language"><a href="ko/product.html" hreflang="ko" lang="ko" aria-label="한국어">KOR</a><span aria-hidden="true">|</span><a href="product.html" hreflang="en" lang="en" aria-label="English" class="on" aria-current="true">ENG</a></div>
-    <a class="m-cta" href="contact.html?type=diagnosis">Contact</a>
+    <a class="m-cta" href="contact.html?type=diagnosis">Request a <br>Data Diagnosis</a>
 <button aria-controls="nav" aria-expanded="false" class="menu-btn" id="menuBtn" type="button">Menu</button>
 </div>
 </header>
@@ -979,7 +1003,7 @@ html[lang="en"] .hero-copy{max-width:760px}
           <div class="stk-row"><div class="stk-l"><span class="n">04</span><b>Applications, Workflows, Visualization</b></div><div class="stk-i">
             <div><b>Data Exploration</b><span>NL query processing</span></div><div><b>Real-Time Analytics</b><span>Real-time anomaly · process analysis</span></div><div><b>Application Building</b><span>Root-cause analysis apps</span></div><div><b>Low / No-Code</b><span>Explains Multi-hop Reasoning</span></div><div><b>Visualization</b><span>Causal path dashboard</span></div></div></div>
           <div class="stk-row"><div class="stk-l"><span class="n">03</span><b>Semantic Layer &amp; Self-Serve</b></div><div class="stk-i">
-            <div><b>Data &amp; Model Catalog</b><span>Manufacturing ontology catalog</span></div><div><b>Semantic Data Layer</b><span>Product·Process·Resource definitions</span></div><div><b>Semantic Action Layer</b><span>causes/leadsTo/occursAt relations</span></div><div><b>Process Modeling</b><span>Plant · process sub-ontologies</span></div></div></div>
+            <div><b>Data &amp; Model Catalog</b><span>Manufacturing ontology catalog</span></div><div><b>Semantic Data Layer</b><span>Product·<wbr>Process·<wbr>Resource definitions</span></div><div><b>Semantic Action Layer</b><span>causes/<wbr>leadsTo/<wbr>occursAt relations</span></div><div><b>Process Modeling</b><span>Plant · process sub-ontologies</span></div></div></div>
           <div class="stk-row"><div class="stk-l"><span class="n">02</span><b>Model / AI Creation &amp; Integration</b></div><div class="stk-i">
             <div><b>Model Building</b><span>Causal graph design · Causal Discovery</span></div><div><b>Model Monitoring</b><span>Causal model performance</span></div><div><b>Model Evaluation</b><span>Placebo Test·Robustness Check</span></div><div><b>Model Deployment</b><span>Model deployment · operation</span></div><div><b>Live Feedback</b><span>Real-time field feedback</span></div></div></div>
           <div class="stk-row"><div class="stk-l"><span class="n">01</span><b>Data Connection &amp; Integration</b></div><div class="stk-i">

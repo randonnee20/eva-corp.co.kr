@@ -283,6 +283,29 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);bo
 .lang-sw.m-only{display:none}
 @media (max-width:960px){ .nav .lang-sw{display:none} .lang-sw.m-only{display:inline-flex;margin-left:auto} }
 @media (max-width:768px){ .lang-sw.m-only{margin-right:-16px;font-size:12px} .lang-sw.m-only a{padding:6px 4px} }
+/* ---------- 모바일 보정 (2026-12-16) ---------- */
+@media (max-width:960px){.m-cta{justify-content:center;text-align:center;line-height:1.2;white-space:nowrap;height:auto;min-height:36px;padding:3px 12px;font-size:12px}}
+@media (max-width:640px){
+  /* 글꼴이 넓거나 화면이 좁을 때만 줄을 바꾼다 */
+  .nw{display:inline-block;white-space:normal}
+  .btn{white-space:normal;text-align:center;justify-content:center}
+  .chero-grid,.chero-l,.ind-body{min-width:0}
+  .chero-grid{grid-template-columns:minmax(0,1fr)}
+  .chero .btns .btn,.ctab .btns .btn{min-width:0}
+  .ctab>div{min-width:0;grid-template-columns:minmax(0,1fr)}
+  .stk-i>div{min-width:0;overflow-wrap:anywhere}
+  .t-cc .d{font-size:10px;line-height:1.3}
+}
+@media (max-width:400px){
+  .tile{gap:.1em;padding:.2em .25em}
+  .cnode small{font-size:8.5px;letter-spacing:0}
+}
+@media (max-width:340px){
+  .m-cta{font-size:11px;padding:3px 8px}
+  .tile .d{font-size:10px;line-height:1.2}
+  .tile .t{line-height:1.12}
+  .tile .k{letter-spacing:.06em;line-height:1.2}
+}
 </style>
 <link rel="alternate" hreflang="en" href="../contact.html">
 <link rel="alternate" hreflang="ko" href="contact.html">
@@ -306,7 +329,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);bo
       <a class="btn btn-teal btn-sm" href="contact.html?type=diagnosis">데이터 진단 문의</a>
     <div class="lang-sw" role="group" aria-label="Language"><a href="contact.html" hreflang="ko" lang="ko" aria-label="한국어" class="on" aria-current="true">KOR</a><span aria-hidden="true">|</span><a href="../contact.html" hreflang="en" lang="en" aria-label="English">ENG</a></div></nav>
     <div class="lang-sw m-only" role="group" aria-label="Language"><a href="contact.html" hreflang="ko" lang="ko" aria-label="한국어" class="on" aria-current="true">KOR</a><span aria-hidden="true">|</span><a href="../contact.html" hreflang="en" lang="en" aria-label="English">ENG</a></div>
-    <a class="m-cta" href="contact.html?type=diagnosis">문의</a>
+    <a class="m-cta" href="contact.html?type=diagnosis">데이터 진단 문의</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
   </div>
 </header>
